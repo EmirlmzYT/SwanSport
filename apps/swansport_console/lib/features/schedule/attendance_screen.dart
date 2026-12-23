@@ -94,7 +94,7 @@ class AttendanceScreen extends ConsumerWidget {
             children: [
               // Sütun başlıkları — antrenmanlar
               SizedBox(
-                height: 52,
+                height: 88,
                 child: Row(
                   children: [
                     SizedBox(
