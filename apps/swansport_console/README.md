@@ -56,9 +56,6 @@ PowerShell'de bu öneke gerek yok.
 cp -r apps/swansport_console/build/web apps/swansport_app/build/web/konsol
 ```
 ```bash
-cp apps/swansport_app/web/_redirects apps/swansport_app/build/web/_redirects
-```
-```bash
 cd apps/swansport_app && npx wrangler pages deploy build/web --project-name=swansport --branch=main
 ```
 
@@ -66,11 +63,18 @@ Dikkat edilecek üç şey:
 
 1. **`--base-href=/konsol/` şart.** Yoksa konsol varlıklarını kökten arar ve
    boş ekran açılır.
-2. **`_redirects` elle kopyalanır.** Flutter alt çizgiyle başlayan dosyaları
-   `build/web`'e taşımıyor.
-3. **`_redirects` içinde konsol kuralı önce gelir.** Cloudflare ilk eşleşeni
-   uygular; genel kural üstte olursa `/konsol/sporcular` isteği mobil
-   uygulamanın index.html'ini döndürür.
+2. **Cloudflare Pages Function derlemede bulunmalı.**
+   `apps/swansport_app/functions/konsol/[[path]].js` derin bağlantıları
+   `/konsol/index.html` kabuğuna verir. Bu dosya olmadan App kök kabuğu
+   Console rotasına dönebilir. `web/_redirects` Cloudflare'da bu iş için
+   kullanılmıyor; `/index.html` hedefli 200 rewrite geçmişte yok sayılmıştı.
+3. **Yerel sunucu aynı yönlendirmeyi sağlamalı.** Basit `python -m http.server`
+   `/sporcular` gibi fiziksel dosyası olmayan bir yolu 404 döndürür. Bu tek
+   başına üretim hatası değildir. `node --test
+   tools/visual-qa/console_pages_fallback_test.mjs
+   tools/visual-qa/console_pages_browser_test.mjs` komutu Pages davranışını
+   yerelde doğrular; tarayıcı testi için önce Console'u `--base-href=/konsol/`
+   ile `build/phase-1/console-konsol` klasörüne derlemek gerekir.
 
 ## Yapı
 

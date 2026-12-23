@@ -19,6 +19,10 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
 
+  // A browser navigation is a GET/HEAD request. Do not turn mutation calls
+  // into an HTML success response when a route or asset is missing.
+  if (request.method !== 'GET' && request.method !== 'HEAD') return next();
+
   // Son parçada nokta varsa bu bir dosya isteği (main.dart.js, .wasm, .png…);
   // normal varlık servisine bırak.
   const last = url.pathname.split('/').pop() || '';
@@ -30,6 +34,8 @@ export async function onRequest(context) {
       headers: request.headers,
     }),
   );
+
+  if (!shell.ok) return shell;
 
   // Durum kodunu 200'e sabitle: tarayıcı bunu bir hata sayfası sanmasın.
   return new Response(shell.body, {
