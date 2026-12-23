@@ -1,6 +1,8 @@
-import 'package:swansport_app/app/widgets/swan_scaffold.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:swansport_app/app/widgets/swan_scaffold.dart';
 import 'package:swansport_data/swansport_data.dart';
 
 import '../../../app/design/swan_palette.dart';
@@ -31,6 +33,62 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
   _PrimaryRole _selectedRole = _PrimaryRole.athlete;
   _AthleteType _athleteType = _AthleteType.licensed;
   _StaffType _staffType = _StaffType.coach;
+  String? _draftAccountId;
+  bool _draftReady = false;
+  bool _restoreScheduled = false;
+  Future<void> _pendingSave = Future.value();
+
+  /// Restores the saved account-specific page before the guide is interactive.
+  Future<void> _restoreDraft() async {
+    final accountId = _draftAccountId;
+    final draft = accountId == null
+        ? const SetupWizardDraft()
+        : await loadSetupWizardDraft(accountId);
+    if (!mounted || accountId != _draftAccountId) return;
+    setState(() {
+      _selectedRole = _PrimaryRole.values.byName(draft.role);
+      _athleteType = _AthleteType.values.byName(draft.athleteType);
+      _staffType = _StaffType.values.byName(draft.staffType);
+      _currentStep = draft.step.clamp(0, _totalSteps - 1);
+      _draftReady = true;
+      _restoreScheduled = false;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _pageController.hasClients) {
+        _pageController.jumpToPage(_currentStep);
+      }
+    });
+  }
+
+  /// Serializes local writes so quick taps cannot restore an older page.
+  void _saveDraft() {
+    final accountId = _draftAccountId;
+    if (accountId == null) return;
+    final draft = SetupWizardDraft(
+      step: _currentStep,
+      role: _selectedRole.name,
+      athleteType: _athleteType.name,
+      staffType: _staffType.name,
+    );
+    _pendingSave = _pendingSave.then(
+      (_) => saveSetupWizardDraft(accountId, draft),
+    );
+  }
+
+  void _selectRole(_PrimaryRole value) {
+    setState(() => _selectedRole = value);
+    _saveDraft();
+  }
+
+  void _selectAthleteType(_AthleteType value) {
+    setState(() => _athleteType = value);
+    _saveDraft();
+  }
+
+  void _selectStaffType(_StaffType value) {
+    setState(() => _staffType = value);
+    _saveDraft();
+  }
 
   int get _totalSteps => _selectedRole == _PrimaryRole.athlete &&
           _athleteType == _AthleteType.licensed
@@ -46,6 +104,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
   Future<void> _skip() async {
     if (_leaving) return;
     setState(() => _leaving = true);
+    await _pendingSave;
     await _markSeen();
     if (!mounted) return;
     Navigator.pushReplacementNamed(context, '/akis');
@@ -74,10 +133,12 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
     final access = ref.read(swanAccessProvider);
     final accountId = ref.read(authSessionProvider).valueOrNull?.user.id;
     setState(() => _leaving = true);
+    await _pendingSave;
     if (accountId != null) await markSetupWizardSeen(accountId);
     if (!mounted) return;
-    if (accountId != null)
+    if (accountId != null) {
       ref.invalidate(setupWizardRequiredProvider(accountId));
+    }
 
     // Phone proof is not identity proof. Every new role starts with the
     // server-owned identity axis before the role-specific next step.
@@ -115,6 +176,21 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.swan;
+    final accountId = ref.watch(authSessionProvider).valueOrNull?.user.id;
+    if (accountId != _draftAccountId || (!_draftReady && !_restoreScheduled)) {
+      _draftAccountId = accountId;
+      _draftReady = false;
+      _restoreScheduled = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_restoreDraft());
+      });
+    }
+    if (!_draftReady) {
+      return SwanScaffold(
+        backgroundColor: c.bg,
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
     final needsIdentity = !ref.watch(swanAccessProvider).hasVerifiedIdentity;
     final actionLabel = needsIdentity
         ? 'Kimlik Belgesi Yükle'
@@ -191,7 +267,10 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
               child: PageView(
                 controller: _pageController,
                 physics: const NeverScrollableScrollPhysics(),
-                onPageChanged: (i) => setState(() => _currentStep = i),
+                onPageChanged: (i) {
+                  setState(() => _currentStep = i);
+                  _saveDraft();
+                },
                 children: [
                   _buildWelcomeCard(c),
                   _buildPrimaryRoleCard(c),
@@ -377,7 +456,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
             subtitle:
                 'Antrenmanlara katılırım, maçlara çıkarım ya da partner arayarak spor yaparım.',
             selected: _selectedRole == _PrimaryRole.athlete,
-            onTap: () => setState(() => _selectedRole = _PrimaryRole.athlete),
+            onTap: () => _selectRole(_PrimaryRole.athlete),
           ),
           const SizedBox(height: SwanSpace.md),
           _selectableCard(
@@ -387,7 +466,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
             subtitle:
                 'Kulüpte antrenörlük yapıyorum veya kulübün yönetim ve idari işlerinden sorumluyum.',
             selected: _selectedRole == _PrimaryRole.staff,
-            onTap: () => setState(() => _selectedRole = _PrimaryRole.staff),
+            onTap: () => _selectRole(_PrimaryRole.staff),
           ),
           const SizedBox(height: SwanSpace.md),
           _selectableCard(
@@ -397,7 +476,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
             subtitle:
                 'Çocuğumun kulüp antrenmanlarını, yoklama durumunu, aidatlarını ve sağlık izinlerini izleyeceğim.',
             selected: _selectedRole == _PrimaryRole.guardian,
-            onTap: () => setState(() => _selectedRole = _PrimaryRole.guardian),
+            onTap: () => _selectRole(_PrimaryRole.guardian),
           ),
         ],
       ),
@@ -428,7 +507,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
               subtitle:
                   'Resmi bir spor kulübünün sporcusuyum ve federasyon lisansım var.',
               selected: _athleteType == _AthleteType.licensed,
-              onTap: () => setState(() => _athleteType = _AthleteType.licensed),
+              onTap: () => _selectAthleteType(_AthleteType.licensed),
             ),
             const SizedBox(height: SwanSpace.md),
             _selectableCard(
@@ -438,8 +517,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
               subtitle:
                   'Bir kulübe bağlı değilim; bağımsız olarak antrenman yapıyor ve turnuvalara katılıyorum.',
               selected: _athleteType == _AthleteType.individual,
-              onTap: () =>
-                  setState(() => _athleteType = _AthleteType.individual),
+              onTap: () => _selectAthleteType(_AthleteType.individual),
             ),
           ],
         ),
@@ -464,7 +542,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
               subtitle:
                   'Sporcuları çalıştırıyorum; antrenman oturumu başlatacak ve yoklama alacağım.',
               selected: _staffType == _StaffType.coach,
-              onTap: () => setState(() => _staffType = _StaffType.coach),
+              onTap: () => _selectStaffType(_StaffType.coach),
             ),
             const SizedBox(height: SwanSpace.md),
             _selectableCard(
@@ -474,7 +552,7 @@ class _SetupWizardScreenState extends ConsumerState<SetupWizardScreen> {
               subtitle:
                   'Kulübün idari, tescil, aidat ve harcama onay süreçlerini yöneteceğim.',
               selected: _staffType == _StaffType.admin,
-              onTap: () => setState(() => _staffType = _StaffType.admin),
+              onTap: () => _selectStaffType(_StaffType.admin),
             ),
           ],
         ),

@@ -28,4 +28,36 @@ void main() {
     await queueSetupWizard('new-account');
     expect(await setupWizardRequired('new-account'), isFalse);
   });
+
+  test('draft is account scoped and removed when guide is finished', () async {
+    await queueSetupWizard('club-owner');
+    await saveSetupWizardDraft(
+      'club-owner',
+      const SetupWizardDraft(
+        step: 3,
+        role: 'staff',
+        staffType: 'admin',
+      ),
+    );
+    final restored = await loadSetupWizardDraft('club-owner');
+    expect(restored.step, 3);
+    expect(restored.role, 'staff');
+    expect(restored.staffType, 'admin');
+    expect((await loadSetupWizardDraft('other-account')).step, 0);
+
+    await markSetupWizardSeen('club-owner');
+    expect((await loadSetupWizardDraft('club-owner')).step, 0);
+    expect(await setupWizardRequired('club-owner'), isFalse);
+  });
+
+  test('invalid saved draft cannot open an unknown role or page', () async {
+    SharedPreferences.setMockInitialValues({
+      'setup_wizard_draft_v1_account': ['99', 'unknown', 'wrong', 'wrong'],
+    });
+    final restored = await loadSetupWizardDraft('account');
+    expect(restored.step, 5);
+    expect(restored.role, 'athlete');
+    expect(restored.athleteType, 'licensed');
+    expect(restored.staffType, 'coach');
+  });
 }

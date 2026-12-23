@@ -93,6 +93,72 @@ void main() {
     expect(find.byType(SetupWizardScreen), findsOneWidget);
   });
 
+  testWidgets('unfinished staff guide resumes on saved page after remount',
+      (tester) async {
+    const accountId = 'owner-resume';
+    await saveSetupWizardDraft(accountId,
+        const SetupWizardDraft(step: 3, role: 'staff', staffType: 'admin'));
+    final session = Session(
+        accessToken: 'test',
+        tokenType: 'bearer',
+        user: User(
+            id: accountId,
+            appMetadata: {},
+            userMetadata: {},
+            aud: 'authenticated',
+            createdAt: '2026-10-11T00:00:00Z'));
+
+    Widget guide() => ProviderScope(
+          overrides: [
+            authSessionProvider.overrideWith((ref) => Stream.value(session)),
+            swanAccessProvider.overrideWithValue(_account),
+          ],
+          child: const MaterialApp(home: SetupWizardScreen()),
+        );
+    await tester.pumpWidget(guide());
+    await tester.pumpAndSettle();
+    expect(find.text('Adım 4 / 5'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(guide());
+    await tester.pumpAndSettle();
+    expect(find.text('Adım 4 / 5'), findsOneWidget);
+  });
+
+  testWidgets('role and page choices persist for the signed-in account',
+      (tester) async {
+    const accountId = 'owner-selection';
+    final session = Session(
+        accessToken: 'test',
+        tokenType: 'bearer',
+        user: User(
+            id: accountId,
+            appMetadata: {},
+            userMetadata: {},
+            aud: 'authenticated',
+            createdAt: '2026-10-11T00:00:00Z'));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        authSessionProvider.overrideWith((ref) => Stream.value(session)),
+        swanAccessProvider.overrideWithValue(_account),
+      ],
+      child: const MaterialApp(home: SetupWizardScreen()),
+    ));
+    await tester.pumpAndSettle();
+    await advance(tester);
+    await tester.ensureVisible(find.text('Kulüp Yetkilisiyim'));
+    await tester.tap(find.text('Kulüp Yetkilisiyim'));
+    await tester.pumpAndSettle();
+    await advance(tester);
+    await tester.ensureVisible(find.text('Kulüp Yöneticisi / Kurucusu'));
+    await tester.tap(find.text('Kulüp Yöneticisi / Kurucusu'));
+    await tester.pumpAndSettle();
+
+    final draft = await loadSetupWizardDraft(accountId);
+    expect(draft.step, 2);
+    expect(draft.role, 'staff');
+    expect(draft.staffType, 'admin');
+  });
+
   testWidgets('route initial mode does not overwrite user tab on theme change',
       (tester) async {
     final dark = ValueNotifier(false);
