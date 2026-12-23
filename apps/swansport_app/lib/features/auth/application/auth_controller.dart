@@ -77,8 +77,7 @@ class AuthController extends StateNotifier<AuthState> {
     if (_auth == null) {
       state = state.copyWith(
         status: AuthStatus.error,
-        errorMessage:
-            'Sunucu yapılandırması bulunamadı. Lütfen internet bağlantınızı kontrol edin.',
+        errorMessage: 'Sunucu yapılandırması bulunamadı. Lütfen internet bağlantınızı kontrol edin.',
       );
       return false;
     }
@@ -108,10 +107,7 @@ class AuthController extends StateNotifier<AuthState> {
           return false;
         }
       } else {
-        await _auth.signInWithPassword(
-          email: trimmedEmail,
-          password: password,
-        );
+        await _auth.signInWithPassword(email: trimmedEmail, password: password);
       }
 
       state = state.copyWith(status: AuthStatus.idle, errorMessage: null);
@@ -122,10 +118,10 @@ class AuthController extends StateNotifier<AuthState> {
         errorMessage: _friendlyMessage(error.message),
       );
       return false;
-    } catch (error) {
+    } catch (_) {
       state = state.copyWith(
         status: AuthStatus.error,
-        errorMessage: 'Beklenmeyen bir hata oluştu: $error',
+        errorMessage: 'Giriş tamamlanamadı. İnternet bağlantını kontrol edip tekrar dene.',
       );
       return false;
     }
@@ -144,9 +140,16 @@ class AuthController extends StateNotifier<AuthState> {
       );
       return false;
     }
+    if (_auth == null) {
+      state = state.copyWith(
+        status: AuthStatus.error,
+        errorMessage: 'Sunucu bağlantısı hazır değil. Daha sonra tekrar dene.',
+      );
+      return false;
+    }
     state = state.copyWith(status: AuthStatus.submitting, errorMessage: null);
     try {
-      await _auth?.resetPasswordForEmail(trimmed);
+      await _auth.resetPasswordForEmail(trimmed);
       state = state.copyWith(
         status: AuthStatus.idle,
         errorMessage: 'Sıfırlama bağlantısı $trimmed adresine gönderildi.',
@@ -158,10 +161,11 @@ class AuthController extends StateNotifier<AuthState> {
         errorMessage: _friendlyMessage(e.message),
       );
       return false;
-    } catch (e) {
+    } catch (_) {
       state = state.copyWith(
         status: AuthStatus.error,
-        errorMessage: 'Gönderilemedi: $e',
+        errorMessage:
+            'Sıfırlama bağlantısı gönderilemedi. Daha sonra tekrar dene.',
       );
       return false;
     }
@@ -176,15 +180,28 @@ class AuthController extends StateNotifier<AuthState> {
       );
       return false;
     }
+    if (_auth == null) {
+      state = state.copyWith(
+        status: AuthStatus.error,
+        errorMessage: 'Sunucu bağlantısı hazır değil. Daha sonra tekrar dene.',
+      );
+      return false;
+    }
     state = state.copyWith(status: AuthStatus.submitting, errorMessage: null);
     try {
-      await _auth?.updateUser(UserAttributes(password: newPassword));
+      await _auth.updateUser(UserAttributes(password: newPassword));
       state = state.copyWith(status: AuthStatus.idle, errorMessage: null);
       return true;
     } on AuthException catch (e) {
       state = state.copyWith(
         status: AuthStatus.error,
         errorMessage: _friendlyMessage(e.message),
+      );
+      return false;
+    } catch (_) {
+      state = state.copyWith(
+        status: AuthStatus.error,
+        errorMessage: 'Şifre güncellenemedi. Daha sonra tekrar dene.',
       );
       return false;
     }
@@ -226,15 +243,16 @@ class AuthController extends StateNotifier<AuthState> {
         lower.contains('clientexception')) {
       return 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.';
     }
-    return raw;
+    return 'İşlem tamamlanamadı. Bilgilerini kontrol edip tekrar dene.';
   }
 }
 
-final authControllerProvider =
-    StateNotifierProvider<AuthController, AuthState>((ref) {
-  final isEnabled = ref.watch(isSupabaseEnabledProvider);
-  if (!isEnabled) {
-    return AuthController(null);
-  }
-  return AuthController(Supabase.instance.client.auth);
-});
+final authControllerProvider = StateNotifierProvider<AuthController, AuthState>(
+  (ref) {
+    final isEnabled = ref.watch(isSupabaseEnabledProvider);
+    if (!isEnabled) {
+      return AuthController(null);
+    }
+    return AuthController(Supabase.instance.client.auth);
+  },
+);

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:swansport_data/swansport_data.dart';
+import 'package:swansport_pro_features/swansport_pro_features.dart';
 import '../../app/push/pro_push_client.dart';
 import '../../workspaces/pro_workspace_controller.dart';
 import 'pro_auth_controller.dart';
@@ -24,6 +25,7 @@ class ProAuthGate extends ConsumerWidget {
         if (previousUserId != nextUserId) {
           ref.read(selectedClubIdProvider.notifier).state = null;
           ref.invalidateSwanAccess();
+          invalidateProFeatureState(ref);
           if (nextUserId != null) {
             unawaited(ref.read(proPushClientProvider).registerWithServer());
           }

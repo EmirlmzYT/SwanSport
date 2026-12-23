@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:swansport_data/swansport_data.dart';
+import 'package:swansport_pro_features/swansport_pro_features.dart';
 import 'package:swansport_pro/features/auth/pro_auth_controller.dart';
 import 'package:swansport_pro/features/auth/pro_auth_gate.dart';
 import 'package:swansport_pro/features/auth/pro_login_screen.dart';
@@ -393,6 +394,7 @@ void main() {
       addTearDown(sessions.close);
       final fake = FakeAccountSessionService();
       var adminReads = 0;
+      var financeScopeReads = 0;
 
       await tester.pumpWidget(
         ProviderScope(
@@ -407,9 +409,20 @@ void main() {
               adminReads++;
               return true;
             }),
+            selectedAccountantClubIdProvider.overrideWith((ref) {
+              financeScopeReads++;
+              return null;
+            }),
           ],
-          child: const MaterialApp(
-            home: ProAuthGate(child: Text('PRO_CONTENT')),
+          child: MaterialApp(
+            home: ProAuthGate(
+              child: Consumer(
+                builder: (context, ref, _) {
+                  ref.watch(selectedAccountantClubIdProvider);
+                  return const Text('PRO_CONTENT');
+                },
+              ),
+            ),
           ),
         ),
       );
@@ -418,12 +431,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('PRO_CONTENT'), findsOneWidget);
       final readsAfterFirstAccount = adminReads;
+      final financeReadsAfterFirstAccount = financeScopeReads;
       expect(readsAfterFirstAccount, greaterThan(0));
+      expect(financeReadsAfterFirstAccount, greaterThan(0));
 
       sessions.add(makeSession('user-two'));
       await tester.pumpAndSettle();
 
       expect(adminReads, greaterThan(readsAfterFirstAccount));
+      expect(financeScopeReads, greaterThan(financeReadsAfterFirstAccount));
       expect(find.text('PRO_CONTENT'), findsOneWidget);
     });
   });
