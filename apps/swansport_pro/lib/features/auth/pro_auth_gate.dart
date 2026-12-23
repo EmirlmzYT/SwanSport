@@ -39,7 +39,7 @@ class ProAuthGate extends ConsumerWidget {
           child: CircularProgressIndicator(color: Color(0xFF38BDF8)),
         ),
       ),
-      error: (error, _) => Scaffold(
+      error: (_, __) => Scaffold(
         backgroundColor: const Color(0xFF0F172A),
         body: Center(
           child: Padding(
@@ -51,7 +51,7 @@ class ProAuthGate extends ConsumerWidget {
                     size: 48, color: Color(0xFFEF4444)),
                 const SizedBox(height: 16),
                 Text(
-                  'Oturum hatası: $error',
+                  'Oturum doğrulanamadı. Bağlantını kontrol edip tekrar dene.',
                   style: const TextStyle(color: Colors.white),
                   textAlign: TextAlign.center,
                 ),
@@ -76,7 +76,6 @@ class ProAuthGate extends ConsumerWidget {
         }
         if (accessReadiness.hasError) {
           return _ProAccessErrorScreen(
-            error: accessReadiness.error!,
             onRetry: ref.invalidateSwanAccess,
           );
         }
@@ -117,11 +116,9 @@ class _ProLoadingScreen extends StatelessWidget {
 
 class _ProAccessErrorScreen extends StatelessWidget {
   const _ProAccessErrorScreen({
-    required this.error,
     required this.onRetry,
   });
 
-  final Object error;
   final VoidCallback onRetry;
 
   @override
@@ -146,9 +143,9 @@ class _ProAccessErrorScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
-              Text(
-                '$error',
-                style: const TextStyle(color: Color(0xFF94A3B8)),
+              const Text(
+                'Bağlantını kontrol edip tekrar dene.',
+                style: TextStyle(color: Color(0xFF94A3B8)),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),

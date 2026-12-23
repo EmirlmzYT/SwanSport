@@ -240,6 +240,23 @@ void main() {
   });
 
   group('ProAuthGate', () {
+    testWidgets('session error hides backend detail and keeps retry',
+        (tester) async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          authSessionProvider.overrideWith(
+            (ref) => Stream<Session?>.error(StateError('secret backend URL')),
+          ),
+        ],
+        child: const MaterialApp(
+          home: ProAuthGate(child: Text('PRO_CONTENT')),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('secret backend URL'), findsNothing);
+      expect(find.text('Tekrar Dene'), findsOneWidget);
+    });
+
     testWidgets('shows loading when authSessionProvider is loading', (
       tester,
     ) async {
