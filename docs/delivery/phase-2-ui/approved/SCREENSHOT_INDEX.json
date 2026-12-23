@@ -1,0 +1,20 @@
+{
+  "task_id": "SS-P2-003",
+  "count": 14,
+  "screenshots": [
+    "app/app-b1-home-light-390x844.png",
+    "dark-mode/app-b1-home-dark-390x844.png",
+    "app/app-b1-parent-light-390x844.png",
+    "pro/pro-b2a2-dashboard-light-390x844.png",
+    "dark-mode/pro-b2a2-dashboard-dark-390x844.png",
+    "pro/pro-b2a2-attendance-light-390x844.png",
+    "responsive/pro-attendance-320x568.png",
+    "interactions/pro-payment-entry-390x844.png",
+    "console/console-b3c3-dashboard-light-1440x900.png",
+    "dark-mode/console-b3c3-dashboard-dark-1440x900.png",
+    "console/console-attendance-matrix-1440x900.png",
+    "console/console-finance-1440x900.png",
+    "interactions/console-csv-wizard-1440x900.png",
+    "interactions/console-onboarding-1440x900.png"
+  ]
+}

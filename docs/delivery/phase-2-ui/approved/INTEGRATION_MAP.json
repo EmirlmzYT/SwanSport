@@ -1,0 +1,9 @@
+{
+  "task_id": "SS-P2-003",
+  "target_total": 76,
+  "mappings": [
+    { "product": "app", "screens": "APP-01..APP-23", "count": 23, "approved_file": "design_lab/swansport_ui/lib/approved/products/app/approved_app_shell.dart", "production_root": "apps/swansport_app/lib/features/", "supabase_coupled": false },
+    { "product": "pro", "screens": "PRO-01..PRO-25", "count": 25, "approved_file": "design_lab/swansport_ui/lib/approved/products/pro/approved_pro_shell.dart", "production_root": "apps/swansport_pro/lib/features/", "supabase_coupled": false },
+    { "product": "console", "screens": "CONSOLE-01..CONSOLE-28", "count": 28, "approved_file": "design_lab/swansport_ui/lib/approved/products/console/approved_console_shell.dart", "production_root": "apps/swansport_console/lib/", "supabase_coupled": false }
+  ]
+}
