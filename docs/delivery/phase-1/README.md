@@ -28,3 +28,15 @@ SS-P0-004'ten devralınan App, Pro ve Console giriş ekranları; sporcu listelem
 Kulüp ilk kurulumu, 20 kişilik takımın CSV ile oluşturulması, takım/antrenör/veli akışları, 18/2 yoklamanın UI kaydı ve offline geri dönüşü, 20.000/15.500/4.500 finans UI kabulü, duyurular ve iki kulüplü uçtan uca simülasyon tamamlanmadı. App/Pro web ve Android derlemeleri bu turda çalıştırılmadı. [Kalan işler](REMAINING_ISSUES.md). Bu kontrol noktası pilot onayı değildir.
 
 **Faz 2 kararı:** Bekle. Önce Faz 1 işlevleri ve gerçek kullanıcı kabulü tamamlanmalı.
+
+## SS-P1-002 devam kontrol noktası
+
+Bu bölüm yukarıdaki **SS-P1-001** testlerini yeniden yapılmış saymaz. Güncel görev durumu [CHECKPOINT.md](CHECKPOINT.md), makine okunur kabul [ACCEPTANCE.json](ACCEPTANCE.json), işlevsel arayüz sınırları [UI_INTEGRATION_CONTRACT.md](UI_INTEGRATION_CONTRACT.md) ve [ekran galerisi](gallery/index.html) içinde.
+
+- App rol rehberinin kaldığı adım kaydediliyor (`92af7ed`, hedefli 12/12 test). Dokuz adımlı boş kulüp kurulumu açık.
+- Console Cloudflare Pages SPA yönlendirmesi doğrulandı (`6fa59c5`, Node 3/3, gerçek tarayıcı rotaları). Canlı dağıtım yapılmadı.
+- Chrome gerçek Console UI’da Swan Akademi’ye 20 sentetik sporcu aktarıldı; aynı dosya tekrarında 20 kayıt atlandı. Nova Spor’a aynı 20 referans koduyla ayrıca 20 sporcu aktarıldı. Yerel veritabanında kulüp başına 20 kayıt bulundu. Hatalı CSV önizlemesi onayı engelledi. Hedefli Console CSV/form testleri 6/6.
+- Sporcu detayına mevcut servislerle takım sekmesi eklendi; widget testleri 2/2. Gerçek arayüzde iki takım görüldü, fakat hesapsız CSV sporcusunun takım üyeliği geçerli branş lisansı olmadığı için backend tarafından HTTP 400 / P0001 ile reddedildi. Lisans ve küçükler için veli ön koşulu aşılmadı. Takım kabulü açık.
+- App, Pro ve Console web release derlemeleri geçti. Pro Android release üç ABI için geçti. App Android release `google-services.json` eksikliği nedeniyle `:app:processReleaseGoogleServices` aşamasında durdu; başarılı olarak raporlanmadı.
+
+**Pilot: hazır değil. Faz 2C entegrasyonu: bekle.** WP-01–WP-12 açık kapsam ve engeller [kontrol noktasında](CHECKPOINT.md) tutuluyor.

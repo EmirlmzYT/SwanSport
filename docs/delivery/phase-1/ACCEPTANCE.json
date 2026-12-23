@@ -38,5 +38,35 @@
     }
   ],
   "pilot_readiness": "NOT_READY",
-  "phase_2_decision": "WAIT"
+  "phase_2_decision": "WAIT",
+  "ss_p1_002_checkpoint": {
+    "status": "IN_PROGRESS",
+    "branch": "codex/swansport-faz-1",
+    "csv_20_ui": {
+      "status": "PARTIAL_PASS",
+      "environment": "isolated local Supabase, Chrome 1366x768, synthetic accounts",
+      "swan_first": {"inserted": 20, "existing": 0, "failed": 0},
+      "swan_repeat": {"inserted": 0, "existing": 20, "failed": 0},
+      "nova_first_same_references": {"inserted": 20, "existing": 0, "failed": 0},
+      "database_reference_count": 40,
+      "invalid_csv": "duplicate reference and missing surname shown; import disabled",
+      "remaining": ["empty CSV", "partial import failure", "reopen persistence"]
+    },
+    "team_membership_ui": {
+      "status": "BLOCKED",
+      "observed": "two club teams visible; add request HTTP 400 P0001",
+      "reason": "Unlinked CSV athlete needs valid sport registration; minors additionally need verified guardian",
+      "screenshots": ["screenshots/console-team-memberships-1366x768.png", "screenshots/console-team-license-blocked-1366x768.png"]
+    },
+    "targeted_tests": {"csv_and_add_dialog": "6/6", "team_widget_and_message": "2/2"},
+    "builds": {
+      "app_web_release": "PASS",
+      "pro_web_release": "PASS",
+      "console_web_release": "PASS",
+      "pro_android_release": "PASS_THREE_ABIS",
+      "app_android_release": "BLOCKED_MISSING_GOOGLE_SERVICES_JSON"
+    },
+    "pilot_readiness": "NOT_READY",
+    "phase_2c_readiness": "WAIT"
+  }
 }

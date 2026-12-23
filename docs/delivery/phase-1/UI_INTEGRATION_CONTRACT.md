@@ -1,0 +1,19 @@
+# Faz 1 işlevsel arayüz sözleşmesi
+
+SS-P1-002 kontrol noktası. Faz 2C entegrasyonu için **hazır değil**. Buradaki bağlantılar mevcut üretim arayüzü ve servis sınırlarını anlatır; alternatif tasarım entegrasyonu yapılmadı.
+
+| Akış | Mevcut ekran / giriş | Veri ve komut | Yenileme / yetki |
+|---|---|---|---|
+| Sporcu listesi | Console `/sporcular`, `AthletesScreen` | `athletePageProvider`, `athleteCountProvider`, `AthleteService` | `activeClubProvider` kapsamı; ekleme ve CSV sonrası sayfa/sayı geçersizleştirilir. Yazma yalnız `club_admin`. |
+| CSV aktarımı | Console `AthleteImportDialog` | `AthleteService.importAthlete`, kulüp + `import_reference` benzersizliği | Satır önizlemesi ve açık onay; aynı referans tekrarında atlama; oturum/kulüp değişiminde komut kesilir. |
+| Sporcu takımları | Console sporcu detayındaki `Takımlar` sekmesi | `teamsProvider`, `teamRosterProvider`, `teamRosterAddCommandProvider`, `teamRosterRemoveCommandProvider` | Aktif kulübün takımları; yazma düğmeleri `club_admin` için. Yazmadan önce rol yeniden kontrol edilir. Başarı sonrası ilgili takım kadrosu yenilenir. |
+| App rol rehberi | App onboarding | Yerel kaydedilen rehber adımı | Uygulama yeniden açıldığında rehber devam eder; dokuz adımlı gerçek kulüp kurulumu henüz tamamlanmadı. |
+| Console web yolu | Cloudflare Pages `/konsol/` | `_redirects`, SPA shell | Doğrudan URL ve yenileme test edildi; yetki uygulama yönlendiricisi ve backend tarafından denetlenir. |
+
+## Takım üyeliği ön koşulu
+
+`supabase/migrations/0100_identity_membership_gate.sql` içindeki `_c1_require_athlete`, hesapsız sporcu için geçerli branş lisansı, küçükler için doğrulanmış veli bağı ister. Gerçek UI denemesinde CSV sporcusu bu koşuldan HTTP 400 / `P0001` aldı. Ekran artık lisans gereksinimini açıklıyor. Lisans/veli kayıt yolu tamamlanmadan takım atama kabulü verilemez.
+
+## Açık entegrasyon sınırları
+
+Antrenör takım yetkisi, veli çocuk seçimi ve önbellek temizliği, etkinlik kimliğiyle yoklama, offline kuyruk, finansal ters kayıt, duyuru hedeflemesi ve dashboard veri kaynakları WP-03–WP-10 gerçek kullanıcı kabullerini bekliyor. Bu modüller için sunum katmanına yeni başarı sözleşmesi tanımlanmadı. [Durum listesi](CHECKPOINT.md) ve [kalan işler](REMAINING_ISSUES.md).
