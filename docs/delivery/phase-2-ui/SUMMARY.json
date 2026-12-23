@@ -1,0 +1,42 @@
+{
+  "task_id": "SS-P2-001",
+  "phase": "2A",
+  "base_branch": "codex/phase-0-full-acceptance",
+  "base_commit": "4b61bf31bbf6387d422d1c17575b1dbc9c084ee9",
+  "design_branch": "antigravity/swansport-faz-2-ui",
+  "language": "tr",
+  "implemented_primary_surfaces": [
+    "SwanSport App",
+    "SwanSport Pro",
+    "SwanSport Console",
+    "Design System Component Gallery"
+  ],
+  "completed_screens_count": 25,
+  "reusable_components_count": 18,
+  "tested_viewports": [
+    "320x568",
+    "360x800",
+    "390x844",
+    "430x932",
+    "768x1024",
+    "1024x768",
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+  ],
+  "tests": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "flutter_web_build": "passed",
+    "wasm_dry_run": "passed"
+  },
+  "screenshot_count": 14,
+  "known_visual_issues": [],
+  "integration_readiness": "Hazır (constructor parametreleri ve callback tabanlı; Supabase bağımlılığı yok)",
+  "production_files_modified": 0,
+  "allowed_directories_only": [
+    "design_lab/swansport_ui/",
+    "docs/delivery/phase-2-ui/"
+  ]
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwanSport Faz 2A — Görsel Galeri</title>
+  <style>
+    :root { --bg: #f5f7fa; --card: #fff; --text: #101828; --muted: #475467; --border: #dde3ea; --brand: #007f83; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+    header { background: #0b1526; color: #fff; padding: 20px 24px; }
+    header h1 { margin: 0 0 6px; font-size: 22px; }
+    header p { margin: 0; color: rgba(255,255,255,0.78); font-size: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .btn { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 7px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    main { padding: 24px; max-width: 1440px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 260px; object-fit: contain; background: #eef2f6; cursor: zoom-in; padding: 8px; }
+    .meta { padding: 12px 14px; border-top: 1px solid var(--border); }
+    .meta h3 { margin: 0 0 4px; font-size: 15px; }
+    .meta span { font-size: 12px; color: var(--muted); }
+    .lightbox { position: fixed; inset: 0; background: rgba(11,21,38,0.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 8px; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SwanSport Faz 2A — Gerçek Flutter Ekran Görüntüleri</h1>
+    <p>SS-P2-001 • Tüm görseller çalışan Flutter UI motorundan sentetik verilerle üretilmiştir.</p>
+  </header>
+  <div class="controls">
+    <button class="btn active" data-filter="all">Tümü (14)</button>
+    <button class="btn" data-filter="app">SwanSport App</button>
+    <button class="btn" data-filter="pro">SwanSport Pro</button>
+    <button class="btn" data-filter="console">SwanSport Console</button>
+    <button class="btn" data-filter="design-system">Tasarım Sistemi</button>
+    <button class="btn" data-filter="dark-mode">Koyu Tema</button>
+    <button class="btn" data-filter="responsive">Responsive (320px)</button>
+  </div>
+  <main>
+    <div class="grid" id="grid"></div>
+  </main>
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" alt="Önizleme" />
+  </div>
+  <script>
+    const items = [
+      { cat: 'app', title: 'App — Veli / Sporcu Ana Sayfa', meta: '390×844 • Açık Tema', src: '../screenshots/app/app-home-390x844.png' },
+      { cat: 'app', title: 'App — Sosyal Akış', meta: '390×844 • Açık Tema', src: '../screenshots/app/app-social-390x844.png' },
+      { cat: 'dark-mode', title: 'App — Ana Sayfa (Koyu Tema)', meta: '390×844 • Koyu Tema', src: '../screenshots/dark-mode/app-home-dark-390x844.png' },
+      { cat: 'pro', title: 'Pro — Antrenör / Yönetici Paneli', meta: '390×844 • Açık Tema', src: '../screenshots/pro/pro-dashboard-390x844.png' },
+      { cat: 'pro', title: 'Pro — Canlı Yoklama (18 Var / 2 Yok)', meta: '390×844 • Açık Tema', src: '../screenshots/pro/pro-attendance-390x844.png' },
+      { cat: 'dark-mode', title: 'Pro — Canlı Yoklama (Koyu Tema)', meta: '390×844 • Koyu Tema', src: '../screenshots/dark-mode/pro-attendance-dark-390x844.png' },
+      { cat: 'responsive', title: 'Pro — Canlı Yoklama (Dar Ekran)', meta: '320×568 • Sıfır Taşma', src: '../screenshots/responsive/pro-attendance-320x568.png' },
+      { cat: 'console', title: 'Console — Genel Bakış Paneli', meta: '1366×768 • Açık Tema', src: '../screenshots/console/console-dashboard-1366x768.png' },
+      { cat: 'dark-mode', title: 'Console — Genel Bakış (Koyu Tema)', meta: '1366×768 • Koyu Tema', src: '../screenshots/dark-mode/console-dashboard-dark-1366x768.png' },
+      { cat: 'console', title: 'Console — Sporcu Yönetimi Tablosu', meta: '1366×768 • Açık Tema', src: '../screenshots/console/console-athletes-1366x768.png' },
+      { cat: 'console', title: 'Console — Yoklama Matrisi', meta: '1366×768 • Yapışkan Sütun', src: '../screenshots/console/console-attendance-matrix-1366x768.png' },
+      { cat: 'console', title: 'Console — Finans ve Aidat Paneli', meta: '1366×768 • 15.500 / 4.500 TL', src: '../screenshots/console/console-finance-1366x768.png' },
+      { cat: 'design-system', title: 'Tasarım Sistemi Galerisi (Açık)', meta: '1280×900 • Bileşenler & WCAG AA', src: '../screenshots/design-system/gallery-light-1280x900.png' },
+      { cat: 'dark-mode', title: 'Tasarım Sistemi Galerisi (Koyu)', meta: '1280×900 • Koyu Tema', src: '../screenshots/dark-mode/gallery-dark-1280x900.png' }
+    ];
+    const grid = document.getElementById('grid');
+    function render(filter) {
+      grid.innerHTML = items.filter(i => filter === 'all' || i.cat === filter).map(i => `
+        <article class="card">
+          <img src="${i.src}" alt="${i.title}" onclick="document.getElementById('lightbox-img').src='${i.src}';document.getElementById('lightbox').classList.add('open')" />
+          <div class="meta"><h3>${i.title}</h3><span>${i.meta}</span></div>
+        </article>`).join('');
+    }
+    document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      render(b.dataset.filter);
+    }));
+    render('all');
+  </script>
+</body>
+</html>
