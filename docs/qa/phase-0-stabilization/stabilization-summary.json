@@ -1,0 +1,17 @@
+{
+  "task_id": "SS-P0-002",
+  "audit_date": "2026-12-23",
+  "start_commit": "2e3857dffd0b621ee0329ef2b00c7a520b8c54f5",
+  "development_branch": "codex/phase-0-stabilization",
+  "last_tested_source_commit": "ae9227286f54067ed0254f97ae7efa4a455ec8b8",
+  "report_commit": null,
+  "status": "PARTIAL_BLOCKED",
+  "features": {"total": 200, "VERIFIED": 7, "AUTOMATED_TESTED": 3, "IMPLEMENTED_UNVERIFIED": 162, "PARTIAL": 2, "BLOCKED": 7, "INTENTIONALLY_DISABLED": 19, "untested_for_full_ui_acceptance": 193},
+  "bugs": {"baseline": 12, "new": 2, "tested_or_verified": 13, "remaining": {"P0": 0, "P1": 0, "P2": 0, "P3": 1}},
+  "tests": {"flutter": {"total": 1957, "passed": 1957, "failed": 0}, "node": {"total": 345, "passed": 345, "failed": 0, "skipped": 0}, "python": {"total": 45, "passed": 45, "failed": 0}, "suite_total": 2347, "suite_passed": 2347, "suite_failed": 0, "new_test_declarations": 12, "skipped_total": null, "analyze_packages_passed": 10, "format_check": {"passed": false, "selected_files": 729, "files_needing_format": 105}, "local_supabase": {"isolated_projects": 2, "migrations_each": 151, "phase2_acceptance_each": "6/6"}},
+  "builds": {"app_web": "PASS_COMPILE_ONLY", "pro_web": "PASS_COMPILE_ONLY", "console_web": "PASS_COMPILE_ONLY", "android_debug_clean_worktree": "FAIL_MISSING_LOCAL_FIREBASE_CONFIG", "android_debug_synthetic_config": "PASS_COMPILE_ONLY", "android_release_synthetic_config": "PASS_DEBUG_SIGNED_COMPILE_ONLY", "ios": "BLOCKED_WINDOWS_ENVIRONMENT"},
+  "github_actions": {"run_id": 51318595533, "source_commit": "ae9227286f54067ed0254f97ae7efa4a455ec8b8", "status": "SUCCESS", "jobs_passed": 15, "jobs_total": 15, "format_warning": true},
+  "release_readiness": {"controlled_pilot": false, "general_release": false},
+  "blockers": ["200 route/module full UI acceptance", "auth lifecycle and offline device recovery", "double payment/refund end-to-end", "physical Android and iOS validation"],
+  "next_recommended_task": "SS-P0-003: pilot-critical end-to-end acceptance"
+}

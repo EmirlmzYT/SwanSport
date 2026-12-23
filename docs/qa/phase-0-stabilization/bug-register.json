@@ -1,0 +1,21 @@
+{
+  "task_id": "SS-P0-002",
+  "baseline_count": 12,
+  "new_count": 2,
+  "bugs": [
+    {"id":"SS-BUG-001","severity":"P1","status":"TESTED","summary":"Kaydedilmeyen paket işlemi başarı gibi gösteriliyordu","commit":"e364db1","test":"coach discovery/cart widget regression","remaining_risk":"Gerçek satın alma akışı kapsam dışı"},
+    {"id":"SS-BUG-002","severity":"P1","status":"TESTED","summary":"Sabit antrenör ve sohbet hedefi","commit":"e364db1","test":"coach discovery widget regression","remaining_risk":"Gerçek antrenör randevusu uçtan uca denenmedi"},
+    {"id":"SS-BUG-003","severity":"P1","status":"TESTED","summary":"Doğrulanmamış telafi ve iade vaadi","commit":"e364db1","test":"coach discovery widget regression","remaining_risk":"İade süreci ayrı kabul ister"},
+    {"id":"SS-BUG-004","severity":"P1","status":"TESTED","summary":"Kulüp sayacı yükleme hatasında sıfır gösteriyordu","commit":"fc0de8b","test":"club cockpit widget tests","remaining_risk":"Canlı ekran kabulü açık"},
+    {"id":"SS-BUG-005","severity":"P2","status":"TESTED","summary":"Pro handoff ortak shell sözleşmesini bozuyordu","commit":"979ebb0","test":"shared shell 1/1 and handoff 6/6","remaining_risk":"Fiziksel cihaz navigasyonu açık"},
+    {"id":"SS-BUG-006","severity":"P2","status":"VERIFIED","summary":"Windows npx komut çözümlenemiyordu","commit":"3a90e40","test":"Node 16/16, two clean local Supabase acceptances","remaining_risk":"Diğer Windows sürümlerinde tekrar gerekebilir"},
+    {"id":"SS-BUG-007","severity":"P2","status":"TESTED","summary":"Var olmayan gider audit RPC çağrısı","commit":"1ee867f","test":"expense audit and closed period SQL acceptance","remaining_risk":"Finans ekranlarının tamamı kabul edilmedi"},
+    {"id":"SS-BUG-008","severity":"P2","status":"TESTED","summary":"Yerel test merkezi hata tanısı yetersizdi","commit":"3a90e40","test":"Node local command tests","remaining_risk":"Nadir CLI hata sınıfları açık"},
+    {"id":"SS-BUG-009","severity":"P3","status":"TESTED","summary":"product_ui CI paket matrisinde yoktu","commit":"497d5fc","test":"product_ui 2/2 and analyzer","remaining_risk":"CI remote koşusu henüz izlenmedi"},
+    {"id":"SS-BUG-010","severity":"P3","status":"PENDING","summary":"Repository biçim borcu","commit":null,"test":"dart format check exit 1; 105 of 729 selected files","remaining_risk":"Açık"},
+    {"id":"SS-BUG-011","severity":"P2","status":"TESTED","summary":"Pro ham auth hatası gösteriyordu","commit":"545f055","test":"targeted Pro auth 17/17","remaining_risk":"Gerçek kesinti UI kabulü açık"},
+    {"id":"SS-BUG-012","severity":"P2","status":"TESTED","summary":"Console yükleme ve erişim durumlarını ayırmıyordu","commit":"cb969f1","test":"targeted Console 5/5","remaining_risk":"Gerçek kesinti UI kabulü açık"},
+    {"id":"SS-BUG-013","severity":"P2","status":"TESTED","summary":"Kulüp paneli başvuru sayısını veli sayısı diye etiketliyordu","commit":"fc0de8b","test":"club cockpit widget tests","remaining_risk":"Gerçek kulüp ekranı kabulü açık"},
+    {"id":"SS-BUG-014","severity":"P2","status":"TESTED","summary":"Sıfır satır gider güncellemesi başarı dönebiliyordu","commit":"1ee867f","regression_commit":"ae92272","test":"expense update contract 1/1","remaining_risk":"Eşzamanlı finans işlemleri açık"}
+  ]
+}
