@@ -78,10 +78,10 @@ class _TeamMembershipTileState extends ConsumerState<_TeamMembershipTile> {
               : 'Sporcu takımdan çıkarıldı.'),
         ));
       }
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Takım üyeliği güncellenemedi.'),
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(teamMembershipErrorMessage(error)),
         ));
       }
     } finally {
@@ -125,4 +125,19 @@ class _TeamMembershipTileState extends ConsumerState<_TeamMembershipTile> {
       },
     );
   }
+}
+
+/// Turns known roster eligibility failures into actionable Turkish guidance.
+String teamMembershipErrorMessage(Object error) {
+  final message = error.toString();
+  if (message.contains('branş lisans kaydı gerekli')) {
+    return 'Bu sporcu için geçerli branş lisansı olmadan takım üyeliği oluşturulamaz.';
+  }
+  if (message.contains('Veli') || message.contains('veli')) {
+    return 'Reşit olmayan sporcu için doğrulanmış veli bağlantısı gerekli.';
+  }
+  if (message.contains('yetkisi değişti')) {
+    return 'Takım düzenleme yetkiniz değişti. Sayfayı yenileyin.';
+  }
+  return 'Takım üyeliği güncellenemedi.';
 }

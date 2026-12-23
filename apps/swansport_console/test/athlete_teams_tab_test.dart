@@ -5,6 +5,14 @@ import 'package:swansport_data/swansport_data.dart';
 import 'package:swansport_console/features/athletes/athlete_teams_tab.dart';
 
 void main() {
+  test('lisans engelini anlaşılır açıklar', () {
+    expect(
+      teamMembershipErrorMessage(
+          StateError('Hesapsız sporcu için branş lisans kaydı gerekli')),
+      contains('geçerli branş lisansı'),
+    );
+  });
+
   testWidgets('kulüp yöneticisi sporcuya takım ekler ve çıkarır',
       (tester) async {
     var member = false;
