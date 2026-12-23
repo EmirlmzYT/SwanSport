@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "test": "node --test gallery_test.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

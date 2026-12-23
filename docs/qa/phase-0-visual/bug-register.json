@@ -1,0 +1,22 @@
+{
+  "task_id": "SS-P0-003",
+  "bugs": [
+    {
+      "id": "SS-VIS-001",
+      "severity": "P2",
+      "status": "RETESTED",
+      "route_id": "F118",
+      "application": "Pro",
+      "previous_behavior": "390x844 panelde okunmamış bildirim rozeti kesiliyordu",
+      "root_cause": "Üç uzun durum etiketi yatay kayan tek satırda tutuluyordu",
+      "change": "Dar ekranda iki kısa görsel etiket ve tam erişilebilirlik etiketi",
+      "source_path": "apps/swansport_pro/lib/features/dashboard/pro_dashboard_screen.dart",
+      "test_path": "apps/swansport_pro/test/pro_dashboard_status_wrap_test.dart",
+      "fix_commit": "2547d17d3f3081a747efe78481b817bdd8ea9f08",
+      "before": "screenshots/54-before-after/SS-VIS-001-before.png",
+      "after": "screenshots/21-pro-dashboard/F118-pro-dashboard-manager-390x844.png",
+      "test_result": "6/6 targeted widget tests; local manager UI login HTTP 200 and visual retest",
+      "remaining_risk": "Other viewport and dashboard action acceptance pending"
+    }
+  ]
+}

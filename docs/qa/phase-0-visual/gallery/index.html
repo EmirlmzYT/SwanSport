@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SwanSport · SS-P0-003 gerçek ekran galerisi</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #142033; background: #f3f6f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #0c2336; color: white; padding: 24px; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; color: #bdd6df; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px; background: white; position: sticky; top: 0; z-index: 2; border-bottom: 1px solid #d7e0e8; }
+    .toolbar input, .toolbar select { padding: 10px; border: 1px solid #c7d2dc; border-radius: 8px; background: white; min-width: 130px; }
+    .toolbar input { flex: 1; }
+    .counts { padding: 12px 20px; color: #466070; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 16px; padding: 0 20px 30px; }
+    .card { background: white; border: 1px solid #d8e2e9; border-radius: 12px; overflow: hidden; cursor: pointer; text-align: left; color: inherit; padding: 0; }
+    .card img { width: 100%; height: 245px; object-fit: contain; background: #e8eef2; }
+    .card div { padding: 10px; }
+    .card strong, .card small { display: block; }
+    .card small { color: #5a6b7b; line-height: 1.5; }
+    .flag { color: #a3332a !important; }
+    .compare { padding: 0 20px 24px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .compare-grid img { width: 100%; max-height: 440px; object-fit: contain; background: white; border: 1px solid #d8e2e9; }
+    dialog { border: 0; border-radius: 12px; padding: 0; max-width: min(96vw,1100px); max-height: 96vh; }
+    dialog::backdrop { background: #071525d9; }
+    .viewer-head, .viewer-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+    .viewer-head button, .viewer-nav button { border: 0; background: #e1eef0; border-radius: 7px; padding: 9px; cursor: pointer; }
+    .viewer img { display: block; max-width: 95vw; max-height: 80vh; object-fit: contain; margin: auto; }
+    @media(max-width:600px) { header { padding: 18px; } .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 0 8px 20px; } .card img { height: 160px; } .toolbar { position: static; } .compare-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><h1>SwanSport · Gerçek Ekran Galerisi</h1><p>SS-P0-003 · İzole yerel test ortamından alınan görüntüler</p></header>
+  <div class="toolbar">
+    <input id="search" aria-label="Ekran veya rota ara" placeholder="Ekran, rota ID veya modül ara">
+    <select id="app"><option value="">Tüm uygulamalar</option></select>
+    <select id="role"><option value="">Tüm roller</option></select>
+    <select id="state"><option value="">Tüm durumlar</option></select>
+    <select id="bug"><option value="">Tüm ekranlar</option><option value="issue">Hata bulunanlar</option><option value="fixed">Düzeltilenler</option></select>
+  </div>
+  <div class="counts" id="counts"></div>
+  <section class="compare" id="compare"></section>
+  <main class="grid" id="grid"></main>
+  <dialog id="dialog">
+    <div class="viewer-head"><strong id="viewer-title"></strong><button id="close" aria-label="Kapat">✕</button></div>
+    <div class="viewer"><img id="viewer-image" alt=""></div>
+    <div class="viewer-nav"><button id="prev">← Önceki</button><button id="next">Sonraki →</button></div>
+  </dialog>
+  <script type="application/json" id="data">[{"screenshot_id":"SS003-S001","route_id":"F8","application":"App","role":"guest","screen_name":"PublicLandingScreen","route":"/landing (opened from /)","viewport":"390x844","platform":"Chrome web","theme":"light","state":"guest loaded","source_commit":"02b2ebf84fbeac1687a1ddb22b658488f4e5e978","file_path":"screenshots/01-app-auth/F008-app-public-landing-390x844.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS003-S002","route_id":null,"application":"Pro","role":"unauthenticated","screen_name":"Pro login gate","route":"/panel redirect","viewport":"390x844","platform":"Chrome web","theme":"light","state":"login form loaded","source_commit":"02b2ebf84fbeac1687a1ddb22b658488f4e5e978","file_path":"screenshots/20-pro-auth/pro-login-390x844.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS003-S003","route_id":null,"application":"Console","role":"unauthenticated","screen_name":"Console login gate","route":"/","viewport":"1366x768","platform":"Chrome web","theme":"dark","state":"login form loaded","source_commit":"02b2ebf84fbeac1687a1ddb22b658488f4e5e978","file_path":"screenshots/40-console-auth/console-login-1366x768.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS003-S004","route_id":"F118","application":"Pro","role":"club_admin","screen_name":"ProDashboardScreen","route":"/panel","viewport":"390x844","platform":"Chrome web","theme":"light","state":"before fix, notification chip clipped","source_commit":"02b2ebf84fbeac1687a1ddb22b658488f4e5e978","file_path":"screenshots/54-before-after/SS-VIS-001-before.png","related_bug_id":"SS-VIS-001","verification_result":"ISSUE_FOUND"},{"screenshot_id":"SS003-S005","route_id":"F118","application":"Pro","role":"club_admin","screen_name":"ProDashboardScreen","route":"/panel","viewport":"390x844","platform":"Chrome web","theme":"light","state":"after fix, two status labels fully visible","source_commit":"2547d17d3f3081a747efe78481b817bdd8ea9f08","file_path":"screenshots/21-pro-dashboard/F118-pro-dashboard-manager-390x844.png","related_bug_id":"SS-VIS-001","verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS003-S006","route_id":"F6","application":"App","role":"guest","screen_name":"AuthScreen","route":"/auth via guest CTA","viewport":"390x844","platform":"Chrome web","theme":"light","state":"login form opened","source_commit":"2547d17d3f3081a747efe78481b817bdd8ea9f08","file_path":"screenshots/01-app-auth/F006-app-login-390x844.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS003-S007","route_id":"F36","application":"App","role":"club_admin","screen_name":"FeedScreen","route":"/akis","viewport":"390x844","platform":"Chrome web","theme":"light","state":"manager feed loaded","source_commit":"2547d17d3f3081a747efe78481b817bdd8ea9f08","file_path":"screenshots/02-app-home/F036-app-feed-manager-390x844.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS003-S008","route_id":"F124","application":"Pro","role":"club_admin","screen_name":"SharedLiveAttendanceScreen","route":"/operasyon/yoklama via quick action","viewport":"390x844","platform":"Chrome web","theme":"light","state":"20-athlete attendance loaded","source_commit":"2547d17d3f3081a747efe78481b817bdd8ea9f08","file_path":"screenshots/24-pro-attendance/F124-pro-attendance-manager-390x844.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS003-S009","route_id":"F124","application":"Pro","role":"club_admin","screen_name":"SharedLiveAttendanceScreen","route":"/operasyon/yoklama via quick action","viewport":"390x844","platform":"Chrome web","theme":"light","state":"first athlete saved and server confirmed","source_commit":"2547d17d3f3081a747efe78481b817bdd8ea9f08","file_path":"screenshots/24-pro-attendance/F124-pro-attendance-saved-390x844.png","related_bug_id":null,"verification_result":"PARTIAL"},{"screenshot_id":"SS003-S010","route_id":null,"application":"Console","role":"club_admin","screen_name":"ConsoleDashboard","route":"/","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"manager dashboard loaded","source_commit":"2547d17d3f3081a747efe78481b817bdd8ea9f08","file_path":"screenshots/41-console-dashboard/console-manager-1366x768.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS003-S011","route_id":"F8","application":"App","role":"guest","screen_name":"PublicLandingScreen","route":"/landing","viewport":"1080x2400","platform":"Android emulator","theme":"light","state":"guest loaded after native launch","source_commit":"2547d17d3f3081a747efe78481b817bdd8ea9f08","file_path":"screenshots/55-android/app-emulator-later.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS003-S012","route_id":null,"application":"Pro","role":"unauthenticated","screen_name":"Pro login gate","route":"native launch","viewport":"1080x2400","platform":"Android emulator","theme":"light","state":"login form loaded; auth untested","source_commit":"2547d17d3f3081a747efe78481b817bdd8ea9f08","file_path":"screenshots/55-android/pro-emulator-later.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"}]</script>
+  <script>
+    const rows = JSON.parse(document.getElementById('data').textContent);
+    const $ = id => document.getElementById(id);
+    let shown = [], selected = 0;
+    function options(id, values) {
+      for (const value of [...new Set(values)].sort()) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = value;
+        $(id).append(option);
+      }
+    }
+    options('app', rows.map(x => x.application));
+    options('role', rows.map(x => x.role));
+    options('state', rows.map(x => x.verification_result));
+    function render() {
+      const q = $('search').value.toLocaleLowerCase('tr');
+      shown = rows.filter(x =>
+        (!$('app').value || x.application === $('app').value) &&
+        (!$('role').value || x.role === $('role').value) &&
+        (!$('state').value || x.verification_result === $('state').value) &&
+        (!$('bug').value || ($('bug').value === 'issue' ? x.verification_result === 'ISSUE_FOUND' : !!x.related_bug_id && x.verification_result !== 'ISSUE_FOUND')) &&
+        (!q || [x.route_id, x.route, x.screen_name, x.application, x.state].join(' ').toLocaleLowerCase('tr').includes(q)));
+      const reviewedRoutes = new Set(rows.map(x => x.route_id).filter(Boolean));
+      $('counts').textContent = `${shown.length} görüntü · ${rows.filter(x => x.verification_result === 'VISUALLY_REVIEWED').length} görsel incelendi · ${200 - reviewedRoutes.size} rota görsel kabulü bekliyor`;
+      $('grid').replaceChildren(...shown.map((x, i) => {
+        const button = document.createElement('button');
+        button.className = 'card';
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.src = '../' + x.file_path;
+        img.alt = x.screen_name;
+        const info = document.createElement('div');
+        const title = document.createElement('strong');
+        title.textContent = `${x.route_id || '—'} · ${x.screen_name}`;
+        const meta = document.createElement('small');
+        meta.textContent = `${x.application} · ${x.role} · ${x.viewport}`;
+        const state = document.createElement('small');
+        state.textContent = x.state;
+        if (x.related_bug_id) state.className = 'flag';
+        info.append(title, meta, state);
+        button.append(img, info);
+        button.onclick = () => open(i);
+        return button;
+      }));
+    }
+    function open(index) {
+      if (!shown.length) return;
+      selected = (index + shown.length) % shown.length;
+      const item = shown[selected];
+      $('viewer-title').textContent = `${item.route_id || '—'} · ${item.screen_name} · ${item.state}`;
+      $('viewer-image').src = '../' + item.file_path;
+      $('viewer-image').alt = item.screen_name;
+      $('dialog').showModal();
+    }
+    $('close').onclick = () => $('dialog').close();
+    $('prev').onclick = () => open(selected - 1);
+    $('next').onclick = () => open(selected + 1);
+    document.addEventListener('keydown', event => {
+      if (!$('dialog').open) return;
+      if (event.key === 'ArrowLeft') open(selected - 1);
+      if (event.key === 'ArrowRight') open(selected + 1);
+    });
+    for (const id of ['search', 'app', 'role', 'state', 'bug']) $(id).addEventListener(id === 'search' ? 'input' : 'change', render);
+    const before = rows.find(x => x.related_bug_id === 'SS-VIS-001' && x.verification_result === 'ISSUE_FOUND');
+    const after = rows.find(x => x.related_bug_id === 'SS-VIS-001' && x.verification_result === 'VISUALLY_REVIEWED');
+    if (before && after) {
+      const heading = document.createElement('h2');
+      heading.textContent = 'SS-VIS-001 · Önce / Sonra';
+      const compare = document.createElement('div');
+      compare.className = 'compare-grid';
+      for (const [item, label] of [[before, 'Önce · kesilen rozet'], [after, 'Sonra · tam görünür rozet']]) {
+        const figure = document.createElement('figure');
+        const img = document.createElement('img');
+        img.src = '../' + item.file_path;
+        img.alt = label;
+        const caption = document.createElement('figcaption');
+        caption.textContent = label;
+        figure.append(img, caption);
+        compare.append(figure);
+      }
+      $('compare').append(heading, compare);
+    }
+    render();
+  </script>
+</body>
+</html>

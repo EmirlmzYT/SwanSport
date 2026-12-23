@@ -1,0 +1,3 @@
+# Pro görsel denetimi
+
+390×844 Chrome'da [giriş](screenshots/20-pro-auth/pro-login-390x844.png), [yönetici paneli](screenshots/21-pro-dashboard/F118-pro-dashboard-manager-390x844.png), [20 sporculu yoklama](screenshots/24-pro-attendance/F124-pro-attendance-manager-390x844.png) ve [sunucu onaylı kayıt](screenshots/24-pro-attendance/F124-pro-attendance-saved-390x844.png) görüntülendi. Android debug APK derlendi, kuruldu ve [yerel giriş ekranı](screenshots/55-android/pro-emulator-later.png) açıldı; Android oturum açma denenmedi. Firebase bildirim başlatması test paketinde yapılandırma olmadığından atlandı. Panel rozet kırpılması `SS-VIS-001` düzeltildi. Pro rotalarının 49 tanesinin tümü kabul edilmedi.

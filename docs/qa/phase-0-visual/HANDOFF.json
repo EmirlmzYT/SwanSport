@@ -1,0 +1,22 @@
+{
+  "task_id": "SS-P0-003",
+  "branch": "codex/phase-0-visual-acceptance",
+  "base_commit": "02b2ebf84fbeac1687a1ddb22b658488f4e5e978",
+  "source_fix_commit": "2547d17d3f3081a747efe78481b817bdd8ea9f08",
+  "status": "IN_PROGRESS",
+  "current_stage": "report_validation_and_delivery",
+  "completed": [
+    "Isolated backend and synthetic fixture",
+    "Three web runtime logins",
+    "Android App and Pro native launch",
+    "Pro attendance server save",
+    "200 route matrix",
+    "23 reports",
+    "Screenshot gallery",
+    "SS-VIS-001 fixed and retested"
+  ],
+  "next_action": "Validate links and publish only after screenshot repository privacy is resolved",
+  "blockers": [
+    "GitHub repository currently public; user requested private screenshot storage"
+  ]
+}
