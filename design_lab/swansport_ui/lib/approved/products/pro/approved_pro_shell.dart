@@ -45,6 +45,7 @@ class ApprovedProShell extends StatefulWidget {
     required this.onSelectTeam,
     required this.onSwitchClub,
     this.initialScreenId = 'PRO-02',
+    this.initialSelectedAthleteId,
   });
 
   final ApprovedViewState state;
@@ -55,6 +56,7 @@ class ApprovedProShell extends StatefulWidget {
   final ValueChanged<String> onSelectTeam;
   final ValueChanged<String> onSwitchClub;
   final String initialScreenId;
+  final String? initialSelectedAthleteId;
 
   @override
   State<ApprovedProShell> createState() => _ApprovedProShellState();
@@ -62,9 +64,18 @@ class ApprovedProShell extends StatefulWidget {
 
 class _ApprovedProShellState extends State<ApprovedProShell> {
   late String _screenId = widget.initialScreenId;
+  late String? _selectedAthleteId = widget.initialSelectedAthleteId;
   String _search = '';
   final _amountCtrl = TextEditingController(text: '500');
   String _method = 'Havale';
+
+  ApprovedAthleteModel? _findSelectedAthlete(ApprovedViewState s) {
+    if (_selectedAthleteId == null) return null;
+    for (final a in s.athletes) {
+      if (a.id == _selectedAthleteId) return a;
+    }
+    return null;
+  }
 
   static const _navItems = [
     ApprovedNavDest(id: 'PRO-02', label: 'Panel', icon: Icons.dashboard_outlined, selectedIcon: Icons.dashboard),
@@ -169,7 +180,7 @@ class _ApprovedProShellState extends State<ApprovedProShell> {
       'PRO-07' => _attendanceHistory(context, s),
       'PRO-08' => _attendanceReports(context, s),
       'PRO-09' => _athleteList(context, s),
-      'PRO-10' => _athleteDetail(context, s.athletes.first),
+      'PRO-10' => _athleteDetail(context, _findSelectedAthlete(s)),
       'PRO-11' => _athleteForm(context, 'Yeni Sporcu Ekle'),
       'PRO-12' => _athleteForm(context, 'Sporcu Düzenle'),
       'PRO-13' => _teamsView(context, s),
@@ -265,6 +276,49 @@ class _ApprovedProShellState extends State<ApprovedProShell> {
             Expanded(child: _tile(context, Icons.campaign_outlined, 'Duyuru', 'Yeni oluştur', () => _go('PRO-22'))),
           ],
         ),
+        const SizedBox(height: 16),
+        Text('Atanan Takımlar', style: ApprovedTokens.display(context, size: 15.5)),
+        const SizedBox(height: 8),
+        for (final t in s.teams) ...[
+          ApprovedCard(
+            onTap: () { widget.onSelectTeam(t.id); _go('PRO-06'); },
+            child: Row(
+              children: [
+                ApprovedAvatar(name: t.name, size: 36),
+                const SizedBox(width: 10),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(t.name, style: ApprovedTokens.body(context, size: 13.5, weight: FontWeight.w700)), Text('${t.branch} • ${t.schedule}', style: ApprovedTokens.caption(context, size: 11))])),
+                ApprovedPill(label: '%${t.attendanceRate}'),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+        const SizedBox(height: 10),
+        Text('Bekleyen Görevler & Hatırlatmalar', style: ApprovedTokens.display(context, size: 15.5)),
+        const SizedBox(height: 8),
+        ApprovedCard(
+          onTap: () => _go('PRO-06'),
+          child: Row(
+            children: [
+              Icon(Icons.pending_actions_outlined, color: ApprovedTokens.warning(context)),
+              const SizedBox(width: 10),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Yoklama onayı bekliyor', style: ApprovedTokens.body(context, size: 13, weight: FontWeight.w700)), Text('${s.activeTeam.name} • ${s.presentCount} Var • ${s.absentCount} Yok', style: ApprovedTokens.caption(context, size: 11))])),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        for (final p in s.posts.take(1))
+          ApprovedCard(
+            onTap: () => _go('PRO-24'),
+            child: Row(
+              children: [
+                Icon(Icons.campaign_outlined, color: ApprovedTokens.accent(context)),
+                const SizedBox(width: 10),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(p.title, style: ApprovedTokens.body(context, size: 13, weight: FontWeight.w700)), Text(p.timeLabel, style: ApprovedTokens.caption(context, size: 11))])),
+              ],
+            ),
+          ),
       ],
     );
   }
@@ -513,13 +567,24 @@ class _ApprovedProShellState extends State<ApprovedProShell> {
           ApprovedButton(label: 'Yeni Sporcu Ekle', icon: Icons.person_add_outlined, expand: true, compact: true, onPressed: () => _go('PRO-11')),
           const SizedBox(height: 10),
           for (final a in s.athletes) ...[
-            ApprovedCard(onTap: () => _go('PRO-10'), child: Row(children: [ApprovedAvatar(name: a.name), const SizedBox(width: 10), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(a.name, style: ApprovedTokens.body(context, weight: FontWeight.w700)), Text('#${a.jersey} • ${a.position} • ${a.teamName}', style: ApprovedTokens.caption(context))])), ApprovedPill(label: a.isPaid ? 'Ödendi' : (a.isPartial ? 'Kısmi' : 'Borçlu'))])),
+            ApprovedCard(onTap: () => setState(() { _selectedAthleteId = a.id; _screenId = 'PRO-10'; }), child: Row(children: [ApprovedAvatar(name: a.name), const SizedBox(width: 10), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(a.name, style: ApprovedTokens.body(context, weight: FontWeight.w700)), Text('#${a.jersey} • ${a.position} • ${a.teamName}', style: ApprovedTokens.caption(context))])), ApprovedPill(label: a.isPaid ? 'Ödendi' : (a.isPartial ? 'Kısmi' : 'Borçlu'))])),
             const SizedBox(height: 8),
           ],
         ],
       );
 
-  Widget _athleteDetail(BuildContext context, ApprovedAthleteModel a) => ListView(padding: const EdgeInsets.all(16), children: [ApprovedCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(a.name, style: ApprovedTokens.display(context, size: 19)), Text('${a.teamName} • ${a.position} • #${a.jersey}', style: ApprovedTokens.caption(context)), const SizedBox(height: 8), Text('Veli: ${a.parentName} (${a.parentPhone})'), Text('Katılım: %${a.attendanceRate} • Kalan aidat: ${formatTrLira(a.outstanding)}'), const SizedBox(height: 12), ApprovedButton(label: 'Düzenle', compact: true, onPressed: () => _go('PRO-12'))]))]);
+  Widget _athleteDetail(BuildContext context, ApprovedAthleteModel? a) {
+    if (a == null) {
+      return ApprovedStateView(
+        icon: Icons.person_search_outlined,
+        title: 'Sporcu seçilmedi',
+        message: 'Detaylarını görmek için sporcu listesinden bir kayıt seçin.',
+        actionLabel: 'Sporculara dön',
+        onAction: () => _go('PRO-09'),
+      );
+    }
+    return ListView(padding: const EdgeInsets.all(16), children: [ApprovedCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(a.name, style: ApprovedTokens.display(context, size: 19)), Text('${a.id} • ${a.teamName} • ${a.position} • #${a.jersey}', style: ApprovedTokens.caption(context)), const SizedBox(height: 8), Text('Veli: ${a.parentName} (${a.parentPhone})'), Text('Katılım: %${a.attendanceRate} • Kalan aidat: ${formatTrLira(a.outstanding)}'), const SizedBox(height: 12), ApprovedButton(label: 'Düzenle', compact: true, onPressed: () => _go('PRO-12'))]))]);
+  }
   Widget _athleteForm(BuildContext context, String title) => ListView(padding: const EdgeInsets.all(16), children: [Text(title, style: ApprovedTokens.display(context, size: 18)), const SizedBox(height: 12), const TextField(decoration: InputDecoration(labelText: 'Ad Soyad')), const SizedBox(height: 10), const TextField(decoration: InputDecoration(labelText: 'Takım')), const SizedBox(height: 14), ApprovedButton(label: 'Kaydet (Simülasyon)', expand: true, onPressed: () => _go('PRO-09'))]);
   Widget _loginView(BuildContext context) => ListView(padding: const EdgeInsets.all(20), children: [Center(child: ApprovedTokens.logo(size: 52)), const SizedBox(height: 14), ApprovedCard(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Text('SwanSport Pro Giriş', style: ApprovedTokens.display(context, size: 19)), const SizedBox(height: 12), const TextField(decoration: InputDecoration(labelText: 'E-posta')), const SizedBox(height: 10), const TextField(obscureText: true, decoration: InputDecoration(labelText: 'Şifre')), const SizedBox(height: 14), ApprovedButton(label: 'Giriş Yap', expand: true, onPressed: () => _go('PRO-02'))]))]);
   Widget _clubTeamPicker(BuildContext context, ApprovedViewState s) => ListView(padding: const EdgeInsets.all(16), children: [Text('Kulüpler', style: ApprovedTokens.display(context, size: 15)), const SizedBox(height: 8), for (final c in s.clubs) ...[ApprovedCard(onTap: () { widget.onSwitchClub(c.id); _go('PRO-02'); }, child: Row(children: [Expanded(child: Text(c.name, style: ApprovedTokens.body(context, weight: FontWeight.w700))), if (c.id == s.activeClub.id) const ApprovedPill(label: 'Aktif')])), const SizedBox(height: 8)], const SizedBox(height: 10), Text('Takımlar', style: ApprovedTokens.display(context, size: 15)), const SizedBox(height: 8), for (final t in s.teams) ...[ApprovedCard(onTap: () { widget.onSelectTeam(t.id); _go('PRO-02'); }, child: Row(children: [Expanded(child: Text(t.name, style: ApprovedTokens.body(context, weight: FontWeight.w700))), Text('${t.athleteCount} sporcu', style: ApprovedTokens.caption(context))])), const SizedBox(height: 8)]]);

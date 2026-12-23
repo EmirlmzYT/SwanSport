@@ -3,6 +3,10 @@ import '../../components/common/swan_ui.dart';
 import '../../components/glass/swan_glass.dart';
 import '../../foundation/approved_tokens.dart';
 import '../../models/approved_models.dart';
+import 'console_finance_screens.dart';
+import 'console_ops_screens.dart';
+import 'console_roster_screens.dart';
+import 'console_wizards.dart';
 
 /// Onaylı B3 + C3 SwanSport Console ekran kimlikleri (CONSOLE-01..CONSOLE-28 — toplam 28 ekran).
 const List<({String id, String title, String group, IconData icon})> kConsoleScreens = [
@@ -37,6 +41,7 @@ const List<({String id, String title, String group, IconData icon})> kConsoleScr
 ];
 
 /// Onaylı B3 Swan Glass masaüstü kabuğu + C3 Athletic veri görselleştirme.
+/// Hiçbir genel placeholder içermez; tüm 28 ekran kendi özel bileşenine yönlenir.
 class ApprovedConsoleShell extends StatefulWidget {
   const ApprovedConsoleShell({
     super.key,
@@ -44,12 +49,18 @@ class ApprovedConsoleShell extends StatefulWidget {
     required this.onRecordPayment,
     required this.onSwitchClub,
     this.initialScreenId = 'CONSOLE-02',
+    this.initialSelectedAthleteId,
+    this.initialSelectedTeamId,
+    this.initialSelectedTransactionId,
   });
 
   final ApprovedViewState state;
   final PaymentOutcome Function(String athleteId, double amount, String method) onRecordPayment;
   final ValueChanged<String> onSwitchClub;
   final String initialScreenId;
+  final String? initialSelectedAthleteId;
+  final String? initialSelectedTeamId;
+  final String? initialSelectedTransactionId;
 
   @override
   State<ApprovedConsoleShell> createState() => _ApprovedConsoleShellState();
@@ -57,20 +68,46 @@ class ApprovedConsoleShell extends StatefulWidget {
 
 class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
   late String _screenId = widget.initialScreenId;
+  late String? _selectedAthleteId = widget.initialSelectedAthleteId;
+  late String? _selectedTeamId = widget.initialSelectedTeamId;
+  late String? _selectedTransactionId = widget.initialSelectedTransactionId;
   bool _collapsed = false;
   String _search = '';
-  int _csvStep = 0;
-  int _onboardStep = 0;
 
   static final List<ApprovedNavDest> _sidebarItems = [
     for (final s in kConsoleScreens.where((e) => const [
-          'CONSOLE-02', 'CONSOLE-03', 'CONSOLE-08', 'CONSOLE-10', 'CONSOLE-13',
-          'CONSOLE-15', 'CONSOLE-17', 'CONSOLE-19', 'CONSOLE-07', 'CONSOLE-24', 'CONSOLE-25',
+          'CONSOLE-02', 'CONSOLE-03', 'CONSOLE-08', 'CONSOLE-10', 'CONSOLE-12',
+          'CONSOLE-13', 'CONSOLE-15', 'CONSOLE-16', 'CONSOLE-17', 'CONSOLE-18',
+          'CONSOLE-19', 'CONSOLE-21', 'CONSOLE-07', 'CONSOLE-24', 'CONSOLE-25', 'CONSOLE-26',
         ].contains(e.id)))
       ApprovedNavDest(id: s.id, label: s.title, icon: s.icon, selectedIcon: s.icon, group: s.group),
   ];
 
   void _go(String id) => setState(() => _screenId = id);
+
+  ApprovedAthleteModel? _findAthlete(ApprovedViewState s) {
+    if (_selectedAthleteId == null) return null;
+    for (final a in s.athletes) {
+      if (a.id == _selectedAthleteId) return a;
+    }
+    return null;
+  }
+
+  ApprovedTeamModel? _findTeam(ApprovedViewState s) {
+    if (_selectedTeamId == null) return null;
+    for (final t in s.teams) {
+      if (t.id == _selectedTeamId) return t;
+    }
+    return null;
+  }
+
+  ApprovedTransactionModel? _findTransaction(ApprovedViewState s) {
+    if (_selectedTransactionId == null) return null;
+    for (final tx in s.transactions) {
+      if (tx.id == _selectedTransactionId) return tx;
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -159,29 +196,115 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
     return switch (_screenId) {
       'CONSOLE-02' => _executiveDashboard(context, s),
       'CONSOLE-03' => _athletesTable(context, s),
-      'CONSOLE-07' => _csvWizard(context),
+      'CONSOLE-04' => ConsoleAthleteDetailView(
+          athlete: _findAthlete(s),
+          onEdit: () => _go('CONSOLE-06'),
+          onBack: () => _go('CONSOLE-03'),
+        ),
+      'CONSOLE-05' => ConsoleAthleteFormView(
+          isEdit: false,
+          teams: s.teams,
+          onSave: () => _go('CONSOLE-03'),
+          onCancel: () => _go('CONSOLE-03'),
+        ),
+      'CONSOLE-06' => ConsoleAthleteFormView(
+          isEdit: true,
+          teams: s.teams,
+          athlete: _findAthlete(s),
+          onSave: () => _go('CONSOLE-04'),
+          onCancel: () => _go('CONSOLE-04'),
+        ),
+      'CONSOLE-07' => ConsoleCsvImportView(
+          athletes: s.athletes,
+          onComplete: () => _go('CONSOLE-03'),
+        ),
+      'CONSOLE-08' => ConsoleTeamsView(
+          teams: s.teams,
+          onSelectTeam: (id) {
+            setState(() {
+              _selectedTeamId = id;
+              _screenId = 'CONSOLE-09';
+            });
+          },
+        ),
+      'CONSOLE-09' => ConsoleTeamDetailView(
+          team: _findTeam(s),
+          athletes: s.athletes,
+          onOpenAthlete: (id) {
+            setState(() {
+              _selectedAthleteId = id;
+              _screenId = 'CONSOLE-04';
+            });
+          },
+        ),
+      'CONSOLE-10' => ConsoleCoachesView(teams: s.teams),
+      'CONSOLE-11' => const ConsoleStaffRolesView(),
+      'CONSOLE-12' => ConsoleParentsView(
+          athletes: s.athletes,
+          onOpenAthlete: (id) {
+            setState(() {
+              _selectedAthleteId = id;
+              _screenId = 'CONSOLE-04';
+            });
+          },
+        ),
+      'CONSOLE-13' => ConsoleScheduleView(sessions: s.sessions),
+      'CONSOLE-14' => ConsoleTrainingMgmtView(sessions: s.sessions, onOpenMatrix: () => _go('CONSOLE-15')),
       'CONSOLE-15' => _attendanceMatrix(context, s),
+      'CONSOLE-16' => ConsoleAttendanceReportsView(state: s),
       'CONSOLE-17' => _financeDashboard(context, s),
+      'CONSOLE-18' => ConsoleCollectionsView(
+          transactions: s.transactions,
+          onOpenTransaction: (id) {
+            setState(() {
+              _selectedTransactionId = id;
+              _screenId = 'CONSOLE-22';
+            });
+          },
+        ),
       'CONSOLE-19' => _debtorsScreen(context, s),
-      'CONSOLE-24' => _onboardingWizard(context),
-      _ => _genericStructuredScreen(context, s),
+      'CONSOLE-20' => ConsoleBulkDuesView(athletes: s.athletes),
+      'CONSOLE-21' => ConsoleIncomeExpensesView(
+          transactions: s.transactions,
+          onOpenTransaction: (id) {
+            setState(() {
+              _selectedTransactionId = id;
+              _screenId = 'CONSOLE-22';
+            });
+          },
+        ),
+      'CONSOLE-22' => ConsoleTransactionDetailView(
+          transaction: _findTransaction(s),
+          onBack: () => _go('CONSOLE-18'),
+        ),
+      'CONSOLE-23' => ConsoleFinancialReportsView(state: s),
+      'CONSOLE-24' => ConsoleOnboardingView(onFinish: () => _go('CONSOLE-02')),
+      'CONSOLE-25' => ConsoleClubSettingsView(club: s.activeClub),
+      'CONSOLE-26' => ConsoleAnnouncementsView(posts: s.posts),
+      'CONSOLE-27' => ConsoleNotificationsMgmtView(notifications: s.notifications),
+      'CONSOLE-28' => const ConsoleUserPreferencesView(),
+      _ => _executiveDashboard(context, s),
     };
   }
 
-  /// Yoğun 4 satırlı 12 sütunlu Executive Dashboard (B3 Glass + C3 Athletic).
+  /// Düzeltilmiş Executive Dashboard:
+  /// - Katılım (%90 / 18 Var • 2 Yok) ve Tahsilat (%77,5 / 15.500 / 4.500 TL) ayrı.
+  /// - Bugünkü oturumlar (24 Aralık) ve Yaklaşan etkinlikler (25-26 Aralık) ayrı.
   Widget _executiveDashboard(BuildContext context, ApprovedViewState s) {
-    final pct = s.totalAccrued <= 0 ? 0.0 : s.totalCollected / s.totalAccrued;
+    final collectionPct = s.totalAccrued <= 0 ? 0.0 : s.totalCollected / s.totalAccrued;
     final debtors = s.athletes.where((a) => !a.isPaid).toList();
+    final todaySessions = s.sessions.where((e) => e.dateLabel.startsWith('24 Aralık')).toList();
+    final upcomingSessions = s.sessions.where((e) => !e.dateLabel.startsWith('24 Aralık')).toList();
+
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        // SATIR 1 — KPI'lar
         LayoutBuilder(
           builder: (ctx, c) {
             final cols = c.maxWidth >= 900 ? 4 : (c.maxWidth >= 520 ? 2 : 1);
             final kpis = [
               _kpi(ctx, 'Aktif Sporcu', '${s.athletes.length}', '${s.teams.length} takım', Icons.groups_outlined, () => _go('CONSOLE-03')),
-              _kpi(ctx, 'Aylık Tahsilat', formatTrLira(s.totalCollected, decimals: false), 'Hedef ${formatTrLira(s.totalAccrued, decimals: false)}', Icons.payments_outlined, () => _go('CONSOLE-17'), color: ApprovedTokens.success(ctx)),
+              _kpi(ctx, 'Aylık Tahsilat', formatTrLira(s.totalCollected, decimals: false), '%${(collectionPct * 100).toStringAsFixed(1)} • Hedef ${formatTrLira(s.totalAccrued, decimals: false)}', Icons.payments_outlined, () => _go('CONSOLE-17'), color: ApprovedTokens.success(ctx)),
               _kpi(ctx, 'Kalan Borç', formatTrLira(s.totalOutstanding, decimals: false), '${debtors.length} açık bakiye', Icons.warning_amber_outlined, () => _go('CONSOLE-19'), color: ApprovedTokens.danger(ctx)),
               _kpi(ctx, 'Katılım Oranı', '%${s.attendanceRate}', '${s.presentCount} Var • ${s.absentCount} Yok', Icons.fact_check_outlined, () => _go('CONSOLE-15'), color: ApprovedTokens.accent(ctx)),
             ];
@@ -198,7 +321,6 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
           },
         ),
         const SizedBox(height: 14),
-        // SATIR 2 — C3 Analitik Grafikler
         LayoutBuilder(
           builder: (ctx, c) {
             final wide = c.maxWidth >= 820;
@@ -207,7 +329,7 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(children: [Text('Aylık Tahsilat Eğilimi (TL)', style: ApprovedTokens.body(ctx, weight: FontWeight.w700)), const Spacer(), const ApprovedPill(label: 'Son 6 ay')]),
+                  Row(children: [Text('Aylık Tahsilat Eğilimi (TL)', style: ApprovedTokens.body(ctx, weight: FontWeight.w700)), const Spacer(), ApprovedPill(label: '%${(collectionPct * 100).toStringAsFixed(1)} tahsil')]),
                   const SizedBox(height: 12),
                   ApprovedBarChart(values: s.collectionTrend, labels: s.trendLabels, height: 150, formatValue: (v) => '${(v / 1000).toStringAsFixed(1)}b'),
                 ],
@@ -218,11 +340,11 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Katılım Performansı (%)', style: ApprovedTokens.body(ctx, weight: FontWeight.w700)),
+                  Row(children: [Text('Katılım Performansı (%)', style: ApprovedTokens.body(ctx, weight: FontWeight.w700)), const Spacer(), ApprovedPill(label: '${s.presentCount} Var • ${s.absentCount} Yok')]),
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      ApprovedArcGauge(value: pct, centerValue: '%${(pct * 100).round()}', centerLabel: 'Tahsil', size: 96, color: ApprovedTokens.success(ctx)),
+                      ApprovedArcGauge(value: s.attendanceRate / 100, centerValue: '%${s.attendanceRate}', centerLabel: 'Katılım', size: 96, color: ApprovedTokens.accent(ctx)),
                       const SizedBox(width: 14),
                       Expanded(child: ApprovedLineChart(values: s.attendanceTrend, labels: s.trendLabels, height: 112)),
                     ],
@@ -235,7 +357,6 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
           },
         ),
         const SizedBox(height: 14),
-        // SATIR 3 & 4 — Günlük Operasyon ve Son İşlemler
         LayoutBuilder(
           builder: (ctx, c) {
             final wide = c.maxWidth >= 820;
@@ -244,21 +365,21 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(children: [Text('Bugünkü Oturumlar', style: ApprovedTokens.body(ctx, weight: FontWeight.w700)), const Spacer(), TextButton(onPressed: () => _go('CONSOLE-15'), child: const Text('Matris'))]),
-                  for (final se in s.sessions) ...[
+                  Row(children: [Text('Bugünkü Oturumlar (24 Aralık)', style: ApprovedTokens.body(ctx, weight: FontWeight.w700)), const Spacer(), TextButton(onPressed: () => _go('CONSOLE-13'), child: const Text('Program'))]),
+                  for (final se in todaySessions) ...[
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Row(
-                        children: [
-                          ApprovedPill(label: se.timeLabel),
-                          const SizedBox(width: 10),
-                          Expanded(child: Text('${se.title} • ${se.teamName}', overflow: TextOverflow.ellipsis, style: ApprovedTokens.body(ctx, size: 13, weight: FontWeight.w600))),
-                          Text(se.dateLabel, style: ApprovedTokens.caption(ctx, size: 11)),
-                        ],
-                      ),
+                      child: Row(children: [ApprovedPill(label: se.timeLabel), const SizedBox(width: 10), Expanded(child: Text('${se.title} • ${se.teamName}', overflow: TextOverflow.ellipsis, style: ApprovedTokens.body(ctx, size: 13, weight: FontWeight.w600))), Text(se.field, style: ApprovedTokens.caption(ctx, size: 11))]),
                     ),
-                    Divider(color: ApprovedTokens.border(ctx), height: 1),
                   ],
+                  const Divider(height: 16),
+                  Text('Yaklaşan Etkinlikler', style: ApprovedTokens.caption(ctx, size: 11.5)),
+                  const SizedBox(height: 6),
+                  for (final se in upcomingSessions)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(children: [ApprovedPill(label: se.dateLabel), const SizedBox(width: 10), Expanded(child: Text('${se.title} • ${se.teamName}', overflow: TextOverflow.ellipsis, style: ApprovedTokens.body(ctx, size: 12.5))), Text(se.timeLabel, style: ApprovedTokens.caption(ctx, size: 11))]),
+                    ),
                 ],
               ),
             );
@@ -267,15 +388,19 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(children: [Text('Son Finansal İşlemler', style: ApprovedTokens.body(ctx, weight: FontWeight.w700)), const Spacer(), TextButton(onPressed: () => _go('CONSOLE-17'), child: const Text('Finans'))]),
+                  Row(children: [Text('Son Finansal İşlemler', style: ApprovedTokens.body(ctx, weight: FontWeight.w700)), const Spacer(), TextButton(onPressed: () => _go('CONSOLE-18'), child: const Text('Tahsilatlar'))]),
                   for (final tx in s.transactions.take(4)) ...[
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Row(
-                        children: [
+                    InkWell(
+                      onTap: () => setState(() {
+                        _selectedTransactionId = tx.id;
+                        _screenId = 'CONSOLE-22';
+                      }),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Row(children: [
                           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(tx.title, overflow: TextOverflow.ellipsis, style: ApprovedTokens.body(ctx, size: 13, weight: FontWeight.w600)), Text('${tx.party} • ${tx.statusLabel}', style: ApprovedTokens.caption(ctx, size: 10.5))])),
                           Text('${tx.isIncome ? "+" : "-"}${formatTrLira(tx.amount, decimals: false)}', style: ApprovedTokens.display(ctx, size: 13, color: tx.isIncome ? ApprovedTokens.success(ctx) : ApprovedTokens.danger(ctx))),
-                        ],
+                        ]),
                       ),
                     ),
                     Divider(color: ApprovedTokens.border(ctx), height: 1),
@@ -314,14 +439,20 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
-        Row(children: [Text('Sporcu Yönetimi (${rows.length})', style: ApprovedTokens.display(context, size: 18)), const Spacer(), ApprovedButton(label: 'CSV İçe Aktar', secondary: true, compact: true, onPressed: () => _go('CONSOLE-07'))]),
+        Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, runSpacing: 8, children: [
+          Text('Sporcu Yönetimi (${rows.length})', style: ApprovedTokens.display(context, size: 18)),
+          Wrap(spacing: 8, children: [
+            ApprovedButton(label: 'Yeni Sporcu', compact: true, onPressed: () => _go('CONSOLE-05')),
+            ApprovedButton(label: 'CSV İçe Aktar', secondary: true, compact: true, onPressed: () => _go('CONSOLE-07')),
+          ]),
+        ]),
         const SizedBox(height: 12),
         ApprovedCard(
           padding: EdgeInsets.zero,
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: DataTable(
-              columns: const [DataColumn(label: Text('Sporcu')), DataColumn(label: Text('Takım')), DataColumn(label: Text('Katılım')), DataColumn(label: Text('Durum')), DataColumn(label: Text('Kalan'))],
+              columns: const [DataColumn(label: Text('Sporcu')), DataColumn(label: Text('Takım')), DataColumn(label: Text('Katılım')), DataColumn(label: Text('Durum')), DataColumn(label: Text('Kalan')), DataColumn(label: Text('İşlem'))],
               rows: [
                 for (final a in rows)
                   DataRow(cells: [
@@ -330,6 +461,7 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
                     DataCell(Text('%${a.attendanceRate}')),
                     DataCell(ApprovedPill(label: a.isPaid ? 'Tam ödeme' : (a.isPartial ? 'Kısmi ödeme' : 'Bekliyor'))),
                     DataCell(Text(formatTrLira(a.outstanding))),
+                    DataCell(TextButton(onPressed: () => setState(() { _selectedAthleteId = a.id; _screenId = 'CONSOLE-04'; }), child: const Text('Detay'))),
                   ]),
               ],
             ),
@@ -395,8 +527,8 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
             spacing: 12,
             runSpacing: 12,
             children: [
-              SizedBox(width: 240, child: _kpi(context, 'Tahakkuk', formatTrLira(s.totalAccrued), '20 × 1.000 TL', Icons.receipt_outlined, () {})),
-              SizedBox(width: 240, child: _kpi(context, 'Tahsilat', formatTrLira(s.totalCollected), 'Aralık 2026', Icons.check_circle_outline, () {}, color: ApprovedTokens.success(context))),
+              SizedBox(width: 240, child: _kpi(context, 'Tahakkuk', formatTrLira(s.totalAccrued), '20 × 1.000 TL', Icons.receipt_outlined, () => _go('CONSOLE-20'))),
+              SizedBox(width: 240, child: _kpi(context, 'Tahsilat', formatTrLira(s.totalCollected), 'Aralık 2026', Icons.check_circle_outline, () => _go('CONSOLE-18'), color: ApprovedTokens.success(context))),
               SizedBox(width: 240, child: _kpi(context, 'Kalan Borç', formatTrLira(s.totalOutstanding), 'Açık bakiye', Icons.warning_amber_outlined, () => _go('CONSOLE-19'), color: ApprovedTokens.danger(context))),
             ],
           ),
@@ -433,69 +565,4 @@ class _ApprovedConsoleShellState extends State<ApprovedConsoleShell> {
           ],
         ],
       );
-
-  Widget _csvWizard(BuildContext context) => ListView(
-        padding: const EdgeInsets.all(18),
-        children: [
-          Text('CSV İçe Aktarma Sihirbazı', style: ApprovedTokens.display(context, size: 18)),
-          const SizedBox(height: 12),
-          ApprovedCard(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ApprovedPill(label: 'Adım ${_csvStep + 1} / 3'),
-                const SizedBox(height: 10),
-                Text(_csvStep == 0 ? 'ornek_sporcular.csv (20 satır • UTF-8)' : (_csvStep == 1 ? '18 geçerli • 2 uyarı • 0 hata' : 'Simülasyon tamamlandı — veritabanına yazılmadı.'), style: ApprovedTokens.body(context, weight: FontWeight.w600)),
-                const SizedBox(height: 14),
-                ApprovedButton(label: _csvStep < 2 ? 'İleri' : 'Başa Dön', onPressed: () => setState(() => _csvStep = (_csvStep + 1) % 3)),
-              ],
-            ),
-          ),
-        ],
-      );
-
-  Widget _onboardingWizard(BuildContext context) => ListView(
-        padding: const EdgeInsets.all(18),
-        children: [
-          Text('Kulüp Kurulum Sihirbazı', style: ApprovedTokens.display(context, size: 18)),
-          const SizedBox(height: 12),
-          ApprovedCard(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ApprovedPill(label: 'Kurulum ${_onboardStep + 1} / 4'),
-                const SizedBox(height: 10),
-                Text(const ['1. Kulüp bilgileri ve branş', '2. İlk takım ve antrenör', '3. İlk 20 sporcu', '4. İlk aidat planı tamamlandı'][_onboardStep], style: ApprovedTokens.body(context, weight: FontWeight.w700)),
-                const SizedBox(height: 14),
-                ApprovedButton(label: _onboardStep < 3 ? 'Devam Et' : 'Panele Git', onPressed: () => _onboardStep < 3 ? setState(() => _onboardStep++) : _go('CONSOLE-02')),
-              ],
-            ),
-          ),
-        ],
-      );
-
-  Widget _genericStructuredScreen(BuildContext context, ApprovedViewState s) {
-    final screen = kConsoleScreens.firstWhere((e) => e.id == _screenId, orElse: () => kConsoleScreens[1]);
-    return ListView(
-      padding: const EdgeInsets.all(18),
-      children: [
-        Text('${screen.id} — ${screen.title}', style: ApprovedTokens.display(context, size: 18)),
-        const SizedBox(height: 6),
-        Text('${s.activeClub.name} • ${screen.group} modülü (sentetik önizleme)', style: ApprovedTokens.caption(context)),
-        const SizedBox(height: 14),
-        ApprovedCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Kayıt Özeti', style: ApprovedTokens.body(context, weight: FontWeight.w700)),
-              const SizedBox(height: 8),
-              for (final t in s.teams) Text('• ${t.name} (${t.branch}) — ${t.athleteCount} sporcu, %${t.attendanceRate} katılım'),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
 }

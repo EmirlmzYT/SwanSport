@@ -377,8 +377,10 @@ class _ApprovedAppShellState extends State<ApprovedAppShell> {
                 ApprovedButton(label: cta, expand: true, onPressed: onDone),
                 if (showLinks) ...[
                   const SizedBox(height: 8),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 8,
+                    runSpacing: 4,
                     children: [
                       TextButton(onPressed: () => _go('APP-03'), child: const Text('Şifremi unuttum')),
                       TextButton(onPressed: () => _go('APP-02'), child: const Text('Kayıt Ol')),
