@@ -59,6 +59,15 @@
       "screenshots": ["screenshots/console-team-memberships-1366x768.png", "screenshots/console-team-license-blocked-1366x768.png"]
     },
     "targeted_tests": {"csv_and_add_dialog": "6/6", "team_widget_and_message": "2/2"},
+    "regression_tests_this_task": {
+      "command": "flutter test --no-pub test",
+      "app": 718,
+      "pro": 215,
+      "console": 117,
+      "data_package": 541,
+      "total_passed": 1591,
+      "total_failed": 0
+    },
     "builds": {
       "app_web_release": "PASS",
       "pro_web_release": "PASS",

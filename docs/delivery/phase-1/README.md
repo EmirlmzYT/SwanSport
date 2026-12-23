@@ -38,5 +38,6 @@ Bu bölüm yukarıdaki **SS-P1-001** testlerini yeniden yapılmış saymaz. Gün
 - Chrome gerçek Console UI’da Swan Akademi’ye 20 sentetik sporcu aktarıldı; aynı dosya tekrarında 20 kayıt atlandı. Nova Spor’a aynı 20 referans koduyla ayrıca 20 sporcu aktarıldı. Yerel veritabanında kulüp başına 20 kayıt bulundu. Hatalı CSV önizlemesi onayı engelledi. Hedefli Console CSV/form testleri 6/6.
 - Sporcu detayına mevcut servislerle takım sekmesi eklendi; widget testleri 2/2. Gerçek arayüzde iki takım görüldü, fakat hesapsız CSV sporcusunun takım üyeliği geçerli branş lisansı olmadığı için backend tarafından HTTP 400 / P0001 ile reddedildi. Lisans ve küçükler için veli ön koşulu aşılmadı. Takım kabulü açık.
 - App, Pro ve Console web release derlemeleri geçti. Pro Android release üç ABI için geçti. App Android release `google-services.json` eksikliği nedeniyle `:app:processReleaseGoogleServices` aşamasında durdu; başarılı olarak raporlanmadı.
+- Güncel branch'te bu görev için yeniden çalıştırılan regresyon: App **718/718**, Pro **215/215**, Console **117/117**, veri paketi **541/541**; toplam **1591/1591**. Bu otomatik sonuçlar açık gerçek kullanıcı kabullerinin yerine geçmez.
 
 **Pilot: hazır değil. Faz 2C entegrasyonu: bekle.** WP-01–WP-12 açık kapsam ve engeller [kontrol noktasında](CHECKPOINT.md) tutuluyor.
