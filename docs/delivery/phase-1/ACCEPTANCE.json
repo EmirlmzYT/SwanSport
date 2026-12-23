@@ -3,12 +3,13 @@
   "status": "IN_PROGRESS",
   "branch": "codex/swansport-faz-1",
   "base_commit": "4b61bf31bbf6387d422d1c17575b1dbc9c084ee9",
-  "source_commits": ["6f503c1", "fde9184"],
+  "source_commits": ["6f503c1", "fde9184", "759c8fc"],
   "automated_tests": {
     "app": {"passed": 714, "failed": 0},
     "pro": {"passed": 215, "failed": 0},
-    "console": {"passed": 111, "failed": 0},
-    "total_passed": 1040,
+    "console": {"passed": 115, "failed": 0},
+    "data_package": {"passed": 541, "failed": 0},
+    "total_passed": 1585,
     "total_failed": 0
   },
   "builds": {
@@ -26,6 +27,14 @@
       "steps": ["login through real form", "open roster through sidebar", "open add-athlete form", "save Pelin Işık", "search Pelin", "reopen application from root", "search Pelin again"],
       "result": "Synthetic athlete remains visible after reopening",
       "screenshots": ["screenshots/console-roster-before-1366x768.png", "screenshots/console-add-athlete-form-1366x768.png", "screenshots/console-roster-after-save-1366x768.png", "screenshots/console-athlete-search-1366x768.png", "screenshots/console-athlete-after-reload-1366x768.png"]
+    },
+    {
+      "flow": "Console club admin imports a synthetic CSV twice",
+      "status": "PASS_FOR_TWO_ROWS",
+      "environment": "isolated ss002qb Supabase and Chrome 1366x768",
+      "steps": ["login through real form", "open roster", "select UTF-8 CSV", "review two-row preview", "approve import", "repeat same file"],
+      "result": "First import created 2, repeat created 0 and skipped 2; database has 2 rows for these references",
+      "screenshots": ["screenshots/console-csv-button-1366x768.png", "screenshots/console-csv-dialog-1366x768.png", "screenshots/console-csv-preview-1366x768.png", "screenshots/console-csv-first-import-1366x768.png", "screenshots/console-csv-result-1366x768.png"]
     }
   ],
   "pilot_readiness": "NOT_READY",
