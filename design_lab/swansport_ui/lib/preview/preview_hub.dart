@@ -5,6 +5,7 @@ import '../design_system/components/swan_design_system.dart';
 import '../products/app/swansport_app_shell.dart';
 import '../products/console/swansport_console_shell.dart';
 import '../products/pro/swansport_pro_shell.dart';
+import '../approved/preview/approved_preview_hub.dart';
 import '../concepts/studio/comparison_studio.dart';
 import 'component_gallery_screen.dart';
 
@@ -24,6 +25,7 @@ class PreviewHub extends StatelessWidget {
       PreviewSurface.console => SwanSportConsoleShell(controller: controller),
       PreviewSurface.gallery => const Scaffold(body: SafeArea(child: ComponentGalleryScreen())),
       PreviewSurface.concepts => const ConceptComparisonStudio(),
+      PreviewSurface.approved => const ApprovedPreviewHub(),
     };
 
     final scaledView = MediaQuery(
@@ -74,6 +76,7 @@ class PreviewHub extends StatelessWidget {
                     (PreviewSurface.console, 'Console'),
                     (PreviewSurface.gallery, 'Galeri'),
                     (PreviewSurface.concepts, '9 Konsept'),
+                    (PreviewSurface.approved, 'Onaylı'),
                   ]) ...[
                     _pill(
                       label: entry.$2,

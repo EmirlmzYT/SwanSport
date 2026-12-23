@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../design_system/components/swan_data_display.dart';
 import 'demo_dataset.dart';
 
-enum PreviewSurface { app, pro, console, gallery, concepts }
+enum PreviewSurface { app, pro, console, gallery, concepts, approved }
 
 enum PreviewVisualState { normal, loading, empty, error }
 
