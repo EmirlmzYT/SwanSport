@@ -71,6 +71,59 @@ void main() {
       );
     });
 
+    testWidgets('launcher exception keeps App open and shows the same guidance',
+        (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SwanProHandoffCard(
+              route: '/panel',
+              title: 'SwanSport Pro',
+              subtitle: 'Profesyonel çalışma alanı.',
+              launcher: (_) async => throw StateError('unavailable'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byType(SwanProHandoffCard));
+      await tester.pump();
+      expect(find.textContaining('SwanSport Pro açılamadı'), findsOneWidget);
+    });
+
+    testWidgets('handoff page uses shared shell and preserves back navigation',
+        (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SwanProHandoffPage(
+                    appBarTitle: 'Kulüp',
+                    route: '/panel?workspace=club',
+                    title: 'Kulüp işlemleri',
+                    subtitle: 'Pro içinde aç',
+                    launcher: (_) async => true,
+                  ),
+                ),
+              ),
+              child: const Text('Aç'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Aç'));
+      await tester.pumpAndSettle();
+      expect(find.text('Kulüp işlemleri'), findsOneWidget);
+      expect(
+        find.text('Aynı SwanSport hesabın ve mevcut yetkilerin kullanılır.'),
+        findsOneWidget,
+      );
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Aç'), findsOneWidget);
+    });
+
     test('native clients register and query the isolated Pro scheme', () {
       final proAndroid = File(
         '../swansport_pro/android/app/src/main/AndroidManifest.xml',

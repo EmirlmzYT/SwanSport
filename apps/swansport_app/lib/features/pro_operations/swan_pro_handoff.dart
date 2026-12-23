@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app/design/swan_palette.dart';
 import '../../app/design/swan_shape.dart';
 import '../../app/design/swan_type.dart';
+import '../../app/widgets/swan_scaffold.dart';
 
 const swanSportProScheme = 'swansportpro';
 const swanSportProHost = 'app';
@@ -43,7 +44,12 @@ class SwanProHandoffCard extends StatelessWidget {
   final SwanSportProLauncher launcher;
 
   Future<void> _open(BuildContext context) async {
-    final opened = await launcher(swanSportProUri(route));
+    bool opened;
+    try {
+      opened = await launcher(swanSportProUri(route));
+    } catch (_) {
+      opened = false;
+    }
     if (!context.mounted || opened) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -152,7 +158,7 @@ class SwanProHandoffPage extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final palette = isDark ? SwanPalette.dark : SwanPalette.light;
 
-    return Scaffold(
+    return SwanScaffold(
       backgroundColor: palette.bg,
       appBar: AppBar(
         backgroundColor: palette.bg,
