@@ -10,6 +10,7 @@ import '../../app/widgets/status_pill.dart';
 import 'athletes_providers.dart';
 import 'athlete_detail_screen.dart';
 import 'add_athlete_dialog.dart';
+import 'athlete_import_dialog.dart';
 
 /// Kadro tablosu.
 ///
@@ -57,11 +58,18 @@ class AthletesScreen extends ConsumerWidget {
             ),
           ],
           trailing: club?.role == 'club_admin'
-              ? FilledButton.icon(
-                  onPressed: () => _addAthlete(context, ref, club!),
-                  icon: const Icon(Icons.person_add_alt_1_rounded, size: 18),
-                  label: const Text('Sporcu ekle'),
-                )
+              ? Wrap(spacing: 8, children: [
+                  FilledButton.icon(
+                    onPressed: () => _addAthlete(context, ref, club!),
+                    icon: const Icon(Icons.person_add_alt_1_rounded, size: 18),
+                    label: const Text('Sporcu ekle'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _importAthletes(context, ref, club!),
+                    icon: const Icon(Icons.upload_file_rounded, size: 18),
+                    label: const Text('CSV aktar'),
+                  ),
+                ])
               : null,
           onExport: () async {
             final all = await fetchAllAthletesForExport(ref);
@@ -142,6 +150,38 @@ class AthletesScreen extends ConsumerWidget {
         ..invalidate(athleteCountProvider);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Sporcu kadroya eklendi.')),
+      );
+    }
+  }
+
+  /// Imports approved CSV rows through the shared athlete service.
+  Future<void> _importAthletes(
+      BuildContext context, WidgetRef ref, ClubRef club) async {
+    final accountId = ref.read(authSessionProvider).valueOrNull?.user.id;
+    final changed = await showAthleteImportDialog(
+      context,
+      importRow: (row) async {
+        if (accountId == null ||
+            ref.read(authSessionProvider).valueOrNull?.user.id != accountId ||
+            ref.read(activeClubProvider).valueOrNull?.id != club.id ||
+            ref.read(activeClubProvider).valueOrNull?.role != 'club_admin') {
+          throw StateError('Oturum, kulüp veya yetki değişti.');
+        }
+        return ref.read(athleteServiceProvider).importAthlete(
+              clubId: club.id,
+              reference: row.reference,
+              firstName: row.firstName,
+              lastName: row.lastName,
+              position: row.position,
+            );
+      },
+    );
+    if (changed == true && context.mounted) {
+      ref
+        ..invalidate(athletePageProvider)
+        ..invalidate(athleteCountProvider);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Sporcu aktarımı tamamlandı.')),
       );
     }
   }

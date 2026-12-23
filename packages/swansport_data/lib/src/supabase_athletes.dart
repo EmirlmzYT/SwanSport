@@ -180,7 +180,8 @@ class SupabaseAthleteService {
     if (status != null && status.isNotEmpty) q = q.eq('status', status);
     if (search != null && search.trim().isNotEmpty) {
       final s = search.trim();
-      q = q.or('first_name.ilike.%$s%,last_name.ilike.%$s%,position.ilike.%$s%');
+      q = q
+          .or('first_name.ilike.%$s%,last_name.ilike.%$s%,position.ilike.%$s%');
     }
 
     final ordered = q.order(orderBy, ascending: ascending);
@@ -202,15 +203,13 @@ class SupabaseAthleteService {
     String? search,
     String? status,
   }) async {
-    var q = _client
-        .from('athletes')
-        .select('id')
-        .eq('club_id', clubId);
+    var q = _client.from('athletes').select('id').eq('club_id', clubId);
 
     if (status != null && status.isNotEmpty) q = q.eq('status', status);
     if (search != null && search.trim().isNotEmpty) {
       final s = search.trim();
-      q = q.or('first_name.ilike.%$s%,last_name.ilike.%$s%,position.ilike.%$s%');
+      q = q
+          .or('first_name.ilike.%$s%,last_name.ilike.%$s%,position.ilike.%$s%');
     }
 
     final rows = await q.count(CountOption.exact);
@@ -269,6 +268,35 @@ class SupabaseAthleteService {
     });
   }
 
+  /// Inserts one CSV athlete using a club-scoped reference for safe retries.
+  ///
+  /// A duplicate reference is skipped by the database unique index. Names
+  /// never decide identity, so two athletes with the same name remain distinct.
+  Future<bool> importAthlete({
+    required String clubId,
+    required String reference,
+    required String firstName,
+    required String lastName,
+    String? position,
+  }) async {
+    final trimmedReference = reference.trim();
+    if (trimmedReference.isEmpty || trimmedReference.length > 100) {
+      throw ArgumentError.value(reference, 'reference');
+    }
+    final rows = await _client.from('athletes').upsert({
+      'club_id': clubId,
+      'import_reference': trimmedReference,
+      'first_name': firstName.trim(),
+      'last_name': lastName.trim(),
+      if (position != null && position.trim().isNotEmpty)
+        'position': position.trim(),
+      'status': 'active',
+    },
+        onConflict: 'club_id,import_reference',
+        ignoreDuplicates: true).select('id');
+    return (rows as List).isNotEmpty;
+  }
+
   // ------------------------------------------------------- hesap bağlama
   //
   // `athletes.profile_id` bu dosyada dört yerde OKUNUYORDU ama hiçbir yerde
@@ -302,7 +330,8 @@ class SupabaseAthleteService {
     String? lastName,
     String? position,
   }) async {
-    final res = await _client.rpc<String>('create_athlete_from_member', params: {
+    final res =
+        await _client.rpc<String>('create_athlete_from_member', params: {
       'p_club': clubId,
       'p_profile': profileId,
       'p_first_name': firstName,
@@ -541,18 +570,16 @@ extension AthleteDetailQueries on SupabaseAthleteService {
 }
 
 /// Kadro kaydı olmayan kulüp üyeleri — "Sporcu ekle" ekranının listesi.
-final clubMemberCandidatesProvider =
-    FutureProvider.autoDispose.family<List<ClubMemberCandidate>, String>(
-        (ref, clubId) async {
+final clubMemberCandidatesProvider = FutureProvider.autoDispose
+    .family<List<ClubMemberCandidate>, String>((ref, clubId) async {
   if (!ref.watch(isSupabaseEnabledProvider)) return const [];
   return ref.watch(athleteServiceProvider).membersWithoutAthlete(clubId);
 });
 
 /// Hesaba bağlı olmayan kadro kayıtları. Kadro listesindeki rozet ve
 /// "Hesapla eşleştir" akışı bunu okuyor.
-final unlinkedAthletesProvider =
-    FutureProvider.autoDispose.family<List<UnlinkedAthlete>, String>(
-        (ref, clubId) async {
+final unlinkedAthletesProvider = FutureProvider.autoDispose
+    .family<List<UnlinkedAthlete>, String>((ref, clubId) async {
   if (!ref.watch(isSupabaseEnabledProvider)) return const [];
   return ref.watch(athleteServiceProvider).unlinkedAthletes(clubId);
 });

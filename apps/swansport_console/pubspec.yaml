@@ -19,6 +19,7 @@ dependencies:
   go_router: ^14.6.2
   google_fonts: ^6.2.1
   flutter_svg: ^2.0.10+1
+  file_picker: ^12.0.0
   supabase_flutter: ^2.8.0
   swansport_core: ^0.1.0
   swansport_data: ^0.1.0
