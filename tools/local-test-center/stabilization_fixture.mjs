@@ -89,14 +89,18 @@ async function main() {
    `select set_config('request.jwt.claim.sub','${manager}',true);`,
   ];
   for(let i=1;i<=20;i++) {
-   const athlete=uuid(group,200+i),team=i<=10?teamA:teamB,invoice=uuid(group,300+i);
+   const athlete=uuid(group,200+i),invoice=uuid(group,300+i);
    statements.push(
     `insert into public.athletes(id,club_id,first_name,last_name,birth_date) values('${athlete}','${club}','Sporcu','${group}-${i}','2010-01-01') on conflict(id) do nothing;`,
     `insert into public.invite_codes(id,code,purpose,athlete_id,created_by) values('${uuid(group,400+i)}','SS002-${group}-${i}','guardian_link','${athlete}','${manager}') on conflict(id) do nothing;`,
     `update public.invite_codes set used_at=now(),used_by='${parents[i-1]}' where id='${uuid(group,400+i)}' and used_at is null;`,
     `insert into public.guardians(id,athlete_id,profile_id,display_name,relationship) values('${uuid(group,600+i)}','${athlete}','${parents[i-1]}','Sentetik Veli ${group}-${i}','Veli') on conflict(id) do nothing;`,
-    `insert into public.athlete_sport_registrations(athlete_id,sport_code,club_id,license_number,expires_on) values('${athlete}','${i<=10?'futbol':'basketbol'}','${club}','LOCAL-${group}-${i}',current_date+365) on conflict(athlete_id,sport_code) do nothing;`,
-    `insert into public.team_memberships(athlete_id,team_id,season_id) values('${athlete}','${team}','${season}') on conflict do nothing;`,
+    `insert into public.athlete_sport_registrations(athlete_id,sport_code,club_id,license_number,expires_on) values('${athlete}','futbol','${club}','LOCAL-F-${group}-${i}',current_date+365) on conflict(athlete_id,sport_code) do nothing;`,
+    `insert into public.team_memberships(athlete_id,team_id,season_id) values('${athlete}','${teamA}','${season}') on conflict do nothing;`,
+    ...(i>10?[
+      `insert into public.athlete_sport_registrations(athlete_id,sport_code,club_id,license_number,expires_on) values('${athlete}','basketbol','${club}','LOCAL-B-${group}-${i}',current_date+365) on conflict(athlete_id,sport_code) do nothing;`,
+      `insert into public.team_memberships(athlete_id,team_id,season_id) values('${athlete}','${teamB}','${season}') on conflict do nothing;`,
+    ]:[]),
     `insert into public.invoices(id,club_id,athlete_id,label,amount,status,period) values('${invoice}','${club}','${athlete}','[TEST] Aidat',1000,'pending',to_char(current_date,'YYYY-MM')) on conflict(id) do nothing;`,
    );
    if(i<=16) statements.push(
