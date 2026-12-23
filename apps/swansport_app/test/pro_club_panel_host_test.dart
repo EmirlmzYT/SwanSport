@@ -53,6 +53,10 @@ List<Override> _overrides() => [
       clubAthletesProvider.overrideWith((ref) async => const []),
       pendingPaymentsProvider.overrideWith((ref) async => const []),
       teamsProvider.overrideWith((ref) async => const []),
+      clubTrainingSportsProvider('club-1')
+          .overrideWith((ref) async => const []),
+      clubMembersProvider('club-1').overrideWith((ref) async => const []),
+      eventsProvider.overrideWith((ref) async => const []),
       clubRosterCountsProvider.overrideWith(
         (ref) async => const ClubRosterCounts(total: 0, active: 0),
       ),

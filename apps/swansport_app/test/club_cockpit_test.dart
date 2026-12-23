@@ -44,6 +44,7 @@ Future<void> pumpCockpit(
   ClubRef? activeClub = club,
   double scale = 1,
   List<PendingPayment> payments = const [],
+  bool failAthletes = false,
 }) async {
   await tester.pumpWidget(const SizedBox());
   await tester.pumpWidget(ProviderScope(
@@ -51,8 +52,16 @@ Future<void> pumpCockpit(
         swanAccessProvider.overrideWithValue(access),
         activeClubProvider.overrideWith((_) async => activeClub),
         clubPendingApplicationsProvider.overrideWith((_) async => const []),
-        clubAthletesProvider.overrideWith((_) async => const []),
+        clubAthletesProvider.overrideWith((_) async {
+          if (failAthletes) throw StateError('sensitive backend detail');
+          return const [];
+        }),
         pendingPaymentsProvider.overrideWith((_) async => payments),
+        clubTrainingSportsProvider('club-123')
+            .overrideWith((_) async => const []),
+        teamsProvider.overrideWith((_) async => const []),
+        clubMembersProvider('club-123').overrideWith((_) async => const []),
+        eventsProvider.overrideWith((_) async => const []),
         featureEnabledProvider(FeatureFlags.sportTrainingSessions)
             .overrideWithValue(training),
         featureEnabledProvider(FeatureFlags.clubStaffOperations)
@@ -77,6 +86,15 @@ Future<void> scrollTo(WidgetTester tester, String label) async {
 }
 
 void main() {
+  testWidgets('failed count source shows retry without fabricated zero',
+      (tester) async {
+    await pumpCockpit(tester, admin, failAthletes: true);
+    expect(find.text('Kulüp verileri yüklenemedi'), findsOneWidget);
+    expect(find.text('Tekrar Dene'), findsOneWidget);
+    expect(find.textContaining('sensitive backend detail'), findsNothing);
+    expect(find.text('GÜNÜN ACİL İŞLERİ'), findsNothing);
+  });
+
   testWidgets('empty club and non-staff are guarded', (tester) async {
     await pumpCockpit(tester, admin, activeClub: null);
     expect(find.text('Aktif bir kulüp bulunamadı'), findsOneWidget);

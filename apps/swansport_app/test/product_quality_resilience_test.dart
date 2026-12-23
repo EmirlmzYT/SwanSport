@@ -271,6 +271,12 @@ void main() {
                 .overrideWith((ref) async => const []),
             clubAthletesProvider.overrideWith((ref) async => const []),
             pendingPaymentsProvider.overrideWith((ref) async => const []),
+            clubTrainingSportsProvider(_mockClub.id)
+                .overrideWith((ref) async => const []),
+            teamsProvider.overrideWith((ref) async => const []),
+            clubMembersProvider(_mockClub.id)
+                .overrideWith((ref) async => const []),
+            eventsProvider.overrideWith((ref) async => const []),
             featureEnabledProvider(FeatureFlags.sportTrainingSessions)
                 .overrideWithValue(true),
             featureEnabledProvider(FeatureFlags.clubStaffOperations)

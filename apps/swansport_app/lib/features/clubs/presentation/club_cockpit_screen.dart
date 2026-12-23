@@ -36,17 +36,6 @@ class ClubCockpitScreen extends ConsumerWidget {
         ref.watch(featureEnabledProvider(FeatureFlags.clubStaffOperations));
     final seasonEnabled =
         ref.watch(featureEnabledProvider(FeatureFlags.seasonSetup));
-    final pendingApps = access.isClubStaff
-        ? ref.watch(clubPendingApplicationsProvider).valueOrNull?.length ?? 0
-        : 0;
-    final athletes = access.isClubStaff
-        ? ref.watch(clubAthletesProvider).valueOrNull ?? const <AthleteRow>[]
-        : const <AthleteRow>[];
-    final activeAthletesCount = athletes.where((a) => a.isActive).length;
-    final pendingPayments = access.isClubStaff
-        ? ref.watch(pendingPaymentsProvider).valueOrNull ??
-            const <PendingPayment>[]
-        : const <PendingPayment>[];
 
     return SwanScaffold(
       backgroundColor: c.bg,
@@ -122,21 +111,62 @@ class ClubCockpitScreen extends ConsumerWidget {
             );
           }
 
+          final applicationsAsync = ref.watch(clubPendingApplicationsProvider);
+          final athletesAsync = ref.watch(clubAthletesProvider);
+          final paymentsAsync = ref.watch(pendingPaymentsProvider);
+          final branchesAsync = ref.watch(clubTrainingSportsProvider(club.id));
+          final teamsAsync = ref.watch(teamsProvider);
+          final membersAsync = ref.watch(clubMembersProvider(club.id));
+          final eventsAsync = ref.watch(eventsProvider);
+          final counts = [
+            applicationsAsync,
+            athletesAsync,
+            paymentsAsync,
+            branchesAsync,
+            teamsAsync,
+            membersAsync,
+            eventsAsync,
+          ];
+          if (counts.any((value) => value.hasError)) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Kulüp verileri yüklenemedi', style: SwanType.h3(c.ink)),
+                  const SizedBox(height: SwanSpace.sm),
+                  Text(
+                    'Bağlantını kontrol edip tekrar dene.',
+                    style: SwanType.bodySm(c.inkMuted),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      ref.invalidate(clubPendingApplicationsProvider);
+                      ref.invalidate(clubAthletesProvider);
+                      ref.invalidate(pendingPaymentsProvider);
+                      ref.invalidate(clubTrainingSportsProvider(club.id));
+                      ref.invalidate(teamsProvider);
+                      ref.invalidate(clubMembersProvider(club.id));
+                      ref.invalidate(eventsProvider);
+                    },
+                    child: const Text('Tekrar Dene'),
+                  ),
+                ],
+              ),
+            );
+          }
+          if (counts.any((value) => value.isLoading)) return premiumLoading();
+
+          final pendingApps = applicationsAsync.requireValue.length;
+          final athletes = athletesAsync.requireValue;
+          final activeAthletesCount = athletes.where((a) => a.isActive).length;
+          final pendingPayments = paymentsAsync.requireValue;
+
           // Real data counts from providers (NO fake/dummy sample values!)
-          final sportsBranches =
-              ref.watch(clubTrainingSportsProvider(club.id)).valueOrNull ??
-                  const <String>[];
-          final teamsList =
-              ref.watch(teamsProvider).valueOrNull ?? const <TeamRow>[];
-          final teamsCount =
-              teamsList.isNotEmpty ? teamsList.length : sportsBranches.length;
-          final clubMembers =
-              ref.watch(clubMembersProvider(club.id)).valueOrNull ?? const [];
-          final coachesCount = clubMembers.isNotEmpty
-              ? clubMembers.where((m) => m.role == 'coach').length
-              : (access.coachLevel > 0 || access.clubRole == 'coach' ? 1 : 0);
-          final recentEvents =
-              ref.watch(eventsProvider).valueOrNull ?? const <EventRow>[];
+          final teamsCount = teamsAsync.requireValue.length;
+          final coachesCount = membersAsync.requireValue
+              .where((member) => member.role == 'coach')
+              .length;
+          final recentEvents = eventsAsync.requireValue;
 
           return RefreshIndicator(
             onRefresh: () async {
@@ -190,7 +220,7 @@ class ClubCockpitScreen extends ConsumerWidget {
                   teamsCount: teamsCount,
                   athletesCount: activeAthletesCount,
                   coachesCount: coachesCount,
-                  guardiansCount: pendingApps,
+                  pendingAppsCount: pendingApps,
                 ),
                 const SizedBox(height: SwanSpace.md),
 
@@ -615,7 +645,7 @@ class ClubCockpitScreen extends ConsumerWidget {
   }
 
   // -------------------------------------------------------------
-  // 3. MODERN 4'LÜ KPI SAYAÇLARI (Takım, Sporcu, Antrenör, Veli)
+  // 3. MODERN 4'LÜ KPI SAYAÇLARI (Takım, Sporcu, Antrenör, Başvuru)
   // -------------------------------------------------------------
   Widget _buildModernKpiStrip(
     BuildContext context,
@@ -623,7 +653,7 @@ class ClubCockpitScreen extends ConsumerWidget {
     required int teamsCount,
     required int athletesCount,
     required int coachesCount,
-    required int guardiansCount,
+    required int pendingAppsCount,
   }) {
     final isCompact = MediaQuery.sizeOf(context).width < 340 ||
         MediaQuery.textScalerOf(context).scale(14) > 18;
@@ -649,8 +679,8 @@ class ClubCockpitScreen extends ConsumerWidget {
       ),
       _kpiItem(
         c,
-        title: 'Veli',
-        value: '$guardiansCount',
+        title: 'Başvuru',
+        value: '$pendingAppsCount',
         onTap: () => Navigator.pushNamed(context, '/basvurular'),
       ),
     ];
