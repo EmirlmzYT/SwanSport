@@ -21,20 +21,20 @@ class SwanSpacingTokens {
   static const EdgeInsets cardSpacious = EdgeInsets.all(20);
 }
 
-/// Köşe yarıçapı belirteçleri — aşırı yuvarlaklıktan kaçınan profesyonel ölçek.
+/// Köşe yarıçapı belirteçleri — orijinal SwanProductRadius (sm: 10, md: 14, lg: 22).
 class SwanRadiusTokens {
   const SwanRadiusTokens._();
 
-  static const double xs = 6;
-  static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 16;
-  static const double xl = 20;
+  static const double xs = 8;
+  static const double sm = 10;
+  static const double md = 14;
+  static const double lg = 22;
+  static const double xl = 22;
   static const double pill = 999;
 
   static final BorderRadius card = BorderRadius.circular(md);
   static final BorderRadius control = BorderRadius.circular(sm);
-  static const BorderRadius sheet = BorderRadius.vertical(top: Radius.circular(xl));
+  static const BorderRadius sheet = BorderRadius.vertical(top: Radius.circular(lg));
 }
 
 /// Gölgeler — yalnızca gerçek yükseltme gereken katmanlarda kullanılır.

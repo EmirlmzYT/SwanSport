@@ -78,88 +78,90 @@ class SwanSemanticColors extends ThemeExtension<SwanSemanticColors> {
   final Color infoText;
   final List<Color> chartPalette;
 
+  /// Orijinal SwanProductColors (4b61bf31bbf6387d422d1c17575b1dbc9c084ee9) ile birebir hizalanmış açık tema.
   static const light = SwanSemanticColors(
-    brandPrimary: Color(0xFF007F83),
-    brandPrimaryHover: Color(0xFF006B6E),
-    brandPrimaryDark: Color(0xFF005F63),
-    brandContainer: Color(0xFFE0F5F4),
+    brandPrimary: Color(0xFF00767E), // SwanProductColors.accentFill
+    brandPrimaryHover: Color(0xFF005E64), // SwanColors.primaryPressed
+    brandPrimaryDark: Color(0xFF008C95), // SwanProductColors.accent
+    brandContainer: Color(0xFFD7F4F3), // SwanColors.primaryContainer
     onBrandPrimary: Color(0xFFFFFFFF),
-    brandNavy: Color(0xFF0B1526),
-    accentMint: Color(0xFF20C9AE),
-    background: Color(0xFFF5F7FA),
-    surface: Color(0xFFFFFFFF),
-    surfaceSubtle: Color(0xFFEEF2F6),
+    brandNavy: Color(0xFF111827), // SwanProductColors.lightInk
+    accentMint: Color(0xFF2FBFB6), // SwanProductColors.darkAccent
+    background: Color(0xFFF4F7FA), // SwanProductColors.lightBackground
+    surface: Color(0xFFFFFFFF), // SwanProductColors.lightSurface
+    surfaceSubtle: Color(0xFFF1F5F8), // SwanProductColors.lightSurfaceAlt
     surfaceElevated: Color(0xFFFFFFFF),
-    border: Color(0xFFDDE3EA),
-    borderStrong: Color(0xFFB8C2CE),
-    textPrimary: Color(0xFF101828),
-    textSecondary: Color(0xFF475467),
-    textMuted: Color(0xFF667085),
-    disabledBg: Color(0xFFEAECF0),
+    border: Color(0xFFEAEEF3), // SwanProductColors.lightLine
+    borderStrong: Color(0xFFD6D9DD), // SwanColors.outline
+    textPrimary: Color(0xFF111827), // SwanProductColors.lightInk
+    textSecondary: Color(0xFF636B77), // SwanProductColors.lightInkMuted
+    textMuted: Color(0xFF6B7280), // SwanColors.textSecondary
+    disabledBg: Color(0xFFE4E7EC),
     disabledText: Color(0xFF98A2B3),
-    selectedBg: Color(0xFFE0F5F4),
-    selectedBorder: Color(0xFF007F83),
-    selectedText: Color(0xFF004F52),
-    success: Color(0xFF16855B),
+    selectedBg: Color(0x1A008C95), // SwanProductColors.accentSoft
+    selectedBorder: Color(0xFF008C95),
+    selectedText: Color(0xFF005E64),
+    success: Color(0xFF047857), // SwanProductColors.successFill
     successBg: Color(0xFFE6F4EE),
-    successText: Color(0xFF0D5B3E),
-    warning: Color(0xFFB45309),
+    successText: Color(0xFF047857),
+    warning: Color(0xFFD9860B), // SwanProductColors.warning
     warningBg: Color(0xFFFEF3E2),
-    warningText: Color(0xFF7A3504),
+    warningText: Color(0xFF925506),
     error: Color(0xFFC93636),
     errorBg: Color(0xFFFCEAEA),
-    errorText: Color(0xFF8C1D1D),
-    info: Color(0xFF1D5EC4),
+    errorText: Color(0xFF9F1239),
+    info: Color(0xFF2563EB), // SwanColors.info
     infoBg: Color(0xFFE9F1FC),
-    infoText: Color(0xFF143E85),
+    infoText: Color(0xFF1E40AF),
     chartPalette: [
-      Color(0xFF007F83),
-      Color(0xFF20C9AE),
-      Color(0xFF0B1526),
-      Color(0xFF1D5EC4),
-      Color(0xFFB45309),
+      Color(0xFF008C95),
+      Color(0xFF00767E),
+      Color(0xFF111827),
+      Color(0xFF2563EB),
+      Color(0xFFD9860B),
     ],
   );
 
+  /// Orijinal SwanProductColors (4b61bf31bbf6387d422d1c17575b1dbc9c084ee9) ile birebir hizalanmış koyu tema.
   static const dark = SwanSemanticColors(
-    brandPrimary: Color(0xFF28C2BD),
+    brandPrimary: Color(0xFF2FBFB6), // SwanProductColors.darkAccent
     brandPrimaryHover: Color(0xFF45D1CC),
-    brandPrimaryDark: Color(0xFF149E99),
-    brandContainer: Color(0xFF0E3336),
-    onBrandPrimary: Color(0xFF061618),
-    brandNavy: Color(0xFF0B1526),
-    accentMint: Color(0xFF20C9AE),
-    background: Color(0xFF0A101B),
-    surface: Color(0xFF111A29),
-    surfaceSubtle: Color(0xFF182336),
-    surfaceElevated: Color(0xFF1D2A40),
-    border: Color(0xFF26354D),
-    borderStrong: Color(0xFF3A4E6E),
-    textPrimary: Color(0xFFF2F5F9),
-    textSecondary: Color(0xFFB8C4D4),
-    textMuted: Color(0xFF8D9CB2),
-    disabledBg: Color(0xFF1B2433),
+    brandPrimaryDark: Color(0xFF008C95),
+    brandContainer: Color(0xFF123736),
+    onBrandPrimary: Color(0xFF0A111E),
+    brandNavy: Color(0xFF101722), // ConsoleTheme.commandBackground
+    accentMint: Color(0xFF2FBFB6),
+    background: Color(0xFF0A111E), // SwanProductColors.darkBackground
+    surface: Color(0xFF1B273A), // SwanProductColors.darkSurface
+    surfaceSubtle: Color(0xFF1A2537), // SwanProductColors.darkSurfaceAlt
+    surfaceElevated: Color(0xFF202B3A), // ConsoleTheme.commandSurfaceAlt
+    border: Color(0xFF233149), // SwanProductColors.darkLine
+    borderStrong: Color(0xFF2C3848), // ConsoleTheme.commandOutline
+    textPrimary: Color(0xFFFFFFFF), // SwanProductColors.darkInk
+    textSecondary: Color(0xFF8A97AC), // SwanProductColors.darkInkMuted
+    textMuted: Color(0xFF94A3B8), // ConsoleTheme.commandMuted
+    disabledBg: Color(0xFF1A2537),
     disabledText: Color(0xFF607089),
-    selectedBg: Color(0xFF0F3B3E),
-    selectedBorder: Color(0xFF28C2BD),
-    selectedText: Color(0xFFD6F7F5),
-    success: Color(0xFF34C48B),
+    selectedBg: Color(0x1A2FBFB6), // SwanProductColors.darkAccentSoft
+    selectedBorder: Color(0xFF2FBFB6),
+    selectedText: Color(0xFFD7F4F3),
+    success: Color(0xFF10B981), // SwanProductColors.success
     successBg: Color(0xFF103227),
-    successText: Color(0xFFA7F0CE),
-    warning: Color(0xFFF5A524),
+    successText: Color(0xFFA7F3D0),
+    warning: Color(0xFFF59E0B), // ConsoleTheme.commandSecondary
     warningBg: Color(0xFF3A280A),
-    warningText: Color(0xFFFDE0A6),
-    error: Color(0xFFF06A6A),
+    warningText: Color(0xFFFDE68A),
+    error: Color(0xFFF43F5E), // SwanProductColors.danger
     errorBg: Color(0xFF3B1518),
-    errorText: Color(0xFFFCC5C5),
+    errorText: Color(0xFFFECDD3),
     info: Color(0xFF60A5FA),
     infoBg: Color(0xFF122845),
-    infoText: Color(0xFFC5DEFD),
+    infoText: Color(0xFFBFDBFE),
     chartPalette: [
-      Color(0xFF28C2BD),
-      Color(0xFF20C9AE),
+      Color(0xFF2FBFB6),
+      Color(0xFF00C7B1),
       Color(0xFF60A5FA),
-      Color(0xFFF5A524),
+      Color(0xFFF59E0B),
       Color(0xFF94A3B8),
     ],
   );

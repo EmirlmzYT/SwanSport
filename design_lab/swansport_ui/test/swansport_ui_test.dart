@@ -110,7 +110,7 @@ void main() {
       await tester.pumpWidget(const SwanSportUiLabApp(initialSurface: PreviewSurface.app));
       await tester.pumpAndSettle();
 
-      expect(find.text('Sıradaki Antrenman'), findsOneWidget);
+      expect(find.text('SIRADAKİ ANTRENMAN'), findsOneWidget);
       await tester.ensureVisible(find.text('Açık'));
       await tester.tap(find.text('Açık'));
       await tester.pumpAndSettle();

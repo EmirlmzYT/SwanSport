@@ -28,13 +28,10 @@ class ProDashboardScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        // Hero aksiyon kartı — saha hızına odaklı tek net eylem
-        Container(
+        // Orijinal SwanSport Pro kart dili (SS-VIS-002-after) korunarak saha özeti
+        SwanCard(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: c.brandNavy,
-            borderRadius: SwanRadiusTokens.card,
-          ),
+          borderColor: c.borderStrong,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -43,28 +40,28 @@ class ProDashboardScreen extends StatelessWidget {
                 children: [
                   Flexible(
                     child: SwanStatusBadge(
-                      label: isManager ? 'Kulüp Operasyonu' : 'Bugünkü Antrenman',
+                      label: isManager ? 'KULÜP OPERASYONU' : 'CANLI OPERASYON',
                       tone: SwanTone.brand,
                       compact: true,
-                      icon: Icons.bolt,
+                      icon: Icons.fact_check_outlined,
                     ),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     TrFormat.time(nextSession.date),
-                    style: const TextStyle(color: Colors.white, fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+                    style: SwanTextTheme.numeric(context, size: 16),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
               Text(
                 nextSession.title,
-                style: const TextStyle(color: Colors.white, fontFamily: 'Sora', fontSize: 18, fontWeight: FontWeight.w700),
+                style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 4),
               Text(
                 '${nextSession.teamName} • ${nextSession.field} • ${controller.athletes.length} sporcu',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 13),
+                style: Theme.of(context).textTheme.bodyMedium,
               ),
               const SizedBox(height: 14),
               Wrap(

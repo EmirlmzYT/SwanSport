@@ -449,8 +449,9 @@ class _AttendanceOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Orijinal SwanSport Pro yoklama dili (SS-VIS-002-after) korunarak yüksek kontrastlı seçim.
     final (activeBg, activeFg) = switch (mark) {
-      SwanAttendanceMark.present => (colors.success, Colors.white),
+      SwanAttendanceMark.present => (colors.textPrimary, colors.surface),
       SwanAttendanceMark.absent => (colors.error, Colors.white),
       SwanAttendanceMark.excused => (colors.info, Colors.white),
       SwanAttendanceMark.late => (colors.warning, Colors.white),

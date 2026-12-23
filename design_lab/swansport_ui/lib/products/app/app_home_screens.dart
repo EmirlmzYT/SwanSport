@@ -259,12 +259,9 @@ class AppHomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 14),
         ],
-        Container(
+        SwanCard(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: c.brandNavy,
-            borderRadius: SwanRadiusTokens.card,
-          ),
+          borderColor: c.borderStrong,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -273,7 +270,7 @@ class AppHomeScreen extends StatelessWidget {
                 children: [
                   const Flexible(
                     child: SwanStatusBadge(
-                      label: 'Sıradaki Antrenman',
+                      label: 'SIRADAKİ ANTRENMAN',
                       tone: SwanTone.brand,
                       icon: Icons.sports_volleyball_outlined,
                       compact: true,
@@ -282,19 +279,19 @@ class AppHomeScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     TrFormat.time(nextSession.date),
-                    style: const TextStyle(color: Colors.white, fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+                    style: SwanTextTheme.numeric(context, size: 16),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
               Text(
                 nextSession.title,
-                style: const TextStyle(color: Colors.white, fontFamily: 'Sora', fontSize: 18, fontWeight: FontWeight.w700),
+                style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 4),
               Text(
                 '${nextSession.teamName} • ${nextSession.field} • ${TrFormat.dayMonthWeekday(nextSession.date)}',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 13),
+                style: Theme.of(context).textTheme.bodyMedium,
               ),
               const SizedBox(height: 12),
               SwanButton(
