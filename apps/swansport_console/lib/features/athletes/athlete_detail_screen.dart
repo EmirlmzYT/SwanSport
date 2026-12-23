@@ -6,6 +6,7 @@ import 'package:swansport_data/swansport_data.dart';
 import '../../app/theme/console_theme.dart';
 import '../../app/widgets/status_pill.dart';
 import 'athletes_providers.dart';
+import 'athlete_teams_tab.dart';
 
 /// Sporcu dosyası — masaüstü düzeni.
 ///
@@ -193,7 +194,7 @@ class _DetailTabs extends ConsumerWidget {
     final t = Theme.of(context);
 
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Column(
         children: [
           Align(
@@ -207,6 +208,7 @@ class _DetailTabs extends ConsumerWidget {
                 Tab(text: 'Performans'),
                 Tab(text: 'Sağlık'),
                 Tab(text: 'Başarılar'),
+                Tab(text: 'Takımlar'),
               ],
             ),
           ),
@@ -217,6 +219,7 @@ class _DetailTabs extends ConsumerWidget {
                 _PerformanceTab(athleteId: athleteId),
                 _InjuriesTab(athleteId: athleteId),
                 _AchievementsTab(athleteId: athleteId),
+                AthleteTeamsTab(athleteId: athleteId),
               ],
             ),
           ),
