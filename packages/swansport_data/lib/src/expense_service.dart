@@ -812,32 +812,6 @@ class ExpenseService {
     });
   }
 
-  Future<void> updateExpenseWithAudit({
-    required String expenseId,
-    required String clubId,
-    num? amount,
-    String? categoryId,
-    String? accountId,
-    String? vendorId,
-    String? supplier,
-    String? note,
-    String? status,
-    String? reason,
-  }) async {
-    await _c.rpc<dynamic>('update_expense_with_audit', params: {
-      'p_expense_id': expenseId,
-      'p_club_id': clubId,
-      if (amount != null) 'p_amount': amount,
-      if (categoryId != null) 'p_category_id': categoryId,
-      if (accountId != null) 'p_account_id': accountId,
-      if (vendorId != null) 'p_vendor_id': vendorId,
-      if (supplier != null) 'p_supplier': supplier,
-      if (note != null) 'p_note': note,
-      if (status != null) 'p_status': status,
-      if (reason != null) 'p_reason': reason,
-    });
-  }
-
   Future<List<AccountBalance>> balances(String clubId) async {
     final rows = await _c
         .rpc<List<dynamic>>('acc_account_balances', params: {'p_club': clubId});
@@ -978,6 +952,7 @@ class ExpenseService {
 
   Future<void> updateExpense(
     String id, {
+    required String clubId,
     num? amount,
     DateTime? spentOn,
     String? categoryId,
@@ -986,15 +961,22 @@ class ExpenseService {
     String? note,
     String? status,
   }) async {
-    await _c.from('expenses').update({
-      if (amount != null) 'amount': amount,
-      if (spentOn != null) 'spent_on': _d(spentOn),
-      if (categoryId != null) 'category_id': categoryId,
-      if (accountId != null) 'account_id': accountId,
-      if (supplier != null) 'supplier': supplier,
-      if (note != null) 'note': note,
-      if (status != null) 'status': status,
-    }).eq('id', id);
+    final updated = await _c
+        .from('expenses')
+        .update({
+          if (amount != null) 'amount': amount,
+          if (spentOn != null) 'spent_on': _d(spentOn),
+          if (categoryId != null) 'category_id': categoryId,
+          if (accountId != null) 'account_id': accountId,
+          if (supplier != null) 'supplier': supplier,
+          if (note != null) 'note': note,
+          if (status != null) 'status': status,
+        })
+        .eq('id', id)
+        .eq('club_id', clubId)
+        .select('id')
+        .maybeSingle();
+    if (updated == null) throw StateError('Gider kaydı güncellenemedi.');
   }
 
   Future<void> deleteExpense(String id) async {

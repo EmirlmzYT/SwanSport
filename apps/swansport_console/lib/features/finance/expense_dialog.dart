@@ -311,6 +311,7 @@ class _ExpenseDialogState extends ConsumerState<_ExpenseDialog> {
       if (_isEdit) {
         await svc.updateExpense(
           widget.existing!.id,
+          clubId: club.id,
           amount: amount,
           spentOn: _date,
           categoryId: _categoryId,
