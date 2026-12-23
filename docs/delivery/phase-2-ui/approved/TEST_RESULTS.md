@@ -1,10 +1,9 @@
-# Test Sonuçları (`TEST_RESULTS.md`)
+# Test Sonuçları (`TEST_RESULTS.md` — SS-P2-004)
 
-- `flutter test --update-goldens test/approved_capture_test.dart --reporter expanded`: **6 / 6 geçti (0 istisna, 0 RenderFlex taşması)**
-  - `76` ekran envanteri doğrulaması (`23 App + 25 Pro + 28 Console`)
-  - Düzeltilmiş kısmi ödeme sınıflandırması (`1.000 TL` borç, `500 TL` ödeme → `Kısmi ödeme`, kalan `500,00 TL`)
-  - Sentetik veri tutarlılığı (`20 sporcu`, `18 Var / 2 Yok`, `%90`, `20.000 / 15.500 / 4.500 TL`)
-  - WCAG 2.2 AA kontrast doğrulaması
-  - `9` ekran boyutunda (`320×568` → `1920×1080`) sıfır taşma
-  - `14` temiz mod gerçek Flutter ekran görüntüsü (`Light & Dark`)
-- Gerçek backend/Supabase ve Android emülatör testleri bu görev kapsamında değildir.
+- `flutter test test/ss_p2_004_verification_test.dart --reporter expanded`: **4 / 4 geçti**
+  - **76 / 76 ekran** tek tek render edilip sıfır `RenderFlex` taşması / istisna doğrulandı (`APP-01..23`, `PRO-01..25`, `CONSOLE-01..28`).
+  - `APP-01` testte yakalanan `58px` taşma (`Row` → `Wrap`) düzeltildi.
+  - Regresyon: `PRO-10` seçili 2. sporcuyu gösterir (`.first` fallback kaldırıldı).
+  - Regresyon: `CONSOLE-02` katılım (`%90`) ve tahsilatı (`%77.5`) ayrı gösterir; **Bugünkü Oturumlar (24 Aralık)** ve **Yaklaşan Etkinlikler** ayrıldı.
+  - Regresyon: `CONSOLE-07` CSV sihirbazı (4 adım, yinelenen/hatalı satır doğrulaması) ve `CONSOLE-24` Onboarding (9 adım) doğrulandı.
+- `flutter test --update-goldens test/approved_capture_test.dart --reporter expanded`: **6 / 6 geçti** (`9` ekran boyutu + `14` temiz mod PNG).

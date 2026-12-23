@@ -1,16 +1,21 @@
 {
-  "task_id": "SS-P2-003",
+  "task_id": "SS-P2-004",
   "branch": "antigravity/swansport-faz-2-ui",
   "approved_selections": {
     "app": "B1 — Swan Glass",
     "pro": "B2 — Swan Glass + A2 — Swan Classic",
     "console": "B3 — Swan Glass + C3 — Swan Athletic"
   },
-  "screens": { "app": 23, "pro": 25, "console": 28, "total": 76 },
+  "screens": {
+    "app": 23,
+    "pro": 25,
+    "console": 28,
+    "total": 76,
+    "generic_placeholders_remaining": 0,
+    "partial_count": 0
+  },
+  "integration_map_records": 76,
+  "tests_passed": "10/10 (76/76 screen render + regression + responsive)",
   "screenshot_count": 14,
-  "tests_passed": "6/6",
-  "viewports_verified": 9,
-  "partial_payment_fix_verified": true,
-  "demo_controller_decoupled": true,
   "production_files_modified": 0
 }
