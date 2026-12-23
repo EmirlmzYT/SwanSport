@@ -1,0 +1,30 @@
+# SS-P1-002 çalışma kontrol noktası
+
+Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
+
+Durumlar yalnız SS-P1-002 kapsamında yapılan işleme göre tutulur. Önceki iki satırlık CSV kabulü yeni 20 sporcu kabulü sayılmaz.
+
+| İş paketi | Durum | Sonraki somut kabul |
+|---|---|---|
+| WP-01 Kulüp kurulumu | IN_PROGRESS | Rol rehberi ilerlemesi kalıcı; dokuz adımlı boş kulüp kabulü açık |
+| WP-02 Sporcu ve takım | IN_PROGRESS | İki kulüpte 20 satır CSV geçti; arşiv/takım kabulü açık |
+| WP-03 Personel ve yetki | PENDING | Antrenör hesabı ve takım sınırı |
+| WP-04 Veli ve sporcu | PENDING | İki çocuk, bağlantı iptali |
+| WP-05 Antrenman ve takvim | PENDING | Console → Pro → App tutarlılığı |
+| WP-06 Yoklama | PENDING | Antrenör UI 18/2, yeniden açma |
+| WP-07 Offline eşitleme | PENDING | Ağ kesme, kapat/aç, eşitleme |
+| WP-08 Finans | PENDING | UI 20.000/15.500/4.500 ve ters kayıt |
+| WP-09 Duyurular | PENDING | Takım hedeflemesi ve okundu bilgisi |
+| WP-10 Dashboard | PENDING | Gerçek veri kaynakları |
+| WP-11 Web ve build | IN_PROGRESS | Pages fallback ve Console build geçti; diğer derlemeler açık |
+| WP-12 Kulüp simülasyonu | PENDING | İki kulüp tam kullanıcı yolculuğu |
+
+Pilot kararı: **hazır değil**. Faz 2C entegrasyon kararı: **bekle**.
+
+## Bu görevde doğrulananlar
+
+- `92af7ed`: App rol rehberi, uygulama kapatıldıktan sonra kaydedilen adımdan devam ediyor. Hedefli testler 12/12, ilgili analiz temiz. Bu, kulübün dokuz adımlı kurulum kabulü değildir.
+- `6fa59c5`: Console Cloudflare Pages yönlendirmesinde doğrudan rota, yenileme, geri/ileri, geçersiz rota ve sentetik yönetici girişi kontrol edildi. Node testleri 3/3, Console web release derlemesi geçti. App/Pro web ve Android derlemeleri açık.
+- WP-02: Chrome 1366×768 ile gerçek Console arayüzünden Swan Akademi'ye 20 satır aktarıldı: **20 eklendi, 0 mevcut, 0 hata**. Aynı dosya yeniden aktarıldı: **0 eklendi, 20 mevcut, 0 hata**. Nova Spor'a aynı referans kodlarıyla 20 satır aktarıldı: **20 eklendi, 0 mevcut, 0 hata**. Yerel izole veritabanında bu referanslar için 2 kulüpte 20'şer, toplam 40 kayıt görüldü. Hatalı CSV önizlemesi mükerrer referansı ve eksik soyadını gösterdi; aktarım onayı kapalıydı. `flutter test --no-pub test/athlete_csv_parser_test.dart test/add_athlete_dialog_test.dart --reporter expanded`: **6/6**; hedefli analyze temiz. Bu kabul arşiv, takım ve yeniden açma adımlarını kapsamıyor.
+
+Kanıt: [20 satır ilk aktarım](screenshots/console-csv20-result-1366x768.png), [tekrar](screenshots/console-csv20-repeat-1366x768.png), [ikinci kulüp](screenshots/console-nova-csv20-result-1366x768.png), [hatalı CSV](screenshots/console-csv-invalid-1366x768.png). Sentetik CSV üretimi ve UI sürücüsü: `tools/visual-qa/phase1_console_csv20_acceptance.mjs`.
