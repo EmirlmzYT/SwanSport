@@ -25,6 +25,27 @@ const accountant = SwanAccess(
     accountantClubIds: {'club'});
 
 void main() {
+  testWidgets('workspace API failure is not reported as missing authority',
+      (tester) async {
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        authSessionProvider.overrideWith((_) => Stream.value(null)),
+        consoleAccessProvider.overrideWithValue(accountant),
+        currentProfileProvider.overrideWith((_) async => null),
+        activeClubProvider.overrideWith(
+          (_) async => throw StateError('secret backend URL'),
+        ),
+      ],
+      child: const MaterialApp(home: Scaffold(body: ConsoleDashboard())),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Çalışma alanı yüklenemedi'), findsOneWidget);
+    expect(find.text('Tekrar Dene'), findsOneWidget);
+    expect(find.textContaining('secret backend URL'), findsNothing);
+    expect(find.textContaining('yönetebileceği bir alan görünmüyor'),
+        findsNothing);
+  });
+
   setUp(() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });

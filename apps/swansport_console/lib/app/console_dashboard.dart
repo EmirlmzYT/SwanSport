@@ -23,9 +23,33 @@ class ConsoleDashboard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context);
+    final session = ref.watch(authSessionProvider);
     final access = ref.watch(consoleAccessProvider);
     final profile = ref.watch(currentProfileProvider);
     final club = ref.watch(activeClubProvider);
+    if (session.hasError || profile.hasError || club.hasError) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Çalışma alanı yüklenemedi', style: t.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            const Text('Bağlantını kontrol edip tekrar dene.'),
+            TextButton(
+              onPressed: () {
+                ref.invalidate(authSessionProvider);
+                ref.invalidate(currentProfileProvider);
+                ref.invalidate(activeClubProvider);
+              },
+              child: const Text('Tekrar Dene'),
+            ),
+          ],
+        ),
+      );
+    }
+    if (session.isLoading || profile.isLoading || club.isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
     final hasClub = club.valueOrNull != null;
     final activeWorkspace = resolveConsoleWorkspace(
         access, ref.watch(consoleWorkspaceProvider), '/');
