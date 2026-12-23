@@ -254,7 +254,8 @@ const List<DemoRole> kDemoRolesOrdered = [
 /// uygulamanın bir parçası sanılır ve boş listeler hata gibi görünür.
 /// Bu yüzden ortamın `enableDebugTools` bayrağının arkasında durur.
 final debugToolsEnabledProvider = Provider<bool>((ref) {
-  return ref.watch(appEnvironmentProvider).enableDebugTools;
+  final environment = ref.watch(appEnvironmentProvider);
+  return environment.isDevelopment && environment.enableDebugTools;
 });
 
 /// Aktif demo rolü. null = demo kapalı (gerçek rol/akış geçerli).

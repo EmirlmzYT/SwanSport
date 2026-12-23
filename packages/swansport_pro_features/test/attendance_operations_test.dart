@@ -29,6 +29,12 @@ void main() {
     await tester.tap(find.text('Var'));
     await tester.pump();
     expect(find.text('Sunucuya kaydet (1)'), findsOneWidget);
+    final selected = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, 'Var'),
+    );
+    expect(selected.selected, isTrue);
+    expect(selected.labelStyle?.color, Colors.white);
+    expect((selected.avatar as Icon).color, Colors.white);
   });
 
   testWidgets('online save preserves version and uncertain retry operation id',

@@ -529,8 +529,16 @@ class _SharedLiveAttendanceScreenState
                           avatar: Icon(
                             _attendanceChoiceIcon(choice.key),
                             size: 17,
+                            color: _status(row, drafts, offline) == choice.key
+                                ? Theme.of(context).colorScheme.onPrimary
+                                : colors.ink,
                           ),
                           label: Text(choice.value),
+                          labelStyle: TextStyle(
+                            color: _status(row, drafts, offline) == choice.key
+                                ? Theme.of(context).colorScheme.onPrimary
+                                : colors.ink,
+                          ),
                           selected: _status(row, drafts, offline) == choice.key,
                           onSelected: _busy ||
                                   frozen ||

@@ -40,6 +40,7 @@ import '../features/courts/presentation/find_partner_screen.dart';
 import '../features/courts/presentation/venues_screen.dart';
 import '../features/dashboard/presentation/screens/coach_dashboard_screen.dart';
 import '../features/demo/demo_role_screen.dart';
+import '../features/demo/demo_role.dart';
 import '../features/documents/presentation/routing/document_detail_route_args.dart';
 import '../features/documents/presentation/screens/document_detail_screen.dart';
 import '../features/documents/presentation/screens/document_vault_screen.dart';
@@ -209,7 +210,7 @@ class _SwanSportAppState extends ConsumerState<SwanSportApp> {
       '/rehber': (context) => const SetupWizardScreen(),
       '/onay-paneli': (context) => const AdminReviewScreen(),
       '/demo-rol': (context) =>
-          ref.watch(appEnvironmentProvider).enableDebugTools
+          ref.watch(debugToolsEnabledProvider)
               ? const DemoRoleScreen()
               : const AuthScreen(),
       '/akis': (context) => const FeedScreen(),

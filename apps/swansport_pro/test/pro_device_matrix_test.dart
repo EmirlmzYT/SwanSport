@@ -194,6 +194,9 @@ void main() {
         expect(rect.height, greaterThanOrEqualTo(48));
         expect(rect.width, greaterThanOrEqualTo(48));
       }
+      final inbox = tester.widget<Text>(find.text('Gelen Kutusu').last);
+      expect(inbox.maxLines, 2);
+      expect(inbox.overflow, isNot(TextOverflow.ellipsis));
     });
 
     testWidgets('üst çentik içeriği örtmez', (tester) async {

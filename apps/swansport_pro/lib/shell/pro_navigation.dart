@@ -137,8 +137,9 @@ class ProNavigationItem extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   item.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                  softWrap: true,
+                  textAlign: TextAlign.center,
                   style: SwanProductType.caption(
                     isSelected ? activeColor : inactiveColor,
                     weight: isSelected ? FontWeight.w700 : FontWeight.w500,

@@ -118,7 +118,7 @@ void main() {
     expect(find.textContaining('142.500'), findsNothing);
   });
 
-  testWidgets('live preview route never displays fixture report',
+  testWidgets('production hides demo and test accounts even with debug flag',
       (tester) async {
     await tester.pumpWidget(ProviderScope(overrides: [
       swanAccessProvider.overrideWithValue(const SwanAccess(
@@ -127,13 +127,19 @@ void main() {
           coachLevel: 0,
           athleteKind: null)),
       appEnvironmentProvider
-          .overrideWithValue(const AppEnvironment.production()),
+          .overrideWithValue(const AppEnvironment(
+            type: AppEnvironmentType.production,
+            label: 'Production environment',
+            appName: 'SwanSport',
+            enableDebugTools: true,
+          )),
     ], child: const SwanSportApp()));
     await tester.pumpAndSettle();
     final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
     unawaited(nav.pushNamed('/auth'));
     await tester.pumpAndSettle();
     expect(find.text('Demo Rolü ile Dene'), findsNothing);
+    expect(find.text('Test Hesapları (Hızlı Giriş)'), findsNothing);
     unawaited(nav.pushNamed('/demo-rol'));
     await tester.pumpAndSettle();
     expect(find.text('Demo Modu'), findsNothing);

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/design/swan_palette.dart';
 import '../../../../app/design/swan_type.dart';
+import '../../../../app/config/app_environment.dart';
 import '../../application/auth_controller.dart';
 import '../../../demo/demo_role.dart';
 import '../../../onboarding/application/setup_wizard_progress.dart';
@@ -342,7 +343,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                     const EdgeInsets.symmetric(vertical: 13),
                               ),
                             ),
-                            if (!isSignUp) ...[
+                            if (!isSignUp &&
+                                ref.watch(appEnvironmentProvider).isDevelopment &&
+                                ref.watch(debugToolsEnabledProvider)) ...[
                               const SizedBox(height: 6),
                               TextButton.icon(
                                 onPressed: () =>
