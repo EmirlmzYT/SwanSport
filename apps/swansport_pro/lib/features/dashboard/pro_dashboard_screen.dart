@@ -174,6 +174,7 @@ class _WorkspaceHeader extends ConsumerWidget {
     final pendingTasks = ref.watch(proPendingTasksCountProvider);
     final unreadNotifications = ref.watch(proUnreadNotificationsCountProvider);
     final isClubWorkspace = workspace.supportsClubOperations;
+    final compact = MediaQuery.sizeOf(context).width < 480;
 
     String countLabel(
       AsyncValue<int> value, {
@@ -268,7 +269,18 @@ class _WorkspaceHeader extends ConsumerWidget {
               children: [
                 _OperationalStatusChip(
                   icon: Icons.assignment_outlined,
-                  label: countLabel(
+                  label: compact
+                      ? pendingTasks.when(
+                          loading: () => 'Görev...',
+                          error: (_, __) => 'Görev hatası',
+                          data: (count) => '$count görev',
+                        )
+                      : countLabel(
+                          pendingTasks,
+                          noun: 'bekleyen görev',
+                          errorLabel: 'Görev durumu alınamadı',
+                        ),
+                  semanticLabel: countLabel(
                     pendingTasks,
                     noun: 'bekleyen görev',
                     errorLabel: 'Görev durumu alınamadı',
@@ -279,7 +291,18 @@ class _WorkspaceHeader extends ConsumerWidget {
                 const SizedBox(width: 8),
                 _OperationalStatusChip(
                   icon: Icons.notifications_none_rounded,
-                  label: countLabel(
+                  label: compact
+                      ? unreadNotifications.when(
+                          loading: () => 'Bildirim...',
+                          error: (_, __) => 'Bildirim hatası',
+                          data: (count) => '$count yeni',
+                        )
+                      : countLabel(
+                          unreadNotifications,
+                          noun: 'okunmamış bildirim',
+                          errorLabel: 'Bildirim durumu alınamadı',
+                        ),
+                  semanticLabel: countLabel(
                     unreadNotifications,
                     noun: 'okunmamış bildirim',
                     errorLabel: 'Bildirim durumu alınamadı',
@@ -287,13 +310,15 @@ class _WorkspaceHeader extends ConsumerWidget {
                   emphasized: (unreadNotifications.valueOrNull ?? 0) > 0,
                   onTap: () => context.go(ProRoutes.inbox),
                 ),
-                const SizedBox(width: 8),
-                _OperationalStatusChip(
-                  icon: isClubWorkspace
-                      ? Icons.apartment_rounded
-                      : Icons.verified_user_outlined,
-                  label: scopeLabel,
-                ),
+                if (!compact) ...[
+                  const SizedBox(width: 8),
+                  _OperationalStatusChip(
+                    icon: isClubWorkspace
+                        ? Icons.apartment_rounded
+                        : Icons.verified_user_outlined,
+                    label: scopeLabel,
+                  ),
+                ],
               ],
             ),
           ),
@@ -307,12 +332,14 @@ class _OperationalStatusChip extends StatelessWidget {
   const _OperationalStatusChip({
     required this.icon,
     required this.label,
+    this.semanticLabel,
     this.emphasized = false,
     this.onTap,
   });
 
   final IconData icon;
   final String label;
+  final String? semanticLabel;
   final bool emphasized;
   final VoidCallback? onTap;
 
@@ -327,7 +354,7 @@ class _OperationalStatusChip extends StatelessWidget {
 
     return Semantics(
       button: onTap != null,
-      label: label,
+      label: semanticLabel ?? label,
       child: Material(
         color: background,
         shape: StadiumBorder(side: BorderSide(color: border)),
