@@ -101,7 +101,7 @@ class SwanDestination {
     ),
     '/sepet': const SwanDestination(
       route: '/sepet',
-      title: 'Sepet & Ödeme',
+      title: 'Sepet',
       hideBottomNav: true,
     ),
 
