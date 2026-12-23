@@ -1,0 +1,3 @@
+# Console kabulü
+
+Sentetik yönetici yerel GoTrue ile HTTP 200 giriş yaptı. Gerçek sol menüden [20 sporculu liste](screenshots/console/F176-athletes-1366x768.png), [U15 takvimi](screenshots/console/F178-calendar-1366x768.png), [yoklama](screenshots/console/F179-attendance-after-1366x768.png) ve [boş tesis durumu](screenshots/console/F180-facilities-1366x768.png) açıldı. F179 başlık taşması düzeltildi. Ayrıca 34/34 Console rotası gerçek Chrome oturumunda doğrudan açıldı: 17 rota içerik veya açıklanmış boş durum, 17 rota yönetici hesabında açık yetki engeli gösterdi. [Rota kanıtları](GALLERY.md) ve [matris](ACCEPTANCE_MATRIX.json) her ID için ayrı tutuldu. Hiçbir rotanın ana oluşturma/değiştirme işlemi bu taramayla kabul edilmiş sayılmadı.

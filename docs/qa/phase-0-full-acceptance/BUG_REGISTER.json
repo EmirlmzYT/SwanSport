@@ -1,0 +1,56 @@
+{
+  "task_id": "SS-P0-004",
+  "bugs": [
+    {
+      "id": "SS-VIS-002",
+      "severity": "P2",
+      "status": "RETESTED",
+      "route_id": "F124",
+      "finding": "Seçili Var koyu zemin üzerinde koyu yazı ve ikon gösteriyordu.",
+      "before": "screenshots/pro/SS-VIS-002-before-390x844.png",
+      "after": "screenshots/pro/SS-VIS-002-after-390x844.png",
+      "fix_commit": "98874f6c8c552171dad27b3f90f00f4ed9cc6388",
+      "regression": "attendance_operations_test.dart 8/8"
+    },
+    {
+      "id": "SS-VIS-003",
+      "severity": "P2",
+      "status": "RETESTED",
+      "route_id": "F118",
+      "finding": "Alt menü Gelen Kutusu metni kırpılıyordu.",
+      "before": "screenshots/pro/SS-VIS-003-before-390x844.png",
+      "after": "screenshots/pro/SS-VIS-003-after-390x844.png",
+      "fix_commit": "98874f6c8c552171dad27b3f90f00f4ed9cc6388",
+      "regression": "Pro device/accessibility/shell tests 56/56"
+    },
+    {
+      "id": "SS-VIS-005",
+      "severity": "P2",
+      "status": "RETESTED",
+      "route_id": "F6",
+      "finding": "Test hesabı bağlantısı üretim giriş ekranında koşulsuz gösterilebiliyordu.",
+      "before": "screenshots/app/SS-VIS-005-before-development-390x844.png",
+      "after": "screenshots/app/SS-VIS-005-production-login-390x844.png",
+      "fix_commit": "98874f6c8c552171dad27b3f90f00f4ed9cc6388",
+      "regression": "App demo cleanup tests 7/7; release web build + Chrome"
+    },
+    {
+      "id": "SS-VIS-006",
+      "severity": "P2",
+      "status": "RETESTED",
+      "route_id": "F179",
+      "finding": "Console yoklama etkinlik başlığı 1366x768'de 16 piksel taşıyordu.",
+      "before": "screenshots/console/F179-attendance-1366x768.png",
+      "after": "screenshots/console/F179-attendance-after-1366x768.png",
+      "fix_commit": "eaa25dc38863b2900068b15d89a0bcfc09834f48",
+      "regression": "attendance_header_layout_test.dart 1/1; real Chrome retest"
+    }
+  ],
+  "evidence_discrepancies": [
+    {
+      "id": "SS-VIS-004",
+      "classification": "NOT_PRODUCT_BUG",
+      "reason": "İzole sentetik etkinliğin 53570000-0000-4000-8000-000000001104 kimliği değişmeden başlığı test verisi betiğiyle güncellendi; önceki/sonraki görüntü başlıkları bu yüzden farklı."
+    }
+  ]
+}

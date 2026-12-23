@@ -1,0 +1,53 @@
+{
+  "task_id": "SS-P0-004",
+  "audit_time": "2026-12-24T00:41:42+03:00",
+  "base_commit": "cb16d1963261475a90a750bb0eae65500d261a56",
+  "tested_source_commits": [
+    "98874f6c8c552171dad27b3f90f00f4ed9cc6388",
+    "eaa25dc38863b2900068b15d89a0bcfc09834f48"
+  ],
+  "branch": "codex/phase-0-full-acceptance",
+  "status": "IN_PROGRESS",
+  "route_counts": {
+    "total": 200,
+    "fully_verified": 0,
+    "partial": 21,
+    "blocked": 17,
+    "not_tested": 162
+  },
+  "screenshots": 44,
+  "test_results": {
+    "app": 712,
+    "pro": 215,
+    "console": 109,
+    "shared_packages": 923,
+    "total_passed": 1959,
+    "failed": 0
+  },
+  "confirmed_bugs": 4,
+  "fixed_bugs": 4,
+  "remaining_bugs": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "pilot_readiness": "NOT_READY",
+  "release_readiness": "NOT_READY",
+  "limitations": [
+    "Most route and role UI acceptance pending",
+    "Integration and offline UI pending"
+  ],
+  "console_manager_sweep": {
+    "routes_opened": 34,
+    "content_or_empty_state": 17,
+    "role_gated": 17,
+    "main_operations_verified": 0,
+    "command": "node tools/visual-qa/sweep_console_routes.mjs"
+  },
+  "android_runtime": {
+    "app_guest_launch": "PASS",
+    "pro_login_gate_launch": "PASS",
+    "native_login_or_workflow": "NOT_TESTED"
+  }
+}

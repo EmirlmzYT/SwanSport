@@ -1,0 +1,24 @@
+{
+  "task_id": "SS-P0-004",
+  "status": "IN_PROGRESS",
+  "worktree": "C:\\Users\\Nisa\\Desktop\\SporT\\ss004",
+  "branch": "codex/phase-0-full-acceptance",
+  "base_commit": "cb16d1963261475a90a750bb0eae65500d261a56",
+  "source_fix_commits": [
+    "98874f6c8c552171dad27b3f90f00f4ed9cc6388",
+    "eaa25dc38863b2900068b15d89a0bcfc09834f48"
+  ],
+  "completed": [
+    "Isolated two-club service acceptance",
+    "SS-VIS-002/003/005/006 source fixes and targeted regression",
+    "App release web build and real Chrome production login check",
+    "Pro manager UI login and 390/320 visual retest",
+    "Console manager UI login and four module openings",
+    "App/Pro/Console and seven package test suites",
+    "Console 34-route real browser opening sweep with role gate classification",
+    "App and Pro APK launch on Android emulator-5554"
+  ],
+  "next_action": "Run correct-role UI journeys for 17 gated routes and main operations for 21 partial routes; complete 162 untouched routes, offline and integration acceptance",
+  "open_routes": 162,
+  "role_gated_routes": 17
+}

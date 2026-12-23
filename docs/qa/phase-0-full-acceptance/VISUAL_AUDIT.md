@@ -1,0 +1,3 @@
+# Görsel denetim
+
+[SS-VIS-002 önce](screenshots/pro/SS-VIS-002-before-390x844.png) / [sonra](screenshots/pro/SS-VIS-002-after-390x844.png): seçili Var metin ve ikonu okunur. [SS-VIS-003 önce](screenshots/pro/SS-VIS-003-before-390x844.png) / [sonra](screenshots/pro/SS-VIS-003-after-390x844.png): Gelen Kutusu tam. [SS-VIS-005 geliştirme](screenshots/app/SS-VIS-005-before-development-390x844.png) / [release](screenshots/app/SS-VIS-005-production-login-390x844.png): test girişi gizli. [SS-VIS-006 önce](screenshots/console/F179-attendance-1366x768.png) / [sonra](screenshots/console/F179-attendance-after-1366x768.png): Console başlık taşmıyor. SS-VIS-004 aynı sentetik etkinliğin başlık güncellemesi, ürün hatası değil.

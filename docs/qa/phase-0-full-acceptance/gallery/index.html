@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SwanSport · SS-P0-004 gerçek ekran galerisi</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #142033; background: #f3f6f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #0c2336; color: white; padding: 24px; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; color: #bdd6df; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px; background: white; position: sticky; top: 0; z-index: 2; border-bottom: 1px solid #d7e0e8; }
+    .toolbar input, .toolbar select { padding: 10px; border: 1px solid #c7d2dc; border-radius: 8px; background: white; min-width: 130px; }
+    .toolbar input { flex: 1; }
+    .counts { padding: 12px 20px; color: #466070; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 16px; padding: 0 20px 30px; }
+    .card { background: white; border: 1px solid #d8e2e9; border-radius: 12px; overflow: hidden; cursor: pointer; text-align: left; color: inherit; padding: 0; }
+    .card img { width: 100%; height: 245px; object-fit: contain; background: #e8eef2; }
+    .card div { padding: 10px; }
+    .card strong, .card small { display: block; }
+    .card small { color: #5a6b7b; line-height: 1.5; }
+    .flag { color: #a3332a !important; }
+    .compare { padding: 0 20px 24px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .compare-grid img { width: 100%; max-height: 440px; object-fit: contain; background: white; border: 1px solid #d8e2e9; }
+    dialog { border: 0; border-radius: 12px; padding: 0; max-width: min(96vw,1100px); max-height: 96vh; }
+    dialog::backdrop { background: #071525d9; }
+    .viewer-head, .viewer-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+    .viewer-head button, .viewer-nav button { border: 0; background: #e1eef0; border-radius: 7px; padding: 9px; cursor: pointer; }
+    .viewer img { display: block; max-width: 95vw; max-height: 80vh; object-fit: contain; margin: auto; }
+    @media(max-width:600px) { header { padding: 18px; } .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 0 8px 20px; } .card img { height: 160px; } .toolbar { position: static; } .compare-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><h1>SwanSport · Gerçek Ekran Galerisi</h1><p>SS-P0-004 · İzole yerel test ortamından alınan görüntüler</p></header>
+  <div class="toolbar">
+    <input id="search" aria-label="Ekran veya rota ara" placeholder="Ekran, rota ID veya modül ara">
+    <select id="app"><option value="">Tüm uygulamalar</option></select>
+    <select id="role"><option value="">Tüm roller</option></select>
+    <select id="state"><option value="">Tüm durumlar</option></select>
+    <select id="bug"><option value="">Tüm ekranlar</option><option value="issue">Hata bulunanlar</option><option value="fixed">Düzeltilenler</option></select>
+  </div>
+  <div class="counts" id="counts"></div>
+  <section class="compare" id="compare"></section>
+  <main class="grid" id="grid"></main>
+  <dialog id="dialog">
+    <div class="viewer-head"><strong id="viewer-title"></strong><button id="close" aria-label="Kapat">✕</button></div>
+    <div class="viewer"><img id="viewer-image" alt=""></div>
+    <div class="viewer-nav"><button id="prev">← Önceki</button><button id="next">Sonraki →</button></div>
+  </dialog>
+  <script type="application/json" id="data">[{"screenshot_id":"SS004-S001","route_id":"F118","application":"Pro","role":"club_admin","screen_name":"ProDashboardScreen","route":"/panel","viewport":"390x844","platform":"Chrome web","theme":"light","state":"Gelen Kutusu kırpılmış","source_commit":"cb16d1963261475a90a750bb0eae65500d261a56","file_path":"screenshots/pro/SS-VIS-003-before-390x844.png","related_bug_id":"SS-VIS-003","verification_result":"ISSUE_FOUND"},{"screenshot_id":"SS004-S002","route_id":"F118","application":"Pro","role":"club_admin","screen_name":"ProDashboardScreen","route":"/panel","viewport":"390x844","platform":"Chrome web","theme":"light","state":"Gelen Kutusu iki satır tam","source_commit":"98874f6c8c552171dad27b3f90f00f4ed9cc6388","file_path":"screenshots/pro/SS-VIS-003-after-390x844.png","related_bug_id":"SS-VIS-003","verification_result":"RETESTED"},{"screenshot_id":"SS004-S003","route_id":"F124","application":"Pro","role":"club_admin","screen_name":"SharedLiveAttendanceScreen","route":"/operasyon/yoklama","viewport":"390x844","platform":"Chrome web","theme":"light","state":"seçili Var koyu yazılı","source_commit":"cb16d1963261475a90a750bb0eae65500d261a56","file_path":"screenshots/pro/SS-VIS-002-before-390x844.png","related_bug_id":"SS-VIS-002","verification_result":"ISSUE_FOUND"},{"screenshot_id":"SS004-S004","route_id":"F124","application":"Pro","role":"club_admin","screen_name":"SharedLiveAttendanceScreen","route":"/operasyon/yoklama","viewport":"390x844","platform":"Chrome web","theme":"light","state":"seçili Var beyaz yazı ve ikonlu","source_commit":"98874f6c8c552171dad27b3f90f00f4ed9cc6388","file_path":"screenshots/pro/SS-VIS-002-after-390x844.png","related_bug_id":"SS-VIS-002","verification_result":"RETESTED"},{"screenshot_id":"SS004-S005","route_id":"F124","application":"Pro","role":"club_admin","screen_name":"SharedLiveAttendanceScreen","route":"/operasyon/yoklama","viewport":"320x568","platform":"Chrome web","theme":"light","state":"20 kişilik liste dar ekranda","source_commit":"98874f6c8c552171dad27b3f90f00f4ed9cc6388","file_path":"screenshots/pro/F124-attendance-320x568.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S006","route_id":"F6","application":"App","role":"guest","screen_name":"AuthScreen","route":"/auth","viewport":"390x844","platform":"Chrome web","theme":"light","state":"geliştirmede test hesapları görünür","source_commit":"cb16d1963261475a90a750bb0eae65500d261a56","file_path":"screenshots/app/SS-VIS-005-before-development-390x844.png","related_bug_id":"SS-VIS-005","verification_result":"ISSUE_FOUND"},{"screenshot_id":"SS004-S007","route_id":"F6","application":"App","role":"guest","screen_name":"AuthScreen","route":"/auth","viewport":"390x844","platform":"Chrome web","theme":"light","state":"release derlemesinde test ve demo seçenekleri gizli","source_commit":"98874f6c8c552171dad27b3f90f00f4ed9cc6388","file_path":"screenshots/app/SS-VIS-005-production-login-390x844.png","related_bug_id":"SS-VIS-005","verification_result":"RETESTED"},{"screenshot_id":"SS004-S008","route_id":"F176","application":"Console","role":"club_admin","screen_name":"AthletesScreen","route":"/sporcular","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"sentetik 20 sporcu listesi açık","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F176-athletes-1366x768.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S009","route_id":"F178","application":"Console","role":"club_admin","screen_name":"ScheduleScreen","route":"/takvim","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"U15 antrenmanı takvimde","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F178-calendar-1366x768.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S010","route_id":"F179","application":"Console","role":"club_admin","screen_name":"AttendanceScreen","route":"/yoklama","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"etkinlik başlığı 16 piksel taşmış","source_commit":"98874f6c8c552171dad27b3f90f00f4ed9cc6388","file_path":"screenshots/console/F179-attendance-1366x768.png","related_bug_id":"SS-VIS-006","verification_result":"ISSUE_FOUND"},{"screenshot_id":"SS004-S011","route_id":"F179","application":"Console","role":"club_admin","screen_name":"AttendanceScreen","route":"/yoklama","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"etkinlik başlığı tam","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F179-attendance-after-1366x768.png","related_bug_id":"SS-VIS-006","verification_result":"RETESTED"},{"screenshot_id":"SS004-S012","route_id":"F180","application":"Console","role":"club_admin","screen_name":"FacilitiesScreen","route":"/tesisler","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"kayıtlı tesis yok boş durumu","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F180-facilities-1366x768.png","related_bug_id":null,"verification_result":"VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S013","route_id":"F167","application":"Console","role":"club_admin","screen_name":"ConsoleClubStaffOperationsScreen","route":"/malzeme-takibi","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F167-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S014","route_id":"F168","application":"Console","role":"club_admin","screen_name":"ConsoleClubStaffOperationsScreen","route":"/saglik-takibi","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F168-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S015","route_id":"F169","application":"Console","role":"club_admin","screen_name":"ConsoleClubStaffOperationsScreen","route":"/kadro-planlama","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F169-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S016","route_id":"F170","application":"Console","role":"club_admin","screen_name":"RefereeAssignmentsScreen","route":"/mhk-atamalar","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F170-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S017","route_id":"F171","application":"Console","role":"club_admin","screen_name":"RefereeCockpitScreen","route":"/hakem-gorevleri","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F171-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S018","route_id":"F172","application":"Console","role":"club_admin","screen_name":"ProvincialLeaguesScreen","route":"/il-ligleri","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F172-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S019","route_id":"F173","application":"Console","role":"club_admin","screen_name":"DisciplinaryBoardScreen","route":"/disiplin-kurulu","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F173-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S020","route_id":"F174","application":"Console","role":"club_admin","screen_name":"MissionControlScreen","route":"/mission-control","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F174-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S021","route_id":"F175","application":"Console","role":"club_admin","screen_name":"FederationResultsScreen","route":"/federasyon-sonuclari","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F175-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S022","route_id":"F177","application":"Console","role":"club_admin","screen_name":"EligibilityScreen","route":"/uygunluk","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F177-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S023","route_id":"F181","application":"Console","role":"club_admin","screen_name":"OperationsScreen","route":"/mali-isler","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F181-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S024","route_id":"F182","application":"Console","role":"club_admin","screen_name":"LedgerScreen","route":"/defter","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F182-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S025","route_id":"F183","application":"Console","role":"club_admin","screen_name":"AccountsScreen","route":"/kasa","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F183-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S026","route_id":"F184","application":"Console","role":"club_admin","screen_name":"CollectionsScreen","route":"/tahsilat","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F184-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S027","route_id":"F185","application":"Console","role":"club_admin","screen_name":"CommitmentsScreen","route":"/taahhutler","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F185-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S028","route_id":"F186","application":"Console","role":"club_admin","screen_name":"ReconciliationScreen","route":"/mutabakat","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F186-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S029","route_id":"F187","application":"Console","role":"club_admin","screen_name":"BudgetScreen","route":"/butce","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F187-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S030","route_id":"F188","application":"Console","role":"club_admin","screen_name":"PeriodCloseScreen","route":"/donem-kapanis","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F188-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S031","route_id":"F189","application":"Console","role":"club_admin","screen_name":"ReportScreen","route":"/mali-rapor","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"rota içeriği veya boş durum","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F189-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"OPENED_VISUALLY_REVIEWED"},{"screenshot_id":"SS004-S032","route_id":"F190","application":"Console","role":"club_admin","screen_name":"DiagnosticsScreen","route":"/hata-merkezi","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F190-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S033","route_id":"F191","application":"Console","role":"club_admin","screen_name":"ApprovalsScreen","route":"/onaylar","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F191-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S034","route_id":"F192","application":"Console","role":"club_admin","screen_name":"UsersScreen","route":"/kullanicilar","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F192-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S035","route_id":"F193","application":"Console","role":"club_admin","screen_name":"ModerationScreen","route":"/moderasyon","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F193-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S036","route_id":"F194","application":"Console","role":"club_admin","screen_name":"ConsoleCourtsScreen","route":"/kortlar","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F194-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S037","route_id":"F195","application":"Console","role":"club_admin","screen_name":"ConsoleTurfFieldsScreen","route":"/halisahalar","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F195-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S038","route_id":"F196","application":"Console","role":"club_admin","screen_name":"MarketplaceAdminScreen","route":"/pazaryeri","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F196-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S039","route_id":"F197","application":"Console","role":"club_admin","screen_name":"ConsoleSupportScreen","route":"/destek","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F197-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S040","route_id":"F198","application":"Console","role":"club_admin","screen_name":"ConsoleFaqScreen","route":"/yardim-icerigi","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F198-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S041","route_id":"F199","application":"Console","role":"club_admin","screen_name":"FeatureFlagsScreen","route":"/bayraklar","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F199-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S042","route_id":"F200","application":"Console","role":"club_admin","screen_name":"MetricsScreen","route":"/metrikler","viewport":"1366x768","platform":"Chrome web","theme":"light","state":"yönetici rolü için yetki engeli","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/console/F200-route-sweep-1366x768.png","related_bug_id":null,"verification_result":"ROLE_GATE_OBSERVED"},{"screenshot_id":"SS004-S043","route_id":"F8","application":"App","role":"guest","screen_name":"AppProductionGuest","route":"/landing","viewport":"1080x2400","platform":"Android emulator-5554","theme":"light","state":"Android emülatörde üretim konuk açılışı","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/app/F008-app-android-production-1080x2400.png","related_bug_id":null,"verification_result":"LAUNCH_ONLY"},{"screenshot_id":"SS004-S044","route_id":"F118","application":"Pro","role":"guest","screen_name":"ProLoginGate","route":"/panel","viewport":"1080x2400","platform":"Android emulator-5554","theme":"light","state":"Android emülatörde Pro giriş kapısı","source_commit":"eaa25dc38863b2900068b15d89a0bcfc09834f48","file_path":"screenshots/pro/F118-pro-android-login-gate-1080x2400.png","related_bug_id":null,"verification_result":"LAUNCH_ONLY"}]</script>
+  <script>
+    const rows = JSON.parse(document.getElementById('data').textContent);
+    const $ = id => document.getElementById(id);
+    let shown = [], selected = 0;
+    function options(id, values) {
+      for (const value of [...new Set(values)].sort()) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = value;
+        $(id).append(option);
+      }
+    }
+    options('app', rows.map(x => x.application));
+    options('role', rows.map(x => x.role));
+    options('state', rows.map(x => x.verification_result));
+    function render() {
+      const q = $('search').value.toLocaleLowerCase('tr');
+      shown = rows.filter(x =>
+        (!$('app').value || x.application === $('app').value) &&
+        (!$('role').value || x.role === $('role').value) &&
+        (!$('state').value || x.verification_result === $('state').value) &&
+        (!$('bug').value || ($('bug').value === 'issue' ? x.verification_result === 'ISSUE_FOUND' : !!x.related_bug_id && x.verification_result !== 'ISSUE_FOUND')) &&
+        (!q || [x.route_id, x.route, x.screen_name, x.application, x.state].join(' ').toLocaleLowerCase('tr').includes(q)));
+      const reviewedRoutes = new Set(rows.map(x => x.route_id).filter(Boolean));
+      $('counts').textContent = `${shown.length} görüntü · ${rows.filter(x => x.verification_result === 'VISUALLY_REVIEWED').length} görsel incelendi · ${200 - reviewedRoutes.size} rota görsel kabulü bekliyor`;
+      $('grid').replaceChildren(...shown.map((x, i) => {
+        const button = document.createElement('button');
+        button.className = 'card';
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.src = '../' + x.file_path;
+        img.alt = x.screen_name;
+        const info = document.createElement('div');
+        const title = document.createElement('strong');
+        title.textContent = `${x.route_id || '—'} · ${x.screen_name}`;
+        const meta = document.createElement('small');
+        meta.textContent = `${x.application} · ${x.role} · ${x.viewport}`;
+        const state = document.createElement('small');
+        state.textContent = x.state;
+        if (x.related_bug_id) state.className = 'flag';
+        info.append(title, meta, state);
+        button.append(img, info);
+        button.onclick = () => open(i);
+        return button;
+      }));
+    }
+    function open(index) {
+      if (!shown.length) return;
+      selected = (index + shown.length) % shown.length;
+      const item = shown[selected];
+      $('viewer-title').textContent = `${item.route_id || '—'} · ${item.screen_name} · ${item.state}`;
+      $('viewer-image').src = '../' + item.file_path;
+      $('viewer-image').alt = item.screen_name;
+      $('dialog').showModal();
+    }
+    $('close').onclick = () => $('dialog').close();
+    $('prev').onclick = () => open(selected - 1);
+    $('next').onclick = () => open(selected + 1);
+    document.addEventListener('keydown', event => {
+      if (!$('dialog').open) return;
+      if (event.key === 'ArrowLeft') open(selected - 1);
+      if (event.key === 'ArrowRight') open(selected + 1);
+    });
+    for (const id of ['search', 'app', 'role', 'state', 'bug']) $(id).addEventListener(id === 'search' ? 'input' : 'change', render);
+    for (const bugId of [...new Set(rows.map(x => x.related_bug_id).filter(Boolean))]) {
+      const before = rows.find(x => x.related_bug_id === bugId && x.verification_result === 'ISSUE_FOUND');
+      const after = rows.find(x => x.related_bug_id === bugId && x.verification_result === 'RETESTED');
+      if (!before || !after) continue;
+      const heading = document.createElement('h2');
+      heading.textContent = `${bugId} · Önce / Sonra`;
+      const compare = document.createElement('div');
+      compare.className = 'compare-grid';
+      for (const [item, label] of [[before, 'Önce'], [after, 'Sonra']]) {
+        const figure = document.createElement('figure');
+        const img = document.createElement('img');
+        img.src = '../' + item.file_path;
+        img.alt = label;
+        const caption = document.createElement('figcaption');
+        caption.textContent = label;
+        figure.append(img, caption);
+        compare.append(figure);
+      }
+      $('compare').append(heading, compare);
+    }
+    render();
+  </script>
+</body>
+</html>
