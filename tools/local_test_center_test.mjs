@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {setup} from './full_roles_seed_sql_test.mjs';
 import {assertLocalDocker,localSeed,statusKey,windowsBatchLine} from './start_local_test_center.mjs';
+import {commandSpec,localCommand} from './local_command.mjs';
 const read = name => readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const fixture=read('tools/local-test-center/fixture.sql');
 const source=read('supabase/seed/full_roles_test_seed.sql');
@@ -13,6 +14,23 @@ test('Windows batch arguments quote spaces and reject shell expansion/injection'
   '""C:\\Program Files\\Flutter\\flutter.bat" "--version""');
  for(const value of ['x & calc','%PATH%','x"y','x\ny','x|y','!X!'])
   assert.throws(()=>windowsBatchLine('flutter.bat',[value]));
+});
+
+test('Windows command resolution invokes cmd for npx.cmd and native commands directly',()=>{
+ const locate=(name,args)=>({status:0,stdout:'C:\\Program Files\\nodejs\\npx.cmd\r\n'});
+ const spec=commandSpec('npx.cmd',['--yes','supabase@2.121.0','status'],{platform:'win32',locate});
+ assert.equal(spec.command,'cmd.exe');
+ assert.match(spec.args[3],/Program Files.*npx\.cmd/);
+ assert.equal(commandSpec('docker',['info'],{platform:'win32'}).command,'docker');
+ assert.equal(commandSpec('npx',['status'],{platform:'linux'}).command,'npx');
+});
+
+test('command failures expose stage, exit code and port without raw secrets',()=>{
+ const spawn=()=>({status:1,stdout:'',stderr:'bind 127.0.0.1:57424 failed; secret=eyJveryprivate'});
+ assert.throws(()=>localCommand('npx',['start'],{stage:'Supabase start',spawn}),
+  error=>error.message.includes('Supabase start')&&error.message.includes('exit=1')&&
+   error.message.includes('PORT_CONFLICT')&&error.message.includes('57424')&&
+   !error.message.includes('eyJveryprivate'));
 });
 
 test('launcher refuses remote Docker and mismatched/public backend; never returns service key',()=>{

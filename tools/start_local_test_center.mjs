@@ -1,24 +1,21 @@
 // No remote database flags/URLs accepted. Secrets never printed or passed to Flutter.
-import {spawnSync, spawn} from 'node:child_process';
+import {spawn} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {readdirSync} from 'node:fs';
+import {commandSpec,localCommand,windowsBatchLine} from './local_command.mjs';
+
+export {windowsBatchLine};
 
 export const project = 'swansport-test-center';
 export const backend = 'http://127.0.0.1:55421';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const workdir=resolve(root,'tools/local-test-center');
 const container='supabase_db_'+project;
-const cli=process.platform==='win32'?resolveWindowsCommand('npx.cmd'):'npx';
-const flutter=process.platform==='win32'?resolveWindowsCommand('flutter.bat'):'flutter';
-
-function resolveWindowsCommand(command) {
- const result=spawnSync('where.exe',[command],{encoding:'utf8'});
- const path=result.stdout?.split(/\r?\n/).find(Boolean);
- return result.status===0&&path ? path : command;
-}
+const cli=process.platform==='win32'?'npx.cmd':'npx';
+const flutter=process.platform==='win32'?'flutter.bat':'flutter';
 
 export function migrationNames(entries) {
  return entries.filter(name=>/^(?:\d{4}|\d{14})_[a-z0-9_]+\.sql$/.test(name)).sort();
@@ -43,25 +40,7 @@ export function localSeed(source) {
   .replaceAll('45 test hesabı','5 yerel test hesabı');
 }
 function run(command,args,options={}) {
- const spec=commandSpec(command,args);
- const result=spawnSync(spec.command,spec.args,{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024,
-  windowsVerbatimArguments:spec.verbatim,...options});
- if(result.error||result.status!==0) {
-  const detail=command==='docker'&&args.includes('psql') ? result.stderr?.split('\n').slice(0,3).join(' ') : '';
-  throw Error(`${command} başarısız. Gerekli araçları/yerel servisleri kontrol edin. ${detail}`);
- }
- return result.stdout.trim();
-}
-export function windowsBatchLine(command,args) {
- const tokens=[command,...args];
- if(tokens.some(value=>/["&|<>^%!\r\n]/.test(value))) throw Error('Güvensiz Windows komut argümanı reddedildi.');
- return '"'+tokens.map(value=>'"'+value+'"').join(' ')+'"';
-}
-function commandSpec(command,args) {
- if(process.platform==='win32'&&/\.(cmd|bat)$/.test(command)) {
-  return {command:'cmd.exe',args:['/d','/s','/c',windowsBatchLine(command,args)],verbatim:true};
- }
- return {command,args,verbatim:false};
+ return localCommand(command,args,{cwd:root,stage:options.stage||args.slice(0,2).join(' '),...options});
 }
 function sql(input) {
  return run('docker',['exec','-i',container,'psql','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1','-At'],{input});
@@ -86,7 +65,7 @@ async function main() {
  assertLocalDocker(JSON.parse(run('docker',['context','inspect','--format','{{json .Endpoints.docker.Host}}'])));
  run('docker',['info','--format','{{.ServerVersion}}']);
  console.log('Yerel Supabase başlatılıyor. İlk indirme birkaç dakika sürebilir.');
- run(cli,['--yes','supabase@2.121.0','start','--workdir',workdir]);
+ run(cli,['--yes','supabase@2.121.0','start','--workdir',workdir],{stage:'Supabase start'});
  // Inspect exact container ownership before executing any SQL.
  const inspect=JSON.parse(run('docker',['inspect',container]))[0];
  if(inspect.Config?.Labels?.['com.supabase.cli.project']!==project) {

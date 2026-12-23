@@ -1,18 +1,16 @@
 // Real GoTrue/PostgREST acceptance. Only the pinned disposable local container.
 import assert from 'node:assert/strict';
-import {spawnSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {backend,project,statusKey} from './start_local_test_center.mjs';
+import {localCommand} from './local_command.mjs';
 const container='supabase_db_'+project;
 const club='53570000-0000-4000-8000-000000000001';
 const athlete='53570000-0000-4000-8000-000000000012';
 const event='53570000-0000-4000-8000-000000000013';
 const checks=[];
 function command(name,args,input){
- const r=spawnSync(name,args,{input,encoding:'utf8',maxBuffer:8*1024*1024});
- if(r.status!==0)throw Error(name+' failed: '+(r.stderr||'').slice(0,450));
- return r.stdout.trim();
+ return localCommand(name,args,{input,stage:'phase2 '+args.slice(0,2).join(' ')});
 }
 function sql(input){return command('docker',['exec','-i',container,'psql','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1','-At'],input);}
 async function check(name,fn){await fn();checks.push({name,status:'passed'});console.log('PASS '+name);}
@@ -21,7 +19,7 @@ async function main(){
  const info=JSON.parse(command('docker',['inspect',container]))[0];
  assert.equal(info.Config.Labels['com.supabase.cli.project'],project);
  assert.equal(sql('select project from public._local_test_center_install'),project);
- const status=JSON.parse(command('npx',['--yes','supabase@2.121.0','status','--workdir','tools/local-test-center','--output','json']));
+ const status=JSON.parse(command(process.platform==='win32'?'npx.cmd':'npx',['--yes','supabase@2.121.0','status','--workdir','tools/local-test-center','--output','json']));
  const anon=statusKey(status);
  async function api(path,{token,body,method=body===undefined?'GET':'POST',allowError=false}={}){
   const response=await fetch(backend+path,{method,headers:{apikey:anon,Authorization:'Bearer '+(token||anon),'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
