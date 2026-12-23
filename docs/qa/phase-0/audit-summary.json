@@ -1,0 +1,48 @@
+{
+  "task_id": "SS-P0-001",
+  "audit_date": "2026-12-23",
+  "tested_branch": "codex/app-pro-spawnpoint-20261124",
+  "tested_commit": "2e3857dffd0b621ee0329ef2b00c7a520b8c54f5",
+  "working_tree_state": "Tested source tree was clean before audit; QA files were created afterward. Experiments used separate worktrees; no product source changes were committed.",
+  "environment": {
+    "os": "Windows 11 x64",
+    "flutter": "3.47.9",
+    "dart": "3.13.7",
+    "backend": "isolated local Supabase with synthetic users; stopped after audit",
+    "ios": "blocked on Windows"
+  },
+  "test_results": {
+    "flutter": { "total": 1947, "passed": 1946, "failed": 1 },
+    "python": { "total": 45, "passed": 45, "failed": 0 },
+    "local_acceptance": { "total": 6, "passed": 6, "failed": 0, "note": "Windows launcher required npx.cmd workaround" },
+    "flutter_analyze": { "packages": 10, "exit_code": 0, "info_diagnostics": 5446 },
+    "node": { "total": 343, "passed": 343, "failed": 0, "skipped": 0, "exit_code": 0 },
+    "all_counted_test_commands": { "total": 2341, "passed": 2340, "failed": 1, "blocked": 0 }
+  },
+  "build_results": {
+    "web": { "passed": 3, "failed": 0 },
+    "android_debug": { "passed": 2, "failed": 0 },
+    "android_release": { "passed": 2, "failed": 0, "note": "debug signing, not distribution ready" },
+    "ios": { "status": "blocked", "reason": "macOS/Xcode unavailable" }
+  },
+  "feature_status_counts": {
+    "VERIFIED": 7,
+    "AUTOMATED_TESTED": 3,
+    "IMPLEMENTED_UNVERIFIED": 162,
+    "PARTIAL": 2,
+    "BLOCKED": 7,
+    "INTENTIONALLY_DISABLED": 19,
+    "UI_ONLY": 0,
+    "BROKEN": 0,
+    "MISSING": 0,
+    "total": 200
+  },
+  "bug_counts": { "P0": 0, "P1": 4, "P2": 6, "P3": 2, "total": 12 },
+  "blockers": [
+    "One repeatable App Flutter test failure",
+    "Unverified transaction and entitlement promises in coach/marketplace flows",
+    "Physical device, signed distribution, push and iOS acceptance absent"
+  ],
+  "release_readiness": "NOT_APPROVED_FOR_PILOT_OR_RELEASE",
+  "next_recommended_task": "Establish reproducible Windows and CI audit runs, then resolve SS-BUG-005 before product and device acceptance"
+}

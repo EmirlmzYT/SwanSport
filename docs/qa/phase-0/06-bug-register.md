@@ -1,0 +1,28 @@
+# SS-P0-001 · 23 Aralık 2026
+
+Dal `codex/app-pro-spawnpoint-20261124` · `2e3857dffd0b621ee0329ef2b00c7a520b8c54f5` · Windows 11 x64, Flutter 3.47.9, Dart 3.13.7. Deneyler ayrı yerel kopyalarda. [Ortam ve engeller](02-environment-report.md) · [Test kanıtları](03-test-results.md) · [Takip sırası](08-next-actions.md).
+
+## Kök neden kaydı
+
+P0 0, P1 4, P2 6, P3 2. Bu kayıt kaynakta veya deneyde görülen sorunları sayar. Test edilmemiş cihaz akışları kusur sayısına eklenmedi. P0 bulunmaması kritik risklerin kapandığı anlamına gelmez. [Ayrıntı](07-incomplete-features.md).
+
+ID|Önem|Kanıt ve tekrar|Etki|Öneri
+---|---|---|---|---
+SS-BUG-001|P1|App features/network/presentation/coach_discovery_screen.dart:90,466–472, marketplace/presentation/cart_checkout_screen.dart:8. Paketi ekle, /sepet aç. Kodda yalnız SnackBar ve MarketplaceScreen var.|Kaydedilmeyen işlem başarılı gösteriliyor. Tahsilat kanıtı yok.|İşlem kalıcı hale gelene kadar başarı vaadini kaldır, ekleme ve tekrar açma testi yap.
+SS-BUG-002|P1|coach_discovery_screen.dart:59,92,592,728. Arama sonucundan bağımsız sabit kart, sohbet hedefi sabit kimlik.|Yanlış profil beklentisi ve mesaj başlatamama riski. Yanlış kişiye teslim gözlenmedi.|Kartı doğrulanmış profile bağla. Sonuç yokken ve değişik şehirde dene.
+SS-BUG-003|P1|Aynı ekran:143,952–956. 12 saatlik erteleme/iade ve telafi güvencesi için eşleşen tüketim akışı gösterilemedi.|Kullanıcı desteklenmeyen hakka güvenebilir.|Ürün kuralını teyit et, hak kazanımı ve iptal sınırını test et.
+SS-BUG-004|P1|App features/clubs/presentation/club_cockpit_screen.dart:39–49. Önbelleksiz hata ve yüklemede üç sağlayıcı boş değere iniyor.|Başvuru ve tahsilat ihtiyacı görünmeyebilir. Muhasebe kaydı değişmiyor.|Hata, yükleme ve gerçek sıfırı ayrı göster. Yetkili hesapla çevrimdışı dene.
+SS-BUG-005|P2|App features/pro_operations/swan_pro_handoff.dart:155 doğrudan Scaffold, test/mobile_glass_chrome_test.dart:99 iki kez kaldı.|Ortak ekran sözleşmesi ve test hattı bozuluyor.|Ortak bileşene geçişi ve geri navigasyonu doğrula, testi gevşetme.
+SS-BUG-006|P2|tools/run_phase2_acceptance.mjs:12,24 Windows spawnSync npx ENOENT. Yalnız deneyde npx.cmd ile 6/6.|Windows'ta standart kabul komutu çalışmıyor.|Başlatıcının Windows komut çözümünü paylaş ve Windows CI ekle.
+SS-BUG-007|P2|packages/swansport_data/lib/src/expense_service.dart:815,827 update_expense_with_audit kurulu pg_proc içinde yok. Uygulama çağırıcısı bulunmadı.|Metot kullanılırsa kayıt başarısız olabilir. Bakiye bozulması kanıtlanmadı.|Desteklenen gider düzenleme sözleşmesini belirle ve izole RPC testi ekle.
+SS-BUG-008|P2|tools/start_local_test_center.mjs:49–52,89 npx hatasının ayrıntısını atıyor. Yerelde port nedeni ancak doğrudan CLI ile görüldü.|CI teşhisi engelleniyor.|Sırları ayıklanmış hata kodu, aşama, port ve servis adını sakla.
+SS-BUG-009|P3|.github/workflows/ci.yml:57–66 product_ui yok. packages/swansport_product_ui/test yok.|İki istemcide ortak görsel değişikliklerin bağımsız koruması yok.|Analiz ve bileşen testlerini matrise ekle.
+SS-BUG-010|P3|analysis_options.yaml, ci.yml:82–89. 5.446 bilgi ve 116 biçim farkı. [03](03-test-results.md) konumları verir.|Yeni teknik borç mevcut gürültü içinde kaybolabilir.|Önce asenkron çağrıları ve test bağımlılıklarını ele al, yeni ihlalleri takip et.
+SS-BUG-011|P2|apps/swansport_pro/lib/features/auth/pro_auth_gate.dart:144–150. Oturum açıkken yerel REST erişimini kes ve yenile. ClientException ve my_identity_gate URI'si ekrana basıldı.|Kullanıcı teknik ayrıntıyla karşılaşıyor. Sır ifşası gözlenmedi.|Tekrar Dene eylemini koru, kullanıcıya sade hata ve güvenli destek kodu göster.
+SS-BUG-012|P2|apps/swansport_console/lib/app/console_dashboard.dart:55–58. Yönetici oturumunda API engellenip yenilendiğinde activeWorkspace null dalının alan yok mesajı görüldü.|Bağlantı kesintisi yetki kaybı gibi algılanabiliyor.|Yetki yükleme hatasını gerçekten boş alan listesinden ayır, yeniden dene sun.
+
+App yolları apps/swansport_app/lib altındadır. İlk dört bulgu kaynak incelemesine dayanır. Son kullanıcı ekranında tekrar adımları ayrıca uygulanmalıdır.
+
+## Kaynak bağlantıları
+
+Bu kayıttaki satırlar [test edilen kaynak commit'ine](https://github.com/EmirlmzYT/SwanSport/tree/2e3857dffd0b621ee0329ef2b00c7a520b8c54f5) aittir; rapor commit'i değildir. Başlıca doğrudan kanıtlar: [antrenör keşfi](https://github.com/EmirlmzYT/SwanSport/blob/2e3857dffd0b621ee0329ef2b00c7a520b8c54f5/apps/swansport_app/lib/features/network/presentation/coach_discovery_screen.dart#L90), [sepet](https://github.com/EmirlmzYT/SwanSport/blob/2e3857dffd0b621ee0329ef2b00c7a520b8c54f5/apps/swansport_app/lib/features/marketplace/presentation/cart_checkout_screen.dart#L8), [kulüp sayacı](https://github.com/EmirlmzYT/SwanSport/blob/2e3857dffd0b621ee0329ef2b00c7a520b8c54f5/apps/swansport_app/lib/features/clubs/presentation/club_cockpit_screen.dart#L39), [Scaffold](https://github.com/EmirlmzYT/SwanSport/blob/2e3857dffd0b621ee0329ef2b00c7a520b8c54f5/apps/swansport_app/lib/features/pro_operations/swan_pro_handoff.dart#L155), [başarısız test](https://github.com/EmirlmzYT/SwanSport/blob/2e3857dffd0b621ee0329ef2b00c7a520b8c54f5/apps/swansport_app/test/mobile_glass_chrome_test.dart#L99), [gider RPC](https://github.com/EmirlmzYT/SwanSport/blob/2e3857dffd0b621ee0329ef2b00c7a520b8c54f5/packages/swansport_data/lib/src/expense_service.dart#L815), [Pro erişim hatası](https://github.com/EmirlmzYT/SwanSport/blob/2e3857dffd0b621ee0329ef2b00c7a520b8c54f5/apps/swansport_pro/lib/features/auth/pro_auth_gate.dart#L144) ve [Console alan durumu](https://github.com/EmirlmzYT/SwanSport/blob/2e3857dffd0b621ee0329ef2b00c7a520b8c54f5/apps/swansport_console/lib/app/console_dashboard.dart#L55).
