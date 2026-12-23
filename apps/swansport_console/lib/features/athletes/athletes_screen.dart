@@ -9,6 +9,7 @@ import '../../app/widgets/csv_export.dart';
 import '../../app/widgets/status_pill.dart';
 import 'athletes_providers.dart';
 import 'athlete_detail_screen.dart';
+import 'add_athlete_dialog.dart';
 
 /// Kadro tablosu.
 ///
@@ -25,6 +26,7 @@ class AthletesScreen extends ConsumerWidget {
     final selection = ref.watch(athleteSelectionProvider);
     final page = ref.watch(athletePageProvider);
     final count = ref.watch(athleteCountProvider);
+    final club = ref.watch(activeClubProvider).valueOrNull;
 
     final columns = _columns(context);
 
@@ -54,6 +56,13 @@ class AthletesScreen extends ConsumerWidget {
               },
             ),
           ],
+          trailing: club?.role == 'club_admin'
+              ? FilledButton.icon(
+                  onPressed: () => _addAthlete(context, ref, club!),
+                  icon: const Icon(Icons.person_add_alt_1_rounded, size: 18),
+                  label: const Text('Sporcu ekle'),
+                )
+              : null,
           onExport: () async {
             final all = await fetchAllAthletesForExport(ref);
             await downloadCsv(
@@ -105,6 +114,36 @@ class AthletesScreen extends ConsumerWidget {
         ),
       ],
     );
+  }
+
+  /// Adds an unlinked athlete through the shared service and refreshes the roster.
+  Future<void> _addAthlete(
+      BuildContext context, WidgetRef ref, ClubRef club) async {
+    final accountId = ref.read(authSessionProvider).valueOrNull?.user.id;
+    final created = await showAddAthleteDialog(
+      context,
+      onSave: (firstName, lastName, position) async {
+        if (accountId == null ||
+            ref.read(authSessionProvider).valueOrNull?.user.id != accountId ||
+            ref.read(activeClubProvider).valueOrNull?.id != club.id) {
+          throw StateError('Oturum veya kulüp değişti.');
+        }
+        await ref.read(athleteServiceProvider).addAthlete(
+              clubId: club.id,
+              firstName: firstName,
+              lastName: lastName,
+              position: position,
+            );
+      },
+    );
+    if (created == true && context.mounted) {
+      ref
+        ..invalidate(athletePageProvider)
+        ..invalidate(athleteCountProvider);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Sporcu kadroya eklendi.')),
+      );
+    }
   }
 
   /// Seçili sporcuların durumunu değiştirir — **çakışma kontrolüyle**.
