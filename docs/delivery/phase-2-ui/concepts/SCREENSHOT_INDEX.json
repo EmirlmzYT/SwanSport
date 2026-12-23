@@ -1,0 +1,29 @@
+{
+  "task_id": "SS-P2-002",
+  "count": 21,
+  "mandatory_primary": [
+    "A-classic/app/A1-app-light-390x844.png",
+    "A-classic/app/A1-app-dark-390x844.png",
+    "A-classic/pro/A2-pro-light-390x844.png",
+    "A-classic/pro/A2-pro-dark-390x844.png",
+    "A-classic/console/A3-console-light-1440x900.png",
+    "A-classic/console/A3-console-dark-1440x900.png",
+    "B-glass/app/B1-app-light-390x844.png",
+    "B-glass/app/B1-app-dark-390x844.png",
+    "B-glass/pro/B2-pro-light-390x844.png",
+    "B-glass/pro/B2-pro-dark-390x844.png",
+    "B-glass/console/B3-console-light-1440x900.png",
+    "B-glass/console/B3-console-dark-1440x900.png",
+    "C-athletic/app/C1-app-light-390x844.png",
+    "C-athletic/app/C1-app-dark-390x844.png",
+    "C-athletic/pro/C2-pro-light-390x844.png",
+    "C-athletic/pro/C2-pro-dark-390x844.png",
+    "C-athletic/console/C3-console-light-1440x900.png",
+    "C-athletic/console/C3-console-dark-1440x900.png"
+  ],
+  "additional": [
+    "navigation/mix-app-C-headerB-navB-390x844.png",
+    "sidebars/mix-console-C-sidebarB-toolbarA-1440x900.png",
+    "responsive/A2-pro-320x568.png"
+  ]
+}

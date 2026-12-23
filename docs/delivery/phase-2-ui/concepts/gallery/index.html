@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwanSport SS-P2-002 — 9 Konsept Karşılaştırma Galerisi</title>
+  <style>
+    :root { --bg: #f4f7fa; --card: #fff; --text: #111827; --muted: #636b77; --border: #eaeef3; --brand: #00767e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+    header { background: #0a111e; color: #fff; padding: 20px 24px; }
+    header h1 { margin: 0 0 6px; font-size: 22px; }
+    header p { margin: 0; color: rgba(255,255,255,0.78); font-size: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .btn { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 7px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    main { padding: 24px; max-width: 1520px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 320px; object-fit: contain; background: #eef2f6; cursor: zoom-in; padding: 8px; }
+    .meta { padding: 12px 14px; border-top: 1px solid var(--border); }
+    .meta h3 { margin: 0 0 4px; font-size: 14px; }
+    .meta span { font-size: 12px; color: var(--muted); }
+    .lightbox { position: fixed; inset: 0; background: rgba(10,17,30,0.94); display: none; align-items: center; justify-content: center; z-index: 100; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SwanSport — 9 Etkileşimli Konsept Galerisi (SS-P2-002)</h1>
+    <p>Orijinal SwanSport tasarım DNA'sı korunarak üretilen Classic (A), Liquid Glass (B) ve Athletic (C) konseptleri.</p>
+  </header>
+  <div class="controls">
+    <button class="btn active" data-filter="all">Tümü (21)</button>
+    <button class="btn" data-filter="app">App</button>
+    <button class="btn" data-filter="pro">Pro</button>
+    <button class="btn" data-filter="console">Console</button>
+    <button class="btn" data-filter="A">A — Classic</button>
+    <button class="btn" data-filter="B">B — Glass</button>
+    <button class="btn" data-filter="C">C — Athletic</button>
+    <button class="btn" data-filter="dark">Koyu Tema</button>
+    <button class="btn" data-filter="mix">Mix &amp; Dar</button>
+  </div>
+  <main><div class="grid" id="grid"></div></main>
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" alt="Önizleme" /></div>
+  <script>
+    const items = [
+      { tags: ['app','A','light'], title: 'A1 — App Classic (Açık)', meta: '390×844', src: '../screenshots/A-classic/app/A1-app-light-390x844.png' },
+      { tags: ['app','A','dark'], title: 'A1 — App Classic (Koyu)', meta: '390×844', src: '../screenshots/A-classic/app/A1-app-dark-390x844.png' },
+      { tags: ['pro','A','light'], title: 'A2 — Pro Classic (Açık)', meta: '390×844', src: '../screenshots/A-classic/pro/A2-pro-light-390x844.png' },
+      { tags: ['pro','A','dark'], title: 'A2 — Pro Classic (Koyu)', meta: '390×844', src: '../screenshots/A-classic/pro/A2-pro-dark-390x844.png' },
+      { tags: ['console','A','light'], title: 'A3 — Console Classic (Açık)', meta: '1440×900', src: '../screenshots/A-classic/console/A3-console-light-1440x900.png' },
+      { tags: ['console','A','dark'], title: 'A3 — Console Classic (Koyu)', meta: '1440×900', src: '../screenshots/A-classic/console/A3-console-dark-1440x900.png' },
+      { tags: ['app','B','light'], title: 'B1 — App Glass (Açık)', meta: '390×844', src: '../screenshots/B-glass/app/B1-app-light-390x844.png' },
+      { tags: ['app','B','dark'], title: 'B1 — App Glass (Koyu)', meta: '390×844', src: '../screenshots/B-glass/app/B1-app-dark-390x844.png' },
+      { tags: ['pro','B','light'], title: 'B2 — Pro Glass (Açık)', meta: '390×844', src: '../screenshots/B-glass/pro/B2-pro-light-390x844.png' },
+      { tags: ['pro','B','dark'], title: 'B2 — Pro Glass (Koyu)', meta: '390×844', src: '../screenshots/B-glass/pro/B2-pro-dark-390x844.png' },
+      { tags: ['console','B','light'], title: 'B3 — Console Glass (Açık)', meta: '1440×900', src: '../screenshots/B-glass/console/B3-console-light-1440x900.png' },
+      { tags: ['console','B','dark'], title: 'B3 — Console Glass (Koyu)', meta: '1440×900', src: '../screenshots/B-glass/console/B3-console-dark-1440x900.png' },
+      { tags: ['app','C','light'], title: 'C1 — App Athletic (Açık)', meta: '390×844', src: '../screenshots/C-athletic/app/C1-app-light-390x844.png' },
+      { tags: ['app','C','dark'], title: 'C1 — App Athletic (Koyu)', meta: '390×844', src: '../screenshots/C-athletic/app/C1-app-dark-390x844.png' },
+      { tags: ['pro','C','light'], title: 'C2 — Pro Athletic (Açık)', meta: '390×844', src: '../screenshots/C-athletic/pro/C2-pro-light-390x844.png' },
+      { tags: ['pro','C','dark'], title: 'C2 — Pro Athletic (Koyu)', meta: '390×844', src: '../screenshots/C-athletic/pro/C2-pro-dark-390x844.png' },
+      { tags: ['console','C','light'], title: 'C3 — Console Athletic (Açık)', meta: '1440×900', src: '../screenshots/C-athletic/console/C3-console-light-1440x900.png' },
+      { tags: ['console','C','dark'], title: 'C3 — Console Athletic (Koyu)', meta: '1440×900', src: '../screenshots/C-athletic/console/C3-console-dark-1440x900.png' },
+      { tags: ['app','C','mix','light'], title: 'Mix — App C + Header B + Nav B', meta: '390×844', src: '../screenshots/navigation/mix-app-C-headerB-navB-390x844.png' },
+      { tags: ['console','C','mix','light'], title: 'Mix — Console C + Sidebar B + Toolbar A', meta: '1440×900', src: '../screenshots/sidebars/mix-console-C-sidebarB-toolbarA-1440x900.png' },
+      { tags: ['pro','A','mix','light'], title: 'Dar Ekran — A2 Pro', meta: '320×568', src: '../screenshots/responsive/A2-pro-320x568.png' }
+    ];
+    const grid = document.getElementById('grid');
+    function render(f) {
+      grid.innerHTML = items.filter(i => f === 'all' || i.tags.includes(f)).map(i => `
+        <article class="card">
+          <img src="${i.src}" alt="${i.title}" onclick="document.getElementById('lightbox-img').src='${i.src}';document.getElementById('lightbox').classList.add('open')" />
+          <div class="meta"><h3>${i.title}</h3><span>${i.meta}</span></div>
+        </article>`).join('');
+    }
+    document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      render(b.dataset.filter);
+    }));
+    render('all');
+  </script>
+</body>
+</html>
