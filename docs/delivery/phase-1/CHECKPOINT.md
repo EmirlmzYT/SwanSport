@@ -1,4 +1,22 @@
-# SS-P1-002 çalışma kontrol noktası
+# Faz 1 çalışma kontrol noktası
+
+## SS-P1-005 yürütme kontrol listesi
+
+Başlangıç: `c631bce079bfd4a0e21f6c3230adbacd6174883a`, mevcut `codex/swansport-faz-1` branch'i. Önceki kabul sonuçları bu görevin yeni kabulü sayılmaz.
+
+| Paket | Durum | Kabul hedefi |
+|---|---|---|
+| WP-A1 Kurulum | IN_PROGRESS | Dokuz gerçek adım, sunucu ilerlemesi, yeniden giriş |
+| WP-A2 Üyelik yaşam döngüsü | IN_PROGRESS | Arşiv ve geri alma SQL smoke testi geçti. Chrome kabulü ve diğer yaşam döngüsü işlemleri açık. |
+| WP-A3 Toplu veli daveti | IN_PROGRESS | Oluşturma, iptal, süre, gerçek veli kabulü |
+| WP-A4 Bekleyen işlemler | IN_PROGRESS | Kalıcı atama niyeti ve güvenli tamamlama |
+| WP-A5 Toplu takım | IN_PROGRESS | Branş kaydı, ekleme/çıkarma/taşıma, 10+10 |
+| WP-A6 Personel | IN_PROGRESS | İki gerçek Pro antrenörü ve takım sınırı |
+| WP-A7 Çoklu çocuk | IN_PROGRESS | Çocuk seçimi ve iptal sonrası erişim |
+| WP-A8 İki kulüp kabulü | PENDING | 18 senaryo, gerçek UI ve veri karşılaştırması |
+| WP-A9 Regresyon | PENDING | App/Pro/Console/paket testleri ve build |
+
+İzin verilen durumlar: PENDING, IN_PROGRESS, IMPLEMENTED, TESTED, VERIFIED, BLOCKED.
 
 Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
 

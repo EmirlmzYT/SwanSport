@@ -7,6 +7,7 @@ import '../../app/theme/console_theme.dart';
 import '../../app/widgets/status_pill.dart';
 import 'athletes_providers.dart';
 import 'athlete_teams_tab.dart';
+import 'athlete_archive_panel.dart';
 
 /// Sporcu dosyası — masaüstü düzeni.
 ///
@@ -50,6 +51,7 @@ class AthleteDetailScreen extends ConsumerWidget {
         return Column(
           children: [
             if (!embedded) _Breadcrumb(name: a.fullName),
+            AthleteArchivePanel(athleteId: athleteId),
             if (!embedded) Divider(height: 1, color: t.colorScheme.outline),
             Expanded(
               child: embedded
