@@ -46,3 +46,11 @@ Gerçek UI: Swan Akademi yöneticisi Console'da CSV ile eklenen sentetik sporcuy
 Bu kabul tek sentetik sporcu ve Swan Akademi içindir. 20 sporcunun üyeliği, Nova Spor, kurulum sihirbazı, antrenör ve iki çocuklu veli akışları henüz tamamlanmadı. Pilot ve Faz 1B kararı: **bekle**.
 
 SS-P1-003 etkilenen paket regresyonu: `flutter test --no-pub test` App **718/718**, Console **117/117**, `swansport_data` **543/543**; toplam **1378/1378**. Pro bu görev diliminde yeniden koşulmadı. Bu sayı SQL smoke ve gerçek UI kabulünden ayrıdır.
+
+## SS-P1-004 · akademi kulübü oluşturma aşaması
+
+Durum: **IN_PROGRESS**. `20261225100000_academy_club_creation.sql` mevcut kulüp modeline `academy` türünü ve aynı sahip/isim için tekil oluşturma RPC'sini ekler. Doğrulanmış sahip akademi kulübünde aktif yönetici olabilir; resmî kulüp başvurusu, antrenör belgesi ve federasyon kaydı kuralları korunur. Migration yalnız izole yerel `ss002qb` veritabanında uygulandı; üretime uygulanmadı. `tools/academy_club_smoke.sql` aynı isimle tekrar oluşturmanın aynı kulübü döndürdüğünü, sahip üyeliğini ve resmî kayıt oluşmadığını rollback içinde doğruladı.
+
+Gerçek App üretim web arayüzünde sentetik doğrulanmış hesap `SS003 Test Akademisi` kulübünü oluşturdu; RPC HTTP 200, veritabanında **1** aktif akademi kulübü, **1** aktif yönetici, **0** resmî federasyon kaydı görüldü. Aynı adla gerçek UI'dan ikinci gönderim HTTP 200 döndü; ikinci gönderim sonrasında `docker exec supabase_db_ss002qb psql ...` sayımı aynı ad/türde **1** kulüp gösterdi. [Oluşturma formu](screenshots/app-academy-create-form-390x844.png) · [oluşturma sonucu](screenshots/app-academy-created-390x844.png).
+
+Hedefli App analizi temiz; veri modeli testi **1/1**, App regresyonu **718/718** geçti. App web release derlemesi geçti. Dokuz adımlı gerçek kurulum, iki branş/takım, 20 sporcunun yeni kulübe aktarımı, toplu atama, arşiv/geri alma ve 20 adımlık kullanıcı kabulü henüz tamamlanmadı. Pilot kararı: **hazır değil**.

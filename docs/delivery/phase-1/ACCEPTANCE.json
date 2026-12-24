@@ -104,5 +104,19 @@
       "screenshots/console-academy-two-teams-1366x768.png"
     ],
     "phase_1b_readiness": "WAIT"
+  },
+  "ss_p1_004_checkpoint": {
+    "status": "IN_PROGRESS",
+    "environment": "isolated ss002qb Supabase, synthetic verified owner, Chrome 390x844",
+    "real_ui_clubs_created": 1,
+    "real_ui_teams_created": 0,
+    "athletes_assigned": 0,
+    "sql_smoke": "PASS: academy owner membership and idempotent name; no federation registration; rollback",
+    "targeted_tests": {"data": "1/1", "app_analyze": "PASS", "app_regression": "718/718", "app_web_release": "PASS"},
+    "real_ui": "PASS: academy club created through production App UI; repeated same-name UI request also HTTP 200; post-repeat database count 1",
+    "acceptance_steps_completed": [1, 2],
+    "acceptance_steps_pending": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "screenshots": ["screenshots/app-academy-create-form-390x844.png", "screenshots/app-academy-created-390x844.png"],
+    "release_readiness": "NOT_READY"
   }
 }

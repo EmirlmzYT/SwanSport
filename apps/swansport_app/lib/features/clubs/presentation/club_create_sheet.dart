@@ -6,7 +6,10 @@ import '../../../app/design/swan_palette.dart';
 import '../../../app/design/swan_shape.dart';
 import '../../../app/design/swan_type.dart';
 import '../../../app/widgets/action_gate.dart';
-import '../../../app/widgets/swan_city_picker.dart';
+import 'club_create_eligibility_card.dart';
+import 'club_create_error_card.dart';
+import 'club_create_fields.dart';
+import 'club_create_header.dart';
 
 /// Yeni kulüp oluşturma bottom sheet'i.
 Future<ClubRef?> showClubCreateSheet(BuildContext context) =>
@@ -31,6 +34,7 @@ class _ClubCreateSheetState extends ConsumerState<_ClubCreateSheet> {
   CityRow? _selectedCity;
 
   bool _loading = false;
+  bool _academy = false;
   String? _error;
 
   @override
@@ -46,19 +50,22 @@ class _ClubCreateSheetState extends ConsumerState<_ClubCreateSheet> {
     final hasVerifiedIdentity =
         ref.read(swanAccessProvider).hasVerifiedIdentity;
     final creds = ref.read(myCredentialsProvider).valueOrNull;
-    final isApprovedCoach = creds?.any((cr) =>
-            cr.isCoach &&
-            cr.status == 'approved' &&
-            (cr.coachLevel ?? 0) >= 2) ??
+    final isApprovedCoach = creds?.any(
+          (cr) =>
+              cr.isCoach &&
+              cr.status == 'approved' &&
+              (cr.coachLevel ?? 0) >= 2,
+        ) ??
         false;
 
     // Doğrulanmış hesap kontrolü (Yönlendirmeli uyarı)
-    if (!hasVerifiedIdentity || !isApprovedCoach) {
+    if (!hasVerifiedIdentity || (!_academy && !isApprovedCoach)) {
       final req = !hasVerifiedIdentity
-          ? const VerificationRequirement(
+          ? VerificationRequirement(
               title: 'Doğrulanmış Hesap Gerekli',
-              description:
-                  'Resmi kulüp kurma başvurusu yapabilmek için T.C. Kimlik doğrulamanızı tamamlamanız ve hesabınızın onaylanmış olması gerekmektedir.',
+              description: _academy
+                  ? 'Spor okulu veya akademi kurmak için kimlik doğrulamanızı tamamlamanız gerekir.'
+                  : 'Resmî kulüp başvurusu için kimlik doğrulamanızı tamamlamanız ve hesabınızın onaylanmış olması gerekir.',
               targetMode: 2,
               actionLabel: 'Kimlik Doğrulamaya Git',
             )
@@ -84,11 +91,18 @@ class _ClubCreateSheetState extends ConsumerState<_ClubCreateSheet> {
       final shortName = _shortNameController.text.trim();
       final city = _selectedCity?.name;
 
-      final club = await ref.read(athleteServiceProvider).createClub(
-            name,
-            shortName: shortName.isNotEmpty ? shortName : null,
-            city: city != null && city.isNotEmpty ? city : null,
-          );
+      final service = ref.read(athleteServiceProvider);
+      final club = _academy
+          ? await service.createAcademyClub(
+              name,
+              shortName: shortName.isNotEmpty ? shortName : null,
+              city: city != null && city.isNotEmpty ? city : null,
+            )
+          : await service.createClub(
+              name,
+              shortName: shortName.isNotEmpty ? shortName : null,
+              city: city != null && city.isNotEmpty ? city : null,
+            );
 
       ref.invalidate(myClubsProvider);
       ref.invalidate(activeClubProvider);
@@ -108,7 +122,7 @@ class _ClubCreateSheetState extends ConsumerState<_ClubCreateSheet> {
 
       final req = VerificationRequirement.detect(e);
       if (req != null) {
-        showVerificationRequiredSheet(context, requirement: req);
+        await showVerificationRequiredSheet(context, requirement: req);
       } else {
         final cleanMsg = cleanPostgresMessage(e);
         setState(() {
@@ -124,10 +138,12 @@ class _ClubCreateSheetState extends ConsumerState<_ClubCreateSheet> {
     final creds = ref.watch(myCredentialsProvider).valueOrNull;
     final hasVerifiedIdentity =
         ref.watch(swanAccessProvider).hasVerifiedIdentity;
-    final isApprovedCoach = creds?.any((cr) =>
-            cr.isCoach &&
-            cr.status == 'approved' &&
-            (cr.coachLevel ?? 0) >= 2) ??
+    final isApprovedCoach = creds?.any(
+          (cr) =>
+              cr.isCoach &&
+              cr.status == 'approved' &&
+              (cr.coachLevel ?? 0) >= 2,
+        ) ??
         false;
 
     return Container(
@@ -166,251 +182,60 @@ class _ClubCreateSheetState extends ConsumerState<_ClubCreateSheet> {
                   ),
                 ),
                 const SizedBox(height: SwanSpace.md),
-                Row(
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: c.accent.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(SwanRadius.md),
-                      ),
-                      child: Icon(
-                        Icons.add_business_rounded,
-                        color: c.accent,
-                        size: 24,
-                      ),
-                    ),
-                    const SizedBox(width: SwanSpace.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Yeni Kulüp Kur', style: SwanType.h2(c.ink)),
-                          Text(
-                            'Kulübünü oluştur, kadronu kur ve yönet.',
-                            style: SwanType.caption(c.inkMuted),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      icon: Icon(Icons.close_rounded, color: c.inkMuted),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                  ],
-                ),
+                ClubCreateHeader(onClose: () => Navigator.pop(context)),
                 const SizedBox(height: SwanSpace.lg),
 
-                if (_error != null) ...[
-                  Container(
-                    padding: const EdgeInsets.all(SwanSpace.sm),
-                    decoration: BoxDecoration(
-                      color: c.danger.withValues(alpha: 0.1),
+                DropdownButtonFormField<bool>(
+                  initialValue: _academy,
+                  decoration: InputDecoration(
+                    labelText: 'Kulüp türü',
+                    border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(SwanRadius.md),
-                      border:
-                          Border.all(color: c.danger.withValues(alpha: 0.3)),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(Icons.error_outline_rounded,
-                                color: c.danger, size: 20),
-                            const SizedBox(width: SwanSpace.xs),
-                            Expanded(
-                              child: Text(
-                                _error!,
-                                style: SwanType.caption(c.danger),
-                              ),
-                            ),
-                          ],
-                        ),
-                        if (_error!.contains('doğrula') ||
-                            _error!.contains('antrenör') ||
-                            _error!.contains('kimlik')) ...[
-                          const SizedBox(height: SwanSpace.xs),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: TextButton.icon(
-                              onPressed: () {
-                                Navigator.pop(context);
-                                Navigator.pushNamed(context, '/dogrulama');
-                              },
-                              style: TextButton.styleFrom(
-                                foregroundColor: c.danger,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
-                                ),
-                              ),
-                              icon: const Icon(Icons.arrow_forward_rounded,
-                                  size: 14),
-                              label: Text(
-                                'Doğrulama Sayfasına Git',
-                                style: SwanType.caption(c.danger,
-                                    w: FontWeight.w700),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
+                  ),
+                  items: const [
+                    DropdownMenuItem(
+                      value: false,
+                      child: Text('Resmî spor kulübü'),
                     ),
+                    DropdownMenuItem(
+                      value: true,
+                      child: Text('Spor okulu / akademi'),
+                    ),
+                  ],
+                  onChanged: _loading
+                      ? null
+                      : (value) => setState(() => _academy = value ?? false),
+                ),
+                const SizedBox(height: SwanSpace.md),
+
+                if (_error != null) ...[
+                  ClubCreateErrorCard(
+                    message: _error!,
+                    onVerify: () {
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, '/dogrulama');
+                    },
                   ),
                   const SizedBox(height: SwanSpace.md),
                 ],
 
-                // Bilgilendirme / Yönlendirmeli Yetki Kartı
-                Container(
-                  padding: const EdgeInsets.all(SwanSpace.md),
-                  decoration: BoxDecoration(
-                    color: isApprovedCoach && hasVerifiedIdentity
-                        ? c.accent.withValues(alpha: 0.08)
-                        : c.warning.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(SwanRadius.md),
-                    border: Border.all(
-                      color: isApprovedCoach && hasVerifiedIdentity
-                          ? c.accent.withValues(alpha: 0.25)
-                          : c.warning.withValues(alpha: 0.3),
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            isApprovedCoach && hasVerifiedIdentity
-                                ? Icons.verified_rounded
-                                : Icons.verified_user_rounded,
-                            color: isApprovedCoach && hasVerifiedIdentity
-                                ? c.accent
-                                : c.warning,
-                            size: 22,
-                          ),
-                          const SizedBox(width: SwanSpace.sm),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  isApprovedCoach && hasVerifiedIdentity
-                                      ? 'Yetkili Antrenör Profili'
-                                      : 'Doğrulanmış Hesap Gerekli',
-                                  style: SwanType.bodySm(
-                                    isApprovedCoach && hasVerifiedIdentity
-                                        ? c.accent
-                                        : c.warning,
-                                    w: FontWeight.w700,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  isApprovedCoach && hasVerifiedIdentity
-                                      ? 'Onaylı antrenör belgeniz mevcut. Kulüp kurulduğunda kurucu ve yönetici olarak atanacaksınız.'
-                                      : !hasVerifiedIdentity
-                                          ? 'Resmi mevzuat gereği kulüp kurmak için T.C. Kimlik doğrulaması ve en az 2. kademe antrenör belgesi aranır.'
-                                          : 'Kulüp kurabilmek için federasyon onaylı en az 2. kademe antrenör belgenizin doğrulanmış olması gerekir.',
-                                  style: SwanType.caption(c.ink),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (!isApprovedCoach || !hasVerifiedIdentity) ...[
-                        const SizedBox(height: SwanSpace.sm),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton.icon(
-                            onPressed: () {
-                              Navigator.pop(context);
-                              Navigator.pushNamed(
-                                context,
-                                '/dogrulama',
-                                arguments: !hasVerifiedIdentity ? 2 : 0,
-                              );
-                            },
-                            style: TextButton.styleFrom(
-                              backgroundColor:
-                                  c.warning.withValues(alpha: 0.15),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: SwanSpace.sm,
-                                vertical: 6,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius:
-                                    BorderRadius.circular(SwanRadius.sm),
-                              ),
-                            ),
-                            icon: Icon(
-                              Icons.arrow_forward_rounded,
-                              size: 15,
-                              color: c.ink,
-                            ),
-                            label: Text(
-                              !hasVerifiedIdentity
-                                  ? 'Kimlik Doğrulamaya Git'
-                                  : 'Antrenör Belgesi Yükle',
-                              style:
-                                  SwanType.caption(c.ink, w: FontWeight.w700),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                const SizedBox(height: SwanSpace.md),
-
-                // Kulüp Adı
-                TextFormField(
-                  controller: _nameController,
-                  textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(
-                    labelText: 'Kulüp Adı *',
-                    hintText: 'Örn: Kadıköy Basketbol Spor Kulübü',
-                    prefixIcon: const Icon(Icons.business_rounded, size: 20),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(SwanRadius.md),
-                    ),
-                  ),
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return 'Lütfen kulüp adını giriniz';
-                    }
-                    if (v.trim().length < 3) {
-                      return 'Kulüp adı en az 3 karakter olmalıdır';
-                    }
-                    return null;
+                ClubCreateEligibilityCard(
+                  academy: _academy,
+                  verified: hasVerifiedIdentity,
+                  coachApproved: isApprovedCoach,
+                  onVerify: (mode) {
+                    Navigator.pop(context);
+                    Navigator.pushNamed(context, '/dogrulama', arguments: mode);
                   },
                 ),
                 const SizedBox(height: SwanSpace.md),
 
-                // Kısa Ad ve Şehir
-                TextFormField(
-                  controller: _shortNameController,
-                  textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(
-                    labelText: 'Kısa Ad / Kod (opsiyonel)',
-                    hintText: 'Örn: KBSK',
-                    prefixIcon: const Icon(Icons.tag_rounded, size: 20),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(SwanRadius.md),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: SwanSpace.md),
-
-                // Şehir Seçici (81 il ekosistemi)
-                SwanCityFormField(
-                  label: 'Kulüp Şehri (81 İl)',
-                  hint: 'Şehir seçiniz (örn: 34 İstanbul)',
-                  selectedCity: _selectedCity?.name,
-                  selectedCode: _selectedCity?.code,
-                  onChanged: (city) => setState(() => _selectedCity = city),
+                ClubCreateFields(
+                  nameController: _nameController,
+                  shortNameController: _shortNameController,
+                  selectedCity: _selectedCity,
+                  onCityChanged: (city) => setState(() => _selectedCity = city),
                 ),
                 const SizedBox(height: SwanSpace.lg),
 
@@ -438,8 +263,10 @@ class _ClubCreateSheetState extends ConsumerState<_ClubCreateSheet> {
                           )
                         : Text(
                             'Kulübü Kur',
-                            style: SwanType.bodySm(Colors.white,
-                                w: FontWeight.w700),
+                            style: SwanType.bodySm(
+                              Colors.white,
+                              w: FontWeight.w700,
+                            ),
                           ),
                   ),
                 ),

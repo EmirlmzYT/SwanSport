@@ -14,6 +14,7 @@ class ClubRef {
     this.city,
     this.role,
     this.status = 'active',
+    this.kind = 'official',
   });
 
   final String id;
@@ -21,6 +22,7 @@ class ClubRef {
   final String? city;
   final String? role;
   final String status;
+  final String kind;
 
   /// Kulüp onay bekliyor mu (belgeler platform yöneticisince incelenmemiş).
   bool get isPending => status == 'pending';
@@ -34,6 +36,7 @@ class ClubRef {
       city: club['city'] as String?,
       role: row['role'] as String?,
       status: (club['status'] as String?) ?? 'active',
+      kind: (club['club_kind'] as String?) ?? 'official',
     );
   }
 
@@ -42,6 +45,7 @@ class ClubRef {
         name: club['name'] as String,
         city: club['city'] as String?,
         status: (club['status'] as String?) ?? 'active',
+        kind: (club['club_kind'] as String?) ?? 'official',
       );
 }
 
@@ -106,7 +110,7 @@ class SupabaseAthleteService {
 
     final memberRows = await _client
         .from('club_memberships')
-        .select('role, clubs(id, name, city, status)')
+        .select('role, clubs(id, name, city, status, club_kind)')
         .eq('profile_id', uid)
         .eq('status', 'active');
 
@@ -117,7 +121,7 @@ class SupabaseAthleteService {
 
     final accountantRows = await _client
         .from('club_accountants')
-        .select('clubs(id, name, city, status)')
+        .select('clubs(id, name, city, status, club_kind)')
         .eq('profile_id', uid)
         .eq('status', 'active');
 
@@ -135,6 +139,7 @@ class SupabaseAthleteService {
         city: club['city'] as String?,
         role: 'accountant',
         status: (club['status'] as String?) ?? 'active',
+        kind: (club['club_kind'] as String?) ?? 'official',
       ));
     }
 
@@ -148,6 +153,21 @@ class SupabaseAthleteService {
     String? city,
   }) async {
     final res = await _client.rpc<dynamic>('create_club', params: {
+      'p_name': name,
+      if (shortName != null && shortName.isNotEmpty) 'p_short_name': shortName,
+      if (city != null && city.isNotEmpty) 'p_city': city,
+    });
+    final club = (res is List ? res.first : res) as Map;
+    return ClubRef.fromClubRow(club.cast<String, dynamic>());
+  }
+
+  /// Creates an unregistered academy club for a verified owner.
+  Future<ClubRef> createAcademyClub(
+    String name, {
+    String? shortName,
+    String? city,
+  }) async {
+    final res = await _client.rpc<dynamic>('create_academy_club', params: {
       'p_name': name,
       if (shortName != null && shortName.isNotEmpty) 'p_short_name': shortName,
       if (city != null && city.isNotEmpty) 'p_city': city,

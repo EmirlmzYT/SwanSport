@@ -3,10 +3,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const user = JSON.parse(readFileSync(resolve('build/phase-1/local-users.json'), 'utf8'));
-const code = readFileSync(resolve('build/phase-1/guardian-invite-ss003.txt'), 'utf8').trim();
 const evidence = resolve('docs/delivery/phase-1/screenshots');
 const formOnly = process.argv.includes('--form-only');
-const appOrigin = formOnly ? 'http://127.0.0.1:60446' : 'http://127.0.0.1:60430';
+const academy = process.argv.includes('--academy');
+const production = formOnly || academy;
+const code = production ? null : readFileSync(resolve('build/phase-1/guardian-invite-ss003.txt'), 'utf8').trim();
+const appOrigin = production ? 'http://127.0.0.1:60446' : 'http://127.0.0.1:60430';
 
 /** Redeems a synthetic guardian invitation through the App UI. */
 async function main() {
@@ -15,9 +17,11 @@ async function main() {
   page.setDefaultTimeout(15000);
   const auth = [];
   const redeem = [];
+  const academyCreate = [];
   page.on('response', response => {
     if (response.url().includes('/auth/v1/token')) auth.push(response.status());
     if (response.url().includes('/rest/v1/rpc/redeem_invite_code')) redeem.push(response.status());
+    if (response.url().includes('/rest/v1/rpc/create_academy_club')) academyCreate.push(response.status());
   });
   try {
     await page.route('**/*', route => {
@@ -28,20 +32,53 @@ async function main() {
     await page.goto(`${appOrigin}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('flt-glass-pane').waitFor({ state: 'attached', timeout: 120000 });
     await page.waitForTimeout(5000);
-    if (formOnly) {
+    if (production) {
       await page.mouse.click(362, 18);
       await page.waitForTimeout(1200);
       await page.screenshot({ path: resolve('build/phase-1/app-60446-after-skip.png') });
     }
-    await page.mouse.click(195, 330);
+    if (production) {
+      await page.goto(`${appOrigin}/#/auth`, { waitUntil: 'domcontentloaded' });
+    } else {
+      await page.mouse.click(195, 330);
+    }
     await page.waitForTimeout(3500);
-    await page.mouse.click(170, formOnly ? 367 : 295);
+    if (production) await page.screenshot({ path: resolve('build/phase-1/app-after-login-open.png') });
+    await page.mouse.click(170, production ? 367 : 295);
     await page.keyboard.insertText(user.parentEmail);
-    await page.mouse.click(170, formOnly ? 455 : 382);
+    await page.mouse.click(170, production ? 455 : 382);
     await page.keyboard.insertText(user.parentPassword);
-    await page.mouse.click(185, formOnly ? 526 : 457);
+    await page.mouse.click(185, production ? 526 : 457);
     await page.waitForTimeout(9000);
     if (!auth.includes(200)) throw Error(`Parent login failed: ${auth}`);
+    if (academy) {
+      await page.goto(`${appOrigin}/#/kulupler`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(11000);
+      await page.screenshot({ path: resolve('build/phase-1/app-academy-discover.png') });
+      await page.mouse.click(340, 28);
+      await page.waitForTimeout(900);
+      await page.screenshot({ path: resolve('build/phase-1/app-academy-sheet.png') });
+      await page.mouse.click(206, 396);
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: resolve('build/phase-1/app-academy-kind-menu.png') });
+      await page.mouse.click(150, 444);
+      await page.waitForTimeout(600);
+      await page.screenshot({ path: resolve(evidence, 'app-academy-create-form-390x844.png') });
+      await page.mouse.click(160, 603);
+      await page.keyboard.insertText('SS003 Test Akademisi');
+      await page.keyboard.press('Tab');
+      await page.keyboard.insertText('SS003');
+      await page.screenshot({ path: resolve('build/phase-1/app-academy-filled.png') });
+      if (process.argv.includes('--academy-inspect')) return;
+      await page.mouse.click(190, 796);
+      await page.waitForTimeout(2200);
+      await page.screenshot({ path: resolve(evidence, 'app-academy-created-390x844.png') });
+      if (!academyCreate.some(status => status >= 200 && status < 300)) {
+        throw Error(`Academy club creation failed: ${academyCreate}`);
+      }
+      console.log(JSON.stringify({ parentLogin: true, clubRoute: page.url(), academyCreate }));
+      return;
+    }
     await page.goto(`${appOrigin}/#/veli-bagla`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(12000);
     await page.screenshot({ path: resolve(evidence, 'app-guardian-redeem-form-390x844.png') });

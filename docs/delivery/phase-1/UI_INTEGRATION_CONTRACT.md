@@ -8,6 +8,7 @@ SS-P1-002 kontrol noktası. Faz 2C entegrasyonu için **hazır değil**. Buradak
 | CSV aktarımı | Console `AthleteImportDialog` | `AthleteService.importAthlete`, kulüp + `import_reference` benzersizliği | Satır önizlemesi ve açık onay; aynı referans tekrarında atlama; oturum/kulüp değişiminde komut kesilir. |
 | Sporcu takımları | Console sporcu detayındaki `Takımlar` sekmesi | `teamsProvider`, `teamRosterProvider`, `teamRosterAddCommandProvider`, `teamRosterRemoveCommandProvider` | Aktif kulübün takımları; yazma düğmeleri `club_admin` için. Yazmadan önce rol yeniden kontrol edilir. Başarı sonrası ilgili takım kadrosu yenilenir. |
 | App rol rehberi | App onboarding | Yerel kaydedilen rehber adımı | Uygulama yeniden açıldığında rehber devam eder; dokuz adımlı gerçek kulüp kurulumu henüz tamamlanmadı. |
+| App akademi kulübü oluşturma | App `/kulupler` → mevcut kulüp oluşturma formu | `AthleteService.createAcademyClub` → `create_academy_club`; `ClubRef.kind` | Doğrulanmış kimlik gerekir; sahip/isim bazında idempotent; kulüp listesi geçersizleştirilir. Dokuz adımlı kurulum ayrıca geliştirilecek. |
 | Console web yolu | Cloudflare Pages `/konsol/` | `_redirects`, SPA shell | Doğrudan URL ve yenileme test edildi; yetki uygulama yönlendiricisi ve backend tarafından denetlenir. |
 
 ## Takım üyeliği ön koşulu

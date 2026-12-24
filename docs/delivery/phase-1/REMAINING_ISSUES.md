@@ -30,3 +30,7 @@ Branş lisansı engeli, resmî müsabaka lisansından ayrı kulüp içi deneme/a
 6. İki kulüpte aynı isim ve rol/kulüp geçişi izolasyon kabulü.
 
 `tools/club_training_registration_smoke.sql` yalnızca sentetik izole veritabanına yöneliktir. Migration üretim ortamına uygulanmadı.
+
+## SS-P1-004 açık kabul işleri
+
+Akademi kulübü gerçek App arayüzünden oluşturuldu ve aynı adla ikinci UI gönderimi sonrasında veritabanında tek kulüp kaldı. Dokuz adımlı kurulum ve kaldığı yerden devam akışı henüz yok. İki branş ve takım, 20 sporcunun CSV aktarımı, ayrı üyelik/veli kontrolleriyle toplu takım ataması, takım taşıma, arşiv/geri alma ve uygulamayı yeniden açma kabulü tamamlanmalı.
