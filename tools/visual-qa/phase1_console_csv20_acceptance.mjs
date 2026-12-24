@@ -14,7 +14,8 @@ const names = [
 const repeat = process.argv.includes('--repeat');
 const nova = process.argv.includes('--nova');
 const invalid = process.argv.includes('--invalid');
-const prefix = nova ? 'console-nova-csv20' : 'console-csv20';
+const academyOwner = process.argv.includes('--academy-owner');
+const prefix = academyOwner ? 'console-ss003-csv20' : nova ? 'console-nova-csv20' : 'console-csv20';
 
 /** Import one 20-person synthetic CSV through real Console controls. */
 async function main() {
@@ -42,19 +43,26 @@ async function main() {
     await page.locator('flt-glass-pane').waitFor({ state: 'attached', timeout: 120000 });
     await page.waitForTimeout(3000);
     await page.mouse.click(996, 321);
-    await page.keyboard.insertText(nova ? user.novaManagerEmail : user.managerEmail);
+    await page.keyboard.insertText(academyOwner ? user.parentEmail : nova ? user.novaManagerEmail : user.managerEmail);
     await page.mouse.click(998, 377);
-    await page.keyboard.insertText(nova ? user.novaManagerPassword : user.managerPassword);
+    await page.keyboard.insertText(academyOwner ? user.parentPassword : nova ? user.novaManagerPassword : user.managerPassword);
     await page.mouse.click(998, 441);
     await page.waitForTimeout(7000);
     console.log('Login attempted', authStatuses);
     if (!authStatuses.includes(200)) throw Error('Synthetic manager login failed');
+    if (process.argv.includes('--owner-inspect')) {
+      await page.screenshot({ path: resolve('build/phase-1/ss003-console-after-login.png') });
+      console.log(JSON.stringify({ authStatuses, route: page.url() }));
+      return;
+    }
     await page.mouse.click(75, 560);
     await page.waitForTimeout(3000);
     if (!page.url().endsWith('/sporcular')) throw Error('Roster did not open');
     console.log('Roster opened');
-    await page.mouse.click(1060, 101);
+    await page.mouse.click(academyOwner ? 975 : 1060, 101);
     await page.waitForTimeout(600);
+    if (academyOwner) await page.screenshot({ path: resolve('build/phase-1/ss003-csv-dialog.png') });
+    if (process.argv.includes('--dialog-inspect')) return;
     const chooserPromise = page.waitForEvent('filechooser', { timeout: 5000 }).catch(() => null);
     await page.mouse.click(458, 403);
     const chooser = await chooserPromise;

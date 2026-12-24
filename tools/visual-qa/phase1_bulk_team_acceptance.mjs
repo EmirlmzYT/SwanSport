@@ -4,6 +4,8 @@ import { resolve } from 'node:path';
 
 const user = JSON.parse(readFileSync(resolve('build/phase-1/local-users.json'), 'utf8'));
 const evidence = resolve('docs/delivery/phase-1/screenshots');
+const academyOwner = process.argv.includes('--academy-owner');
+const imageName = (suffix) => academyOwner ? `console-ss003-bulk-${suffix}-1366x768.png` : `console-bulk-${suffix}-1366x768.png`;
 
 /** Exercises selected-athlete team assignment in the built Console UI. */
 async function main() {
@@ -27,9 +29,9 @@ async function main() {
     await page.locator('flt-glass-pane').waitFor({ state: 'attached', timeout: 120000 });
     await page.waitForTimeout(3500);
     await page.mouse.click(996, 321);
-    await page.keyboard.insertText(user.managerEmail);
+    await page.keyboard.insertText(academyOwner ? user.parentEmail : user.managerEmail);
     await page.mouse.click(998, 377);
-    await page.keyboard.insertText(user.managerPassword);
+    await page.keyboard.insertText(academyOwner ? user.parentPassword : user.managerPassword);
     await page.mouse.click(998, 441);
     await page.waitForTimeout(7000);
     if (!auth.includes(200)) throw Error(`Manager login failed: ${auth}`);
@@ -40,10 +42,10 @@ async function main() {
     if (process.argv.includes('--inspect')) return;
     await page.mouse.click(1180, 101);
     await page.waitForTimeout(900);
-    await page.screenshot({ path: resolve(evidence, 'console-bulk-selected-1366x768.png') });
+    await page.screenshot({ path: resolve(evidence, imageName('selected')) });
     await page.mouse.click(420, 155);
     await page.waitForTimeout(1200);
-    await page.screenshot({ path: resolve(evidence, 'console-bulk-team-dialog-1366x768.png') });
+    await page.screenshot({ path: resolve(evidence, imageName('team-dialog')) });
     if (process.argv.includes('--dialog-only')) return;
     await page.mouse.click(680, 230);
     await page.waitForTimeout(500);
@@ -52,7 +54,7 @@ async function main() {
     await page.mouse.click(553, 230);
     await page.mouse.click(885, 620);
     await page.waitForTimeout(16000);
-    await page.screenshot({ path: resolve(evidence, 'console-bulk-team-results-1366x768.png') });
+    await page.screenshot({ path: resolve(evidence, imageName('team-results')) });
     console.log(JSON.stringify({ auth, route: page.url(), assignments }));
   } finally {
     await browser.close();

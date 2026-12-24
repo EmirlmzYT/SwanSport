@@ -46,6 +46,8 @@ Bu bölüm yukarıdaki **SS-P1-001** testlerini yeniden yapılmış saymaz. Gün
 
 Sentetik akademi kulübü gerçek App arayüzünden oluşturuldu; iki branş ve iki takım kaydedilip yeniden girişte görüldü. Console toplu takım atama 43 seçili sporcuda 21 mevcut takım üyesini atladı, 22 veli doğrulaması eksikliğini gösterdi, yeni üyelik oluşturmadı. Mevcut pasif/aktif sporcu geçişinde takım, yoklama ve fatura geçmişi korundu. Dokuz adımlı kurulum ile 20 sporcunun yeni kulüpte başarılı dağıtımı henüz tamamlanmadı. [Ayrıntılar](CHECKPOINT.md) · [ekran galerisi](gallery/index.html) · [makine okunur kabul](ACCEPTANCE.json).
 
+Yeni akademiye 20 sentetik sporcu Console UI üzerinden aktarıldı; tekrar aktarımda 20 kayıt mevcut olarak atlandı. 20 kişiyle toplu takım denemesi doğrulanmış veli bağı eksikliği nedeniyle 0 yeni üyelik üretti. [Kanıt ve sonraki işler](CHECKPOINT.md).
+
 ## SS-P1-003 devamı
 
 Kulüp içi deneme/akademi branş kaydı, federasyon lisansından ayrı bir veri yoluna alındı. [Migration ve geri dönüş notu](UI_INTEGRATION_CONTRACT.md), [gerçek UI kanıtı](gallery/index.html), [senaryo durumları](ACCEPTANCE.json) ve [açık işler](CHECKPOINT.md). Swan Akademi'de bir sentetik akademi sporcusu, doğrulanmış sentetik veli bağlantısından sonra iki takıma gerçek UI üzerinden eklendi; resmî lisans verilmedi. Bu tekil kabul yedi senaryonun tamamlandığı anlamına gelmez. **Faz 1B'ye geçiş beklemede.**

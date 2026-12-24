@@ -40,3 +40,5 @@ Toplu takım atama Console'da gerçek UI ile denendi: 43 seçili, 21 mevcut tak�
 Bir sporcunun mevcut pasif/aktif geçişinde takım, yoklama ve fatura geçmişi korunarak doğrulandı (1/1/1). Ürün düzeyinde ayrı arşiv akışı ve tüm 20 sporcu için yaşam döngüsü kabulü hâlâ açık.
 
 Yeni akademi kulübünde iki branş ve iki takım gerçek App UI üzerinden oluşturuldu ve yeniden girişte görüldü. Bunlar henüz tek bir dokuz adımlı kurulum sihirbazına bağlanmadı; ilerleme duraklatma/sürdürme, antrenör, sporcu, antrenman, aidat ve özet adımları açık.
+
+Yeni kulübe 20 sentetik sporcu gerçek Console CSV akışından aktarıldı ve aynı dosya tekrarında 20 kayıt atlandı. Toplu takım ataması 20/20 için doğrulanmış veli bağlantısı bekledi ve güvenli biçimde 0 yeni üyelik oluşturdu. Gerçek davet/kabul akışıyla veli bağları ve branş kayıtları tamamlanıp 20 sporcunun iki takıma dağıtılması açık.

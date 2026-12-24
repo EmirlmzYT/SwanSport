@@ -111,11 +111,13 @@
     "real_ui_clubs_created": 1,
     "real_ui_teams_created": 2,
     "athletes_assigned": 0,
+    "real_ui_athletes_imported": 20,
+    "guardian_verifications_pending": 20,
     "sql_smoke": "PASS: academy owner membership and idempotent name; no federation registration; rollback",
     "targeted_tests": {"data": "1/1", "app_analyze": "PASS", "app_regression": "718/718", "app_web_release": "PASS"},
     "real_ui": "PASS: academy club created through production App UI; repeated same-name UI request also HTTP 200; post-repeat database count 1",
-    "acceptance_steps_completed": [2, 3, 4],
-    "acceptance_steps_pending": [1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "acceptance_steps_completed": [2, 3, 4, 9],
+    "acceptance_steps_pending": [1, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
     "screenshots": ["screenshots/app-academy-create-form-390x844.png", "screenshots/app-academy-created-390x844.png"],
     "release_readiness": "NOT_READY",
     "bulk_team_stage": {
@@ -140,6 +142,16 @@
       "real_ui_http": {"sport_rpc": 200, "team_posts": [201, 201]},
       "relogin_teams_visible": 2,
       "screenshots": ["screenshots/app-academy-sports-390x844.png", "screenshots/app-academy-team-1-form-390x844.png", "screenshots/app-academy-team-2-form-390x844.png", "screenshots/app-academy-two-teams-390x844.png", "screenshots/app-academy-two-teams-relogin-390x844.png"]
+    },
+    "new_academy_csv_and_bulk": {
+      "csv_first": {"inserted": 20, "existing": 0, "failed": 0},
+      "csv_repeat": {"inserted": 0, "existing": 20, "failed": 0},
+      "club_reference_counts": {"ss003": 20, "swan": 20, "nova": 20},
+      "bulk_selected": 20,
+      "bulk_added": 0,
+      "bulk_guardian_pending": 20,
+      "membership_post_requests": 0,
+      "screenshots": ["screenshots/console-ss003-csv20-preview-1366x768.png", "screenshots/console-ss003-csv20-result-1366x768.png", "screenshots/console-ss003-csv20-repeat-1366x768.png", "screenshots/console-ss003-bulk-selected-1366x768.png", "screenshots/console-ss003-bulk-team-results-1366x768.png"]
     }
   }
 }
