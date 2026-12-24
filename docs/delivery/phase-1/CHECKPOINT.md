@@ -28,6 +28,8 @@ SS-P1-005 devam aşaması 3: Console gerçek Chrome arayüzünde SS003'ün 20 se
 
 SS-P1-005 devam aşaması 4: Console gerçek Chrome oturumlarında ilk 10 sporcu basketbol takımına (10/10 RPC HTTP 200), kalan 10 futbol takımına (10/10 RPC HTTP 200) alındı. Önceden iki takımda olan Aras'ın futbol üyeliği aynı arayüzden kaldırıldı (HTTP 200). İzole DB sayımı: `SS003 U15 Basketbol` **10**, `SS003 U15 Futbol` **10**, toplam **20 farklı sporcu / 20 üyelik**. Her takım üyesinin o branşta kulüp içi kaydı ve hesaplı veli bağı bulunduğu ayrıca sayıldı (her iki takım için 10/10). [Basketbol takım sonucu](screenshots/console-ss005-basketball-team-1366x768.png) · [Aras çıkarma sonucu](screenshots/console-ss005-aras-football-removal-1366x768.png). Uygulama kapatılıp yeniden açıldıktan sonraki görünür kadro kabulü sıradaki aşamadır.
 
+SS-P1-005 devam aşaması 5: Önceki Chrome oturumu kapatıldı; yeni App Chrome 390×844 oturumunda sentetik kulüp sahibi yeniden giriş yaptı. `/teams` üzerinden her takımın `Kadroyu İncele` akışı açıldı. İki `team_memberships` okuması HTTP 200; App futbol ekranında **10 sporcu**, basketbol ekranında **10 sporcu** gösterdi. [Futbol kadrosu](screenshots/app-ss005-football-reopened-390x844.png) · [basketbol kadrosu](screenshots/app-ss005-basketball-reopened-390x844.png). Bu test sadece aynı sentetik kulüpteki iki takımı doğrular.
+
 Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
 
 Durumlar yalnız SS-P1-002 kapsamında yapılan işleme göre tutulur. Önceki iki satırlık CSV kabulü yeni 20 sporcu kabulü sayılmaz.

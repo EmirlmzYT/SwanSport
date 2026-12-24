@@ -40,6 +40,22 @@ async function main() {
     await page.goto(`${origin}/#/${target}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(9000);
     await page.screenshot({ path: resolve(`build/phase-1/academy-${target}-route.png`) });
+    if (process.argv.includes('--reopen-rosters')) {
+      const rosterResponses = [];
+      page.on('response', response => {
+        if (response.url().includes('/rest/v1/team_memberships')) rosterResponses.push(response.status());
+      });
+      await page.mouse.click(91, 270);
+      await page.waitForTimeout(4500);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-football-reopened.png') });
+      await page.mouse.click(25, 28);
+      await page.waitForTimeout(1500);
+      await page.mouse.click(91, 408);
+      await page.waitForTimeout(4500);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-basketball-reopened.png') });
+      console.log(JSON.stringify({ auth, rosterResponses, route: page.url() }));
+      return;
+    }
     if (resumeSetup) {
       const openSetup = async () => {
         const response = page.waitForResponse(r => r.url().endsWith('/rpc/club_setup_snapshot'));
