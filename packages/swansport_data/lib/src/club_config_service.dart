@@ -306,7 +306,7 @@ class ClubConfigService {
     final rows = await _c
         .from('club_memberships')
         .select('id, profile_id, role, status, coach_level, '
-            'profiles(full_name, username)')
+            'profiles!club_memberships_profile_id_fkey(full_name, username)')
         .eq('club_id', clubId)
         .order('role');
     return (rows as List)

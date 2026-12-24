@@ -1314,7 +1314,7 @@ class SocialService {
   clubMembers(String clubId) async {
     final rows = await _c
         .from('club_memberships')
-        .select('role, profile_id, profiles(full_name, avatar_path)')
+        .select('role, profile_id, profiles!club_memberships_profile_id_fkey(full_name, avatar_path)')
         .eq('club_id', clubId)
         .eq('status', 'active');
     return (rows as List).map((r) {

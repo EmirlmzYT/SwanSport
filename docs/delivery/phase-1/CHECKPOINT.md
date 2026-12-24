@@ -34,6 +34,8 @@ SS-P1-005 devam aşaması 6 ara kanıtı: Kurulumun `Kulüp bilgileri` adımı i
 
 SS-P1-005 devam aşaması 6 ek kanıtı: Aynı sahibiyle kurulumun `Kulüp kimliği` editörü açıldı; mevcut repo SwanSport uygulama ikon PNG'si sentetik SS003 kabul fikstürüne App'in galeri ve önizleme akışından seçildi. Storage yüklemesi sonrası `set_club_media` HTTP 204; kurulum özeti ikinci adımı `Sunucuda kayıt var` gösterdi. [Kimlik adımı](screenshots/app-ss005-setup-identity-saved-390x844.png). Bu, gerçek bir kulübün logosu veya dokuz adımın tam kabulü değildir.
 
+SS-P1-005 devam aşaması 6 yönetim geçişi: Kurulum özeti 9/9 adımına kadar App'te kaydedilen navigasyonla açıldı; personel, ilk antrenman ve ilk aidat planı hâlâ `Eksik` olarak gösterildi. `Yönetim paneline geç` bağlantısı mevcut `/kulup-yonetim` rotasına düzeltildi. Yeni Chrome oturumunda panelin ilk açılışı, `club_memberships` ile `profiles` arasında iki FK yüzünden PGRST201 verdi; iki üye sorgusu açık `club_memberships_profile_id_fkey` ilişkisine bağlandı. Son gerçek App denemesinde panel **2 takım, 20 sporcu, 0 antrenör** ile açıldı: [yönetim ekranı](screenshots/app-ss005-management-from-setup-390x844.png). Mevcut marka varlığı `official_swan_logo.jpg` isteği yerel sunucudan 404 döndü; panel verisi ve gezinmesi çalıştı. Dokuz adımlı işlevsel kabul tamamlanmadı.
+
 Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
 
 Durumlar yalnız SS-P1-002 kapsamında yapılan işleme göre tutulur. Önceki iki satırlık CSV kabulü yeni 20 sporcu kabulü sayılmaz.

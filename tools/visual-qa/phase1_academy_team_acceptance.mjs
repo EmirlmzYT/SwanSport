@@ -40,6 +40,38 @@ async function main() {
     await page.goto(`${origin}/#/${target}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(9000);
     await page.screenshot({ path: resolve(`build/phase-1/academy-${target}-route.png`) });
+    if (process.argv.includes('--setup-navigation')) {
+      const failures = [];
+      const consoleErrors = [];
+      page.on('console', message => {
+        if (message.type() === 'error') consoleErrors.push(message.text().slice(0, 180));
+      });
+      page.on('pageerror', error => consoleErrors.push(error.message.slice(0, 180)));
+      page.on('response', response => {
+        if (response.status() >= 400) failures.push({ path: new URL(response.url()).pathname,
+          status: response.status() });
+      });
+      const opened = page.waitForResponse(r => r.url().endsWith('/rpc/club_setup_snapshot'));
+      await page.mouse.click(175, 228);
+      const initial = await (await opened).json();
+      await page.waitForTimeout(700);
+      let step = initial.step;
+      while (step < 8) {
+        const saved = page.waitForResponse(r => r.url().endsWith('/rpc/save_club_setup_step'));
+        await page.mouse.click(320, 764);
+        const response = await saved;
+        if (!response.ok()) throw Error(`Setup step ${step} HTTP ${response.status()}`);
+        step++;
+        await page.waitForTimeout(500);
+      }
+      await page.screenshot({ path: resolve('build/phase-1/ss005-setup-summary-navigation.png') });
+      await page.mouse.click(185, 200);
+      await page.waitForTimeout(3000);
+      if (!page.url().endsWith('/kulup-yonetim')) throw Error(`Management route: ${page.url()}`);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-management-from-setup.png') });
+      console.log(JSON.stringify({ reachedManagement: true, stepNavigation: step, failures, consoleErrors }));
+      return;
+    }
     if (process.argv.includes('--club-logo-inspect')) {
       await page.mouse.click(175, 228);
       await page.waitForTimeout(1800);

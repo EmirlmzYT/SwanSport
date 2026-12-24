@@ -85,11 +85,11 @@ class _ClubSetupScreenState extends ConsumerState<ClubSetupScreen> {
     } else {
       final route = switch (step) {
         3 => '/teams',
-        4 => '/basvurular',
+        4 => '/antrenor-bul',
         5 => '/athletes',
         6 => '/calendar',
-        7 => '/sezon-acilisi',
-        _ => '/settings',
+        7 => '/finans',
+        _ => '/kulup-yonetim',
       };
       await Navigator.pushNamed(context, route);
     }
@@ -143,6 +143,12 @@ class _ClubSetupScreenState extends ConsumerState<ClubSetupScreen> {
                       child: Text(step == 8
                           ? 'Yönetim paneline geç'
                           : 'Bilgileri aç ve düzenle')),
+                  if (step == 4)
+                    TextButton(
+                        onPressed: busy
+                            ? null
+                            : () => Navigator.pushNamed(context, '/basvurular'),
+                        child: const Text('Bekleyen antrenör başvuruları')),
                   for (var i = 0; i < 8; i++)
                     ListTile(
                         title: Text(labels[i]),
