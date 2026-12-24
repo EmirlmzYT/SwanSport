@@ -36,3 +36,5 @@ Branş lisansı engeli, resmî müsabaka lisansından ayrı kulüp içi deneme/a
 Akademi kulübü gerçek App arayüzünden oluşturuldu ve aynı adla ikinci UI gönderimi sonrasında veritabanında tek kulüp kaldı. Dokuz adımlı kurulum ve kaldığı yerden devam akışı henüz yok. İki branş ve takım, 20 sporcunun CSV aktarımı, ayrı üyelik/veli kontrolleriyle toplu takım ataması, takım taşıma, arşiv/geri alma ve uygulamayı yeniden açma kabulü tamamlanmalı.
 
 Toplu takım atama Console'da gerçek UI ile denendi: 43 seçili, 21 mevcut takım üyesi, 22 doğrulanmış veli bağı bekliyor, 0 yeni ekleme. Bekleyenlerin gerçek veli akışıyla doğrulanması ve sonrasında yeniden denemeyle takım üyeliklerinin oluşması açık. Toplu çıkarma/taşıma ile arşiv geçmişi kabulü de açık.
+
+Bir sporcunun mevcut pasif/aktif geçişinde takım, yoklama ve fatura geçmişi korunarak doğrulandı (1/1/1). Ürün düzeyinde ayrı arşiv akışı ve tüm 20 sporcu için yaşam döngüsü kabulü hâlâ açık.
