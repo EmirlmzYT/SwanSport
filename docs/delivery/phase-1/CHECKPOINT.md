@@ -32,6 +32,8 @@ SS-P1-005 devam aşaması 5: Önceki Chrome oturumu kapatıldı; yeni App Chrome
 
 SS-P1-005 devam aşaması 6 ara kanıtı: Kurulumun `Kulüp bilgileri` adımı için mevcut kulüp editörüne eksik ilçe alanı bağlandı. Sentetik sahibi gerçek App editöründe İstanbul, Kadıköy, sentetik telefon, e-posta ve açıklama kaydetti; `clubs` PATCH HTTP 204, kurulum özeti ilk adımı `Sunucuda kayıt var` gösterdi. [Kurulum adımı 1](screenshots/app-ss005-setup-details-saved-390x844.png). Dokuz adımın tamamı henüz kabul edilmedi; kimlik, personel, antrenman ve aidat kanıtı halen eksik.
 
+SS-P1-005 devam aşaması 6 ek kanıtı: Aynı sahibiyle kurulumun `Kulüp kimliği` editörü açıldı; mevcut repo SwanSport uygulama ikon PNG'si sentetik SS003 kabul fikstürüne App'in galeri ve önizleme akışından seçildi. Storage yüklemesi sonrası `set_club_media` HTTP 204; kurulum özeti ikinci adımı `Sunucuda kayıt var` gösterdi. [Kimlik adımı](screenshots/app-ss005-setup-identity-saved-390x844.png). Bu, gerçek bir kulübün logosu veya dokuz adımın tam kabulü değildir.
+
 Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
 
 Durumlar yalnız SS-P1-002 kapsamında yapılan işleme göre tutulur. Önceki iki satırlık CSV kabulü yeni 20 sporcu kabulü sayılmaz.

@@ -40,6 +40,36 @@ async function main() {
     await page.goto(`${origin}/#/${target}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(9000);
     await page.screenshot({ path: resolve(`build/phase-1/academy-${target}-route.png`) });
+    if (process.argv.includes('--club-logo-inspect')) {
+      await page.mouse.click(175, 228);
+      await page.waitForTimeout(1800);
+      await page.mouse.click(145, 305);
+      await page.waitForTimeout(900);
+      await page.mouse.click(190, 200);
+      await page.waitForTimeout(1100);
+      await page.mouse.click(48, 315);
+      await page.waitForTimeout(600);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-logo-picker.png') });
+      if (process.argv.includes('--club-logo-save')) {
+        const picker = page.waitForEvent('filechooser');
+        await page.mouse.click(125, 790);
+        const chooser = await picker;
+        await chooser.setFiles(resolve('apps/swansport_app/web/icons/Icon-192.png'));
+        await page.waitForTimeout(900);
+        await page.screenshot({ path: resolve('build/phase-1/ss005-logo-selected.png') });
+        await page.mouse.click(322, 28);
+        await page.waitForTimeout(900);
+        await page.screenshot({ path: resolve('build/phase-1/ss005-logo-preview.png') });
+        const media = page.waitForResponse(r => r.url().endsWith('/rpc/set_club_media'), { timeout: 25000 });
+        await page.mouse.click(336, 116);
+        const result = await media;
+        if (!result.ok()) throw Error(`Club logo media HTTP ${result.status()}`);
+        await page.waitForTimeout(1200);
+        await page.screenshot({ path: resolve('build/phase-1/ss005-logo-saved.png') });
+        console.log(JSON.stringify({ mediaWrite: result.status() }));
+      }
+      return;
+    }
     if (process.argv.includes('--club-details-inspect')) {
       await page.mouse.click(175, 228);
       await page.waitForTimeout(2000);
