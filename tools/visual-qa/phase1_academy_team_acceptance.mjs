@@ -40,6 +40,83 @@ async function main() {
     await page.goto(`${origin}/#/${target}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(9000);
     await page.screenshot({ path: resolve(`build/phase-1/academy-${target}-route.png`) });
+    if (process.argv.includes('--setup-event-inspect')) {
+      const writes = [];
+      page.on('response', response => {
+        if (response.url().endsWith('/rest/v1/events') && response.request().method() === 'POST') {
+          writes.push(response.status());
+        }
+      });
+      await page.mouse.click(175, 228);
+      await page.waitForTimeout(1200);
+      await page.mouse.click(136, 620);
+      await page.waitForTimeout(850);
+      await page.mouse.click(190, 200);
+      await page.waitForTimeout(2500);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-setup-calendar.png') });
+      if (process.argv.includes('--setup-event-create')) {
+        await page.mouse.click(175, 727);
+        await page.waitForTimeout(700);
+        await page.mouse.click(180, 488);
+        await page.keyboard.insertText('SS005 ilk antrenman kabulü');
+        await page.screenshot({ path: resolve('build/phase-1/ss005-event-form.png') });
+        if (process.argv.includes('--event-inspect-only')) return;
+        await page.mouse.click(250, 801);
+        await page.waitForTimeout(2200);
+        if (writes.length === 0) await page.mouse.click(260, 801);
+        await page.waitForTimeout(2200);
+        if (!writes.some(status => status >= 200 && status < 300)) {
+          throw Error(`Setup event creation failed: ${writes}`);
+        }
+        await page.screenshot({ path: resolve('build/phase-1/ss005-setup-calendar-saved.png') });
+      }
+      console.log(JSON.stringify({ route: page.url(), eventWrites: writes }));
+      return;
+    }
+    if (process.argv.includes('--setup-fee-inspect')) {
+      const writes = [];
+      page.on('response', response => {
+        if (response.url().endsWith('/rpc/open_club_season')) writes.push(response.status());
+      });
+      await page.mouse.click(175, 228);
+      await page.waitForTimeout(1200);
+      await page.mouse.click(136, 667);
+      await page.waitForTimeout(900);
+      await page.mouse.click(190, 200);
+      await page.waitForTimeout(2500);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-setup-fee-screen.png') });
+      if (process.argv.includes('--setup-fee-create')) {
+        await page.mouse.click(311, 83);
+        await page.waitForTimeout(1200);
+        await page.mouse.move(190, 690);
+        await page.mouse.wheel(0, 620);
+        await page.waitForTimeout(700);
+        await page.screenshot({ path: resolve('build/phase-1/ss005-fee-plans.png') });
+        await page.mouse.click(328, 187);
+        await page.waitForTimeout(1000);
+        await page.screenshot({ path: resolve('build/phase-1/ss005-fee-create-form.png') });
+        if (process.argv.includes('--setup-fee-save')) {
+          await page.mouse.click(160, 532);
+          await page.keyboard.press('Control+A');
+          await page.keyboard.insertText('SS005 deneme planı · pasif');
+          await page.mouse.click(150, 614);
+          await page.keyboard.press('Control+A');
+          await page.keyboard.insertText('1');
+          const plans = [];
+          page.on('response', response => {
+            if (response.url().endsWith('/rest/v1/fee_plans') && response.request().method() === 'POST') {
+              plans.push(response.status());
+            }
+          });
+          await page.mouse.click(190, 765);
+          await page.waitForTimeout(1800);
+          await page.screenshot({ path: resolve('build/phase-1/ss005-fee-plan-saved.png') });
+          console.log(JSON.stringify({ planWrites: plans }));
+        }
+      }
+      console.log(JSON.stringify({ route: page.url(), writes }));
+      return;
+    }
     if (process.argv.includes('--setup-navigation')) {
       const failures = [];
       const consoleErrors = [];
