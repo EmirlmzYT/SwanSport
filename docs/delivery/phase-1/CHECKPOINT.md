@@ -6,7 +6,7 @@ Başlangıç: `c631bce079bfd4a0e21f6c3230adbacd6174883a`, mevcut `codex/swanspor
 
 | Paket | Durum | Kabul hedefi |
 |---|---|---|
-| WP-A1 Kurulum | IN_PROGRESS | Dokuz gerçek adım, sunucu ilerlemesi, yeniden giriş |
+| WP-A1 Kurulum | IN_PROGRESS | Chrome'da adım 1 → 2 ve yenileme sonrası devam doğrulandı. Dokuz adımın tam kabulü açık. |
 | WP-A2 Üyelik yaşam döngüsü | IN_PROGRESS | Arşiv ve geri alma SQL smoke testi geçti. Chrome kabulü ve diğer yaşam döngüsü işlemleri açık. |
 | WP-A3 Toplu veli daveti | IN_PROGRESS | Oluşturma, iptal, süre, gerçek veli kabulü |
 | WP-A4 Bekleyen işlemler | IN_PROGRESS | Kalıcı atama niyeti ve güvenli tamamlama |

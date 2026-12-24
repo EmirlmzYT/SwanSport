@@ -1,6 +1,7 @@
 import 'package:swansport_app/app/widgets/swan_scaffold.dart';
 import '../../../../app/widgets/swan_surface.dart';
 import 'club_training_sports_sheet.dart';
+import '../../../onboarding/presentation/club_setup_screen.dart';
 import 'package:swansport_app/app/widgets/swan_module_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,6 +55,13 @@ class _ClubSettingsScreenState extends ConsumerState<ClubSettingsScreen> {
               if (club != null && access.hasActiveClubStaffMembership) ...[
                 _group('Kulüp Yönetimi & Ayarları', [
                   _clubHeaderCard(club, access),
+                  if (club.role == 'club_admin')
+                    SwanActionCard(
+                      title: 'Kulüp kurulumuna devam et',
+                      icon: Icons.checklist_rounded,
+                      onTap: () => Navigator.push<void>(context,
+                        MaterialPageRoute(builder: (_) => const ClubSetupScreen())),
+                    ),
                   SwanActionCard(
                     title: 'Kulüp profilini düzenle',
                     icon: Icons.edit_outlined,

@@ -35,10 +35,37 @@ async function main() {
     await page.mouse.click(185, 526);
     await page.waitForTimeout(9000);
     if (!auth.includes(200)) throw Error('Owner login failed');
-    const target = process.argv.includes('--settings') ? 'settings' : 'teams';
+    const resumeSetup = process.argv.includes('--resume-setup');
+    const target = resumeSetup || process.argv.includes('--settings') ? 'settings' : 'teams';
     await page.goto(`${origin}/#/${target}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(9000);
     await page.screenshot({ path: resolve(`build/phase-1/academy-${target}-route.png`) });
+    if (resumeSetup) {
+      const openSetup = async () => {
+        const response = page.waitForResponse(r => r.url().endsWith('/rpc/club_setup_snapshot'));
+        await page.mouse.click(175, 228);
+        const snapshot = await response;
+        if (!snapshot.ok()) throw Error(`Setup snapshot HTTP ${snapshot.status()}`);
+        return snapshot.json();
+      };
+      const before = await openSetup();
+      await page.screenshot({ path: resolve('build/phase-1/setup-before.png') });
+      if (process.argv.includes('--setup-inspect')) return;
+      const saved = page.waitForResponse(r => r.url().endsWith('/rpc/save_club_setup_step'));
+      await page.mouse.click(320, 764);
+      const result = await saved;
+      if (!result.ok()) throw Error(`Save HTTP ${result.status()}`);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(7000);
+      const after = await openSetup();
+      const expected = result.request().postDataJSON().p_step;
+      if (after.step !== expected || after.step === before.step || after.name !== before.name) {
+        throw Error('Changed setup step did not persist');
+      }
+      await page.screenshot({ path: resolve('build/phase-1/setup-reopened.png') });
+      console.log(JSON.stringify({ initialStep: before.step, persistedStep: after.step }));
+      return;
+    }
     if (process.argv.includes('--verify-teams')) {
       await page.screenshot({ path: resolve('docs/delivery/phase-1/screenshots/app-academy-two-teams-relogin-390x844.png') });
     }
