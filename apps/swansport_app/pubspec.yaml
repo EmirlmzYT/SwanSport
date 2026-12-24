@@ -50,4 +50,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/fonts/
+    - assets/branding/official_swan_logo.jpg
 
