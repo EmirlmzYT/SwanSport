@@ -11,6 +11,7 @@ import 'athletes_providers.dart';
 import 'athlete_detail_screen.dart';
 import 'add_athlete_dialog.dart';
 import 'athlete_import_dialog.dart';
+import 'bulk_team_dialog.dart';
 
 /// Kadro tablosu.
 ///
@@ -69,6 +70,11 @@ class AthletesScreen extends ConsumerWidget {
                     icon: const Icon(Icons.upload_file_rounded, size: 18),
                     label: const Text('CSV aktar'),
                   ),
+                  OutlinedButton.icon(
+                    onPressed: () => _selectFiltered(context, ref, club!),
+                    icon: const Icon(Icons.select_all_rounded, size: 18),
+                    label: const Text('Filtredekileri seç'),
+                  ),
                 ])
               : null,
           onExport: () async {
@@ -106,6 +112,12 @@ class AthletesScreen extends ConsumerWidget {
               ref.invalidate(athleteCountProvider);
             },
             bulkActions: [
+              if (club?.role == 'club_admin')
+                ConsoleBulkAction(
+                  label: 'Takıma ata',
+                  icon: Icons.group_add_outlined,
+                  onRun: () => _assignTeam(context, ref, club!),
+                ),
               ConsoleBulkAction(
                 label: 'Aktif yap',
                 icon: Icons.play_circle_outline_rounded,
@@ -122,6 +134,52 @@ class AthletesScreen extends ConsumerWidget {
         ),
       ],
     );
+  }
+
+  /// Selects every row matching the current server filter, across pages.
+  Future<void> _selectFiltered(
+      BuildContext context, WidgetRef ref, ClubRef club) async {
+    final accountId = ref.read(authSessionProvider).valueOrNull?.user.id;
+    final query = ref.read(athleteQueryProvider);
+    final status = ref.read(athleteStatusFilterProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final rows = await fetchAllAthletesForExport(ref);
+      if (accountId == null ||
+          ref.read(authSessionProvider).valueOrNull?.user.id != accountId ||
+          ref.read(activeClubProvider).valueOrNull?.id != club.id ||
+          ref.read(athleteQueryProvider) != query ||
+          ref.read(athleteStatusFilterProvider) != status ||
+          ref.read(activeClubProvider).valueOrNull?.role != 'club_admin') {
+        throw StateError('Oturum veya kulüp değişti.');
+      }
+      ref.read(athleteSelectionProvider.notifier).state =
+          rows.map((row) => row.id).toSet();
+      messenger.showSnackBar(SnackBar(
+        content: Text('${rows.length} sporcu seçildi.'),
+      ));
+    } catch (error) {
+      messenger.showSnackBar(SnackBar(
+        content: Text('Sporcular seçilemedi: $error'),
+      ));
+    }
+  }
+
+  /// Opens assignment for all selected pages within the current account and club.
+  Future<void> _assignTeam(
+      BuildContext context, WidgetRef ref, ClubRef club) async {
+    final accountId = ref.read(authSessionProvider).valueOrNull?.user.id;
+    final ids = ref.read(athleteSelectionProvider);
+    if (accountId == null || ids.isEmpty) return;
+    final changed = await showBulkTeamDialog(
+      context,
+      athleteIds: {...ids},
+      clubId: club.id,
+      accountId: accountId,
+    );
+    if (changed == true && context.mounted) {
+      ref.invalidate(athletePageProvider);
+    }
   }
 
   /// Adds an unlinked athlete through the shared service and refreshes the roster.

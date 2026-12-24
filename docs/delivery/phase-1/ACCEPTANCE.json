@@ -117,6 +117,17 @@
     "acceptance_steps_completed": [1, 2],
     "acceptance_steps_pending": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
     "screenshots": ["screenshots/app-academy-create-form-390x844.png", "screenshots/app-academy-created-390x844.png"],
-    "release_readiness": "NOT_READY"
+    "release_readiness": "NOT_READY",
+    "bulk_team_stage": {
+      "status": "PARTIAL_PASS",
+      "selected": 43,
+      "new_memberships": 0,
+      "already_members": 21,
+      "guardian_pending": 22,
+      "membership_post_requests": 0,
+      "environment": "isolated ss002qb, Chrome 1366x768, synthetic club manager",
+      "tests": {"behavior": "1/1", "console_regression": "118/118", "analyze": "PASS", "web_release": "PASS"},
+      "screenshots": ["screenshots/console-bulk-selected-1366x768.png", "screenshots/console-bulk-team-dialog-1366x768.png", "screenshots/console-bulk-team-results-1366x768.png"]
+    }
   }
 }

@@ -1,0 +1,62 @@
+import { chromium } from 'playwright';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const user = JSON.parse(readFileSync(resolve('build/phase-1/local-users.json'), 'utf8'));
+const evidence = resolve('docs/delivery/phase-1/screenshots');
+
+/** Exercises selected-athlete team assignment in the built Console UI. */
+async function main() {
+  const browser = await chromium.launch({ channel: 'chrome' });
+  const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+  page.setDefaultTimeout(15000);
+  const auth = [];
+  const assignments = [];
+  page.on('response', response => {
+    if (response.url().includes('/auth/v1/token')) auth.push(response.status());
+    if (response.url().includes('/rest/v1/team_memberships') &&
+        response.request().method() === 'POST') assignments.push(response.status());
+  });
+  try {
+    await page.route('**/*', route => {
+      const host = new URL(route.request().url()).hostname;
+      return ['localhost', '127.0.0.1', 'www.gstatic.com', 'fonts.gstatic.com'].includes(host)
+        ? route.continue() : route.abort();
+    });
+    await page.goto('http://127.0.0.1:60444/', { waitUntil: 'domcontentloaded' });
+    await page.locator('flt-glass-pane').waitFor({ state: 'attached', timeout: 120000 });
+    await page.waitForTimeout(3500);
+    await page.mouse.click(996, 321);
+    await page.keyboard.insertText(user.managerEmail);
+    await page.mouse.click(998, 377);
+    await page.keyboard.insertText(user.managerPassword);
+    await page.mouse.click(998, 441);
+    await page.waitForTimeout(7000);
+    if (!auth.includes(200)) throw Error(`Manager login failed: ${auth}`);
+    await page.mouse.click(75, 560);
+    await page.waitForTimeout(3500);
+    if (!page.url().endsWith('/sporcular')) throw Error(`Roster did not open: ${page.url()}`);
+    await page.screenshot({ path: resolve('build/phase-1/bulk-roster-before.png') });
+    if (process.argv.includes('--inspect')) return;
+    await page.mouse.click(1180, 101);
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: resolve(evidence, 'console-bulk-selected-1366x768.png') });
+    await page.mouse.click(420, 155);
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: resolve(evidence, 'console-bulk-team-dialog-1366x768.png') });
+    if (process.argv.includes('--dialog-only')) return;
+    await page.mouse.click(680, 230);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: resolve('build/phase-1/bulk-team-menu.png') });
+    if (process.argv.includes('--team-inspect')) return;
+    await page.mouse.click(553, 230);
+    await page.mouse.click(885, 620);
+    await page.waitForTimeout(16000);
+    await page.screenshot({ path: resolve(evidence, 'console-bulk-team-results-1366x768.png') });
+    console.log(JSON.stringify({ auth, route: page.url(), assignments }));
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch(error => { console.error(error.message); process.exitCode = 1; });
