@@ -7,9 +7,9 @@ import 'package:swansport_data/swansport_data.dart';
 import '../../../../app/design/swan_palette.dart';
 import '../../../../app/design/swan_type.dart';
 import '../../../../app/widgets/premium.dart';
-import '../../../../app/widgets/quick_form.dart';
 import '../../../../app/widgets/stitch_components.dart';
 import '../../../../app/widgets/swan_bottom_nav.dart';
+import 'team_create_action.dart';
 
 /// Takımlar & Antrenman Grupları — Stitch "Calm Athletic Modernism" Takım Dizini.
 class TeamRosterDirectoryScreen extends ConsumerStatefulWidget {
@@ -40,7 +40,7 @@ class _TeamRosterDirectoryScreenState
           IconButton(
               tooltip: 'Takım Ekle',
               icon: Icon(Icons.add_rounded, color: context.swan.inkMuted),
-              onPressed: () => _team(context, ref, club.id)),
+              onPressed: () => createTeamFromDirectory(context, ref, club.id)),
       ]),
       extendBody: true,
       backgroundColor: c.bg,
@@ -271,24 +271,5 @@ class _TeamRosterDirectoryScreenState
         ],
       ),
     );
-  }
-
-  Future<void> _team(BuildContext context, WidgetRef ref, String clubId) async {
-    final name = FormField_('Takım adı', hint: 'U16 Klasik Yay');
-    final age = FormField_('Yaş grubu', hint: 'U16', required: false);
-    final gender =
-        FormField_('Cinsiyet', hint: 'Kadın / Erkek / Karma', required: false);
-    final ok = await showQuickForm(
-      context,
-      title: 'Yeni Takım Oluştur',
-      fields: [name, age, gender],
-      onSubmit: () => ref.read(clubDataServiceProvider).addTeam(
-            clubId,
-            name.value,
-            ageGroup: age.value.isEmpty ? null : age.value,
-            gender: gender.value.isEmpty ? null : gender.value,
-          ),
-    );
-    if (ok == true) ref.invalidate(teamsProvider);
   }
 }

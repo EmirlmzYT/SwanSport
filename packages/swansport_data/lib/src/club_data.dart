@@ -506,12 +506,13 @@ class ClubDataService {
 
   /// Yeni takım kurar.
   Future<void> addTeam(String clubId, String name,
-      {String? ageGroup, String? gender}) async {
+      {String? ageGroup, String? gender, String? sportCode}) async {
     await _c.from('teams').insert({
       'club_id': clubId,
       'name': name,
       if (ageGroup != null && ageGroup.isNotEmpty) 'age_group': ageGroup,
       if (gender != null && gender.isNotEmpty) 'gender': gender,
+      if (sportCode != null && sportCode.isNotEmpty) 'sport_code': sportCode,
     });
   }
 
@@ -779,15 +780,17 @@ typedef TeamCreateCommand = Future<void> Function(
   String name, {
   String? ageGroup,
   String? gender,
+  String? sportCode,
 });
 
 final teamCreateCommandProvider = Provider<TeamCreateCommand>((ref) {
   final service = ref.watch(clubDataServiceProvider);
-  return (clubId, name, {ageGroup, gender}) => service.addTeam(
+  return (clubId, name, {ageGroup, gender, sportCode}) => service.addTeam(
         clubId,
         name,
         ageGroup: ageGroup,
         gender: gender,
+        sportCode: sportCode,
       );
 });
 

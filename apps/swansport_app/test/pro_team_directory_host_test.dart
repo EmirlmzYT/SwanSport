@@ -32,18 +32,44 @@ void main() {
       <String, String>{'id': 'team-1', 'name': 'U16 Okçuluk'},
     );
   });
+
+  testWidgets('team creation saves the selected club sport', (tester) async {
+    String? savedSport;
+    await tester.pumpWidget(_app(
+      role: 'club_admin',
+      onCreate: (sport) => savedSport = sport,
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Takım Ekle'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(1), 'Yeni takım');
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(SportsCatalog.all.first.name).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+
+    expect(savedSport, SportsCatalog.all.first.code);
+  });
 }
 
-Widget _app({ValueChanged<RouteSettings>? onPush}) => ProviderScope(
+Widget _app({
+  ValueChanged<RouteSettings>? onPush,
+  String role = 'coach',
+  ValueChanged<String?>? onCreate,
+}) =>
+    ProviderScope(
       overrides: [
         featureFlagsProvider.overrideWith(
           (ref) async => const FeatureFlags({FeatureFlags.teamHub}),
         ),
         activeClubProvider.overrideWith(
-          (ref) async => const ClubRef(
+          (ref) async => ClubRef(
             id: 'club-1',
             name: 'Kulüp',
-            role: 'coach',
+            role: role,
           ),
         ),
         teamsProvider.overrideWith(
@@ -56,7 +82,12 @@ Widget _app({ValueChanged<RouteSettings>? onPush}) => ProviderScope(
           ],
         ),
         teamCreateCommandProvider.overrideWithValue(
-          (clubId, name, {ageGroup, gender}) async {},
+          (clubId, name, {ageGroup, gender, sportCode}) async {
+            onCreate?.call(sportCode);
+          },
+        ),
+        activeClubSportsProvider.overrideWith(
+          (ref) async => [SportsCatalog.all.first],
         ),
       ],
       child: MaterialApp(

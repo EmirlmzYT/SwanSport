@@ -6,13 +6,15 @@ import '../../app/design/swan_type.dart';
 
 /// Basit bir form alanı tanımı.
 class FormField_ {
-  FormField_(this.label, {this.hint, this.keyboard, this.required = true})
+  FormField_(this.label,
+      {this.hint, this.keyboard, this.required = true, this.choices})
       : controller = TextEditingController();
 
   final String label;
   final String? hint;
   final TextInputType? keyboard;
   final bool required;
+  final Map<String, String>? choices;
   final TextEditingController controller;
 
   String get value => controller.text.trim();
@@ -131,25 +133,51 @@ class _QuickFormState extends State<_QuickForm> {
                       10.5, FontWeight.w800, SwanColors.textSecondary,
                       ls: 1.1)),
               const SizedBox(height: 7),
-              TextField(
-                controller: f.controller,
-                keyboardType: f.keyboard,
-                style: SwanType.bodySm(ink, w: FontWeight.w600),
-                decoration: InputDecoration(
-                  hintText: f.hint,
-                  hintStyle: SwanType.bodySm(SwanColors.textSecondary),
-                  filled: true,
-                  fillColor: alt,
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
-                  enabledBorder: OutlineInputBorder(
+              if (f.choices != null)
+                DropdownButtonFormField<String>(
+                  initialValue: f.value.isEmpty ? null : f.value,
+                  decoration: InputDecoration(
+                    hintText: f.hint,
+                    filled: true,
+                    fillColor: alt,
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 15, vertical: 13),
+                    border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide(color: line)),
-                  focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: kTeal, width: 1.5)),
+                    ),
+                  ),
+                  items: [
+                    for (final choice in f.choices!.entries)
+                      DropdownMenuItem(
+                        value: choice.key,
+                        child: Text(choice.value),
+                      ),
+                  ],
+                  onChanged: _busy
+                      ? null
+                      : (value) =>
+                          setState(() => f.controller.text = value ?? ''),
+                )
+              else
+                TextField(
+                  controller: f.controller,
+                  keyboardType: f.keyboard,
+                  style: SwanType.bodySm(ink, w: FontWeight.w600),
+                  decoration: InputDecoration(
+                    hintText: f.hint,
+                    hintStyle: SwanType.bodySm(SwanColors.textSecondary),
+                    filled: true,
+                    fillColor: alt,
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 15, vertical: 13),
+                    enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: BorderSide(color: line)),
+                    focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: const BorderSide(color: kTeal, width: 1.5)),
+                  ),
                 ),
-              ),
               const SizedBox(height: 14),
             ],
             if (_error != null) ...[

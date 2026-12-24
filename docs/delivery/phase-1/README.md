@@ -42,6 +42,10 @@ Bu bölüm yukarıdaki **SS-P1-001** testlerini yeniden yapılmış saymaz. Gün
 
 **Pilot: hazır değil. Faz 2C entegrasyonu: bekle.** WP-01–WP-12 açık kapsam ve engeller [kontrol noktasında](CHECKPOINT.md) tutuluyor.
 
+## SS-P1-004 güncel durum
+
+Sentetik akademi kulübü gerçek App arayüzünden oluşturuldu; iki branş ve iki takım kaydedilip yeniden girişte görüldü. Console toplu takım atama 43 seçili sporcuda 21 mevcut takım üyesini atladı, 22 veli doğrulaması eksikliğini gösterdi, yeni üyelik oluşturmadı. Mevcut pasif/aktif sporcu geçişinde takım, yoklama ve fatura geçmişi korundu. Dokuz adımlı kurulum ile 20 sporcunun yeni kulüpte başarılı dağıtımı henüz tamamlanmadı. [Ayrıntılar](CHECKPOINT.md) · [ekran galerisi](gallery/index.html) · [makine okunur kabul](ACCEPTANCE.json).
+
 ## SS-P1-003 devamı
 
 Kulüp içi deneme/akademi branş kaydı, federasyon lisansından ayrı bir veri yoluna alındı. [Migration ve geri dönüş notu](UI_INTEGRATION_CONTRACT.md), [gerçek UI kanıtı](gallery/index.html), [senaryo durumları](ACCEPTANCE.json) ve [açık işler](CHECKPOINT.md). Swan Akademi'de bir sentetik akademi sporcusu, doğrulanmış sentetik veli bağlantısından sonra iki takıma gerçek UI üzerinden eklendi; resmî lisans verilmedi. Bu tekil kabul yedi senaryonun tamamlandığı anlamına gelmez. **Faz 1B'ye geçiş beklemede.**

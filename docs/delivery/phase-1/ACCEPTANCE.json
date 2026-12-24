@@ -109,13 +109,13 @@
     "status": "IN_PROGRESS",
     "environment": "isolated ss002qb Supabase, synthetic verified owner, Chrome 390x844",
     "real_ui_clubs_created": 1,
-    "real_ui_teams_created": 0,
+    "real_ui_teams_created": 2,
     "athletes_assigned": 0,
     "sql_smoke": "PASS: academy owner membership and idempotent name; no federation registration; rollback",
     "targeted_tests": {"data": "1/1", "app_analyze": "PASS", "app_regression": "718/718", "app_web_release": "PASS"},
     "real_ui": "PASS: academy club created through production App UI; repeated same-name UI request also HTTP 200; post-repeat database count 1",
-    "acceptance_steps_completed": [1, 2],
-    "acceptance_steps_pending": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "acceptance_steps_completed": [2, 3, 4],
+    "acceptance_steps_pending": [1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
     "screenshots": ["screenshots/app-academy-create-form-390x844.png", "screenshots/app-academy-created-390x844.png"],
     "release_readiness": "NOT_READY",
     "bulk_team_stage": {
@@ -129,6 +129,17 @@
       "tests": {"behavior": "1/1", "console_regression": "118/118", "analyze": "PASS", "web_release": "PASS"},
       "screenshots": ["screenshots/console-bulk-selected-1366x768.png", "screenshots/console-bulk-team-dialog-1366x768.png", "screenshots/console-bulk-team-results-1366x768.png"],
       "single_athlete_inactive_active": {"status": "PASS_EXISTING_FLOW", "patches": [204, 204], "inactive_history_counts": {"team_memberships": 1, "attendance": 1, "invoices": 1}, "active_history_counts": {"team_memberships": 1, "attendance": 1, "invoices": 1}, "screenshots": ["screenshots/console-athlete-inactive-1366x768.png", "screenshots/console-athlete-reactivated-1366x768.png"]}
+    },
+    "team_sport_stage": {
+      "status": "PARTIAL_REAL_UI_PASS",
+      "team_widget_tests": "3/3",
+      "app_regression": "719/719",
+      "data_regression": "544/544",
+      "real_ui_teams_created": 2,
+      "real_ui_sports_saved": 2,
+      "real_ui_http": {"sport_rpc": 200, "team_posts": [201, 201]},
+      "relogin_teams_visible": 2,
+      "screenshots": ["screenshots/app-academy-sports-390x844.png", "screenshots/app-academy-team-1-form-390x844.png", "screenshots/app-academy-team-2-form-390x844.png", "screenshots/app-academy-two-teams-390x844.png", "screenshots/app-academy-two-teams-relogin-390x844.png"]
     }
   }
 }
