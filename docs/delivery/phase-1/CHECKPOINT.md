@@ -22,6 +22,8 @@ SS-P1-005 Chrome kabulü izole SS003 akademisinde çalıştırıldı. App kurulu
 
 SS-P1-005 devam aşaması 1: Console toplu davet penceresi seçili sporcuları gerçek ad soyad, kulüp CSV referansı, mevki ve veli bağlantı sayısıyla gösteriyor. Aynı adı taşıyan iki `Ada Yalın` referanslarıyla ayrılıyor; UUID görünmüyor. İzole SS003 yöneticisiyle gerçek Chrome 1366×768 oturumu açıldı, 20 seçim ve pencere gözle doğrulandı: [ekran kanıtı](screenshots/console-ss005-bulk-athlete-labels-1366x768.png). Hedefli `flutter analyze --no-pub lib/features/athletes/bulk_club_operations_dialog.dart` temiz; Console web release build geçti. Veli kabulü ve kalan kabul aşamaları bu kontrol noktasına dahil değildir.
 
+SS-P1-005 devam aşaması 2: İzole yerel veritabanındaki 20 bekleyen sentetik davet, doğrulanmış sentetik veli hesabıyla App `/#/veli-bagla` gerçek Chrome arayüzünde kabul edildi. İki deneme ve kalan 18 işlemde RPC yanıtlarının tamamı HTTP 204. Veritabanında `SS003 Test Akademisi` için `SSP1002-A-%` referanslı **20/20** benzersiz sporcu en az bir hesaplı veli bağına sahip. Önceki Aras bağı nedeniyle toplam hesaplı veli bağı 21'dir. [Kod içermeyen App kanıtı](screenshots/app-ss005-guardian-bulk-accepted-390x844.png). Davet kodları yalnız Git tarafından yok sayılan `build/phase-1/guardian-invites-ss005.json` dosyasında kullanıldı; repoya alınmadı. Bu aşamada tek doğrulanmış sentetik veli hesabı kullanıldı; ayrı hesaplarla dağıtım henüz doğrulanmadı.
+
 Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
 
 Durumlar yalnız SS-P1-002 kapsamında yapılan işleme göre tutulur. Önceki iki satırlık CSV kabulü yeni 20 sporcu kabulü sayılmaz.
