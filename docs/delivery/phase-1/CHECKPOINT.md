@@ -8,8 +8,8 @@ Başlangıç: `c631bce079bfd4a0e21f6c3230adbacd6174883a`, mevcut `codex/swanspor
 |---|---|---|
 | WP-A1 Kurulum | IN_PROGRESS | Chrome'da adım 1 → 2 ve yenileme sonrası devam doğrulandı. Dokuz adımın tam kabulü açık. |
 | WP-A2 Üyelik yaşam döngüsü | IN_PROGRESS | Arşiv ve geri alma SQL smoke testi geçti. Chrome kabulü ve diğer yaşam döngüsü işlemleri açık. |
-| WP-A3 Toplu veli daveti | IN_PROGRESS | Oluşturma, iptal, süre, gerçek veli kabulü |
-| WP-A4 Bekleyen işlemler | IN_PROGRESS | Kalıcı atama niyeti ve güvenli tamamlama |
+| WP-A3 Toplu veli daveti | IN_PROGRESS | Chrome'da 20 farklı sporcuya davet oluşturuldu. İptal, yenileme ve veli kabulü açık. |
+| WP-A4 Bekleyen işlemler | IN_PROGRESS | SQL smoke testinde tekrar kayıt tek niyet bıraktı ve takım üyeliği oluşmadı. Merkez görünümü açık. |
 | WP-A5 Toplu takım | IN_PROGRESS | Branş kaydı, ekleme/çıkarma/taşıma, 10+10 |
 | WP-A6 Personel | IN_PROGRESS | İki gerçek Pro antrenörü ve takım sınırı |
 | WP-A7 Çoklu çocuk | IN_PROGRESS | Çocuk seçimi ve iptal sonrası erişim |

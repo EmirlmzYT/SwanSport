@@ -12,6 +12,7 @@ import 'athlete_detail_screen.dart';
 import 'add_athlete_dialog.dart';
 import 'athlete_import_dialog.dart';
 import 'bulk_team_dialog.dart';
+import 'bulk_club_operations_dialog.dart';
 
 /// Kadro tablosu.
 ///
@@ -112,6 +113,24 @@ class AthletesScreen extends ConsumerWidget {
               ref.invalidate(athleteCountProvider);
             },
             bulkActions: [
+              if (club?.role == 'club_admin')
+                ConsoleBulkAction(
+                  label: 'Üyelik ve davet',
+                  icon: Icons.manage_accounts_outlined,
+                  onRun: () async {
+                    final account = ref.read(authSessionProvider).valueOrNull;
+                    if (account == null) return;
+                    await showDialog<void>(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (_) => BulkClubOperationsDialog(
+                        ids: Set.of(selection),
+                        clubId: club!.id,
+                        accountId: account.user.id,
+                      ),
+                    );
+                  },
+                ),
               if (club?.role == 'club_admin')
                 ConsoleBulkAction(
                   label: 'Takıma ata',

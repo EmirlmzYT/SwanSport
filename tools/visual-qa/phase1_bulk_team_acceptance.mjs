@@ -14,8 +14,11 @@ async function main() {
   page.setDefaultTimeout(15000);
   const auth = [];
   const assignments = [];
+  const invites = [];
+  const inviteTest = process.argv.includes('--invite-test');
   page.on('response', response => {
     if (response.url().includes('/auth/v1/token')) auth.push(response.status());
+    if (response.url().endsWith('/rpc/create_guardian_invite')) invites.push(response.status());
     if (response.url().includes('/rest/v1/team_memberships') &&
         response.request().method() === 'POST') assignments.push(response.status());
   });
@@ -42,8 +45,20 @@ async function main() {
     if (process.argv.includes('--inspect')) return;
     await page.mouse.click(1180, 101);
     await page.waitForTimeout(900);
+    if (inviteTest) {
+      await page.mouse.click(420, 155);
+      await page.waitForTimeout(1000);
+      await page.mouse.click(945, 654);
+      await page.waitForTimeout(17000);
+      if (invites.length === 0 || invites.some(status => status >= 300)) {
+        throw Error(`Guardian invite responses: ${invites}`);
+      }
+      await page.screenshot({ path: resolve('build/phase-1/ss005-bulk-invites.png') });
+      console.log(JSON.stringify({ successfulInvites: invites.length }));
+      return;
+    }
     await page.screenshot({ path: resolve(evidence, imageName('selected')) });
-    await page.mouse.click(420, 155);
+    await page.mouse.click(565, 155);
     await page.waitForTimeout(1200);
     await page.screenshot({ path: resolve(evidence, imageName('team-dialog')) });
     if (process.argv.includes('--dialog-only')) return;
