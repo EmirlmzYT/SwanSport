@@ -24,6 +24,8 @@ SS-P1-005 devam aşaması 1: Console toplu davet penceresi seçili sporcuları g
 
 SS-P1-005 devam aşaması 2: İzole yerel veritabanındaki 20 bekleyen sentetik davet, doğrulanmış sentetik veli hesabıyla App `/#/veli-bagla` gerçek Chrome arayüzünde kabul edildi. İki deneme ve kalan 18 işlemde RPC yanıtlarının tamamı HTTP 204. Veritabanında `SS003 Test Akademisi` için `SSP1002-A-%` referanslı **20/20** benzersiz sporcu en az bir hesaplı veli bağına sahip. Önceki Aras bağı nedeniyle toplam hesaplı veli bağı 21'dir. [Kod içermeyen App kanıtı](screenshots/app-ss005-guardian-bulk-accepted-390x844.png). Davet kodları yalnız Git tarafından yok sayılan `build/phase-1/guardian-invites-ss005.json` dosyasında kullanıldı; repoya alınmadı. Bu aşamada tek doğrulanmış sentetik veli hesabı kullanıldı; ayrı hesaplarla dağıtım henüz doğrulanmadı.
 
+SS-P1-005 devam aşaması 3: Console gerçek Chrome arayüzünde SS003'ün 20 seçili sporcusuna futbol akademi branş kaydı uygulandı; 20/20 HTTP 200 veya 201. İlk on sporcu ayrı seçildi, UI sayacı **10 seçili** gösterdi; aynı kişiler için basketbol kaydı 10/10 HTTP 200 veya 201. İzole DB sayımı `club_training_registrations` içinde futbol **20**, basketbol **10** benzersiz sporcu ve `athlete_sport_registrations` resmî lisans kaydı **0**. [Basketbol kayıt sonucu](screenshots/console-ss005-basketball-registrations-1366x768.png). Takım kadrosu dağıtımı bu aşamanın sonucu değildir.
+
 Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
 
 Durumlar yalnız SS-P1-002 kapsamında yapılan işleme göre tutulur. Önceki iki satırlık CSV kabulü yeni 20 sporcu kabulü sayılmaz.

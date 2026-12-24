@@ -43,13 +43,55 @@ async function main() {
     if (!page.url().endsWith('/sporcular')) throw Error(`Roster did not open: ${page.url()}`);
     await page.screenshot({ path: resolve('build/phase-1/bulk-roster-before.png') });
     if (process.argv.includes('--inspect')) return;
-    await page.mouse.click(1180, 101);
+    if (process.argv.includes('--select-first-ten')) {
+      await page.mouse.click(282, 194);
+      await page.waitForTimeout(900);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-first-selected.png') });
+      if (process.argv.includes('--first-only')) return;
+      for (let index = 1; index < 10; index++) {
+        await page.mouse.click(282, 240 + index * 43);
+      }
+    } else {
+      await page.mouse.click(1180, 101);
+    }
     await page.waitForTimeout(900);
+    if (process.argv.includes('--select-first-ten')) {
+      await page.screenshot({ path: resolve('build/phase-1/ss005-first-ten-selected.png') });
+      if (process.argv.includes('--selection-only')) return;
+    }
     if (process.argv.includes('--label-check')) {
       await page.mouse.click(420, 155);
       await page.waitForTimeout(1800);
       await page.screenshot({ path: resolve('build/phase-1/ss005-bulk-athlete-labels.png') });
       console.log(JSON.stringify({ auth, route: page.url(), dialog: 'bulk athlete labels' }));
+      return;
+    }
+    if (process.argv.includes('--registration-inspect')) {
+      await page.mouse.click(420, 155);
+      await page.waitForTimeout(900);
+      await page.mouse.click(680, 182);
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-registration-menu.png') });
+      if (process.argv.includes('--registration-target')) {
+        await page.mouse.click(470, 326);
+        await page.waitForTimeout(600);
+        await page.mouse.click(670, 230);
+        await page.waitForTimeout(500);
+        await page.screenshot({ path: resolve('build/phase-1/ss005-registration-target.png') });
+        if (process.argv.includes('--registration-run')) {
+          await page.mouse.click(470, process.argv.includes('--basketball') ? 270 : 222);
+          const registrations = [];
+          page.on('response', response => {
+            if (response.url().includes('/rest/v1/club_training_registrations') &&
+                response.request().method() === 'POST') registrations.push(response.status());
+          });
+          await page.mouse.click(942, 654);
+          await page.waitForTimeout(25000);
+          await page.screenshot({ path: resolve('build/phase-1/ss005-registration-results.png') });
+          console.log(JSON.stringify({ registrations: registrations.length,
+            statuses: [...new Set(registrations)] }));
+        }
+      }
       return;
     }
     if (inviteTest) {
