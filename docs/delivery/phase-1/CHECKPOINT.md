@@ -18,6 +18,8 @@ Başlangıç: `c631bce079bfd4a0e21f6c3230adbacd6174883a`, mevcut `codex/swanspor
 
 İzin verilen durumlar: PENDING, IN_PROGRESS, IMPLEMENTED, TESTED, VERIFIED, BLOCKED.
 
+SS-P1-005 Chrome kabulü izole SS003 akademisinde çalıştırıldı. App kurulum adımı 1'den 2'ye geçti ve tarayıcı yenilemesinden sonra ayarlardan yeniden açıldığında 2. adım göründü. Console üzerinden 20 sentetik sporcuya toplu davet oluşturuldu ve SQL sayımı 20 farklı sporcu için 20 bekleyen davet gösterdi. Veli kabulü bu turda çalıştırılmadı. App ve Console web release derlemeleri yerel çalışma ağacında geçti. Console toplu atama regresyon testi 1/1 geçti.
+
 Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
 
 Durumlar yalnız SS-P1-002 kapsamında yapılan işleme göre tutulur. Önceki iki satırlık CSV kabulü yeni 20 sporcu kabulü sayılmaz.
