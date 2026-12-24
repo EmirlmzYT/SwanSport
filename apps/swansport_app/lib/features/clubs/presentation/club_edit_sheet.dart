@@ -49,6 +49,7 @@ class _ClubEditSheetState extends ConsumerState<_ClubEditSheet> {
   final _name = TextEditingController();
   final _shortName = TextEditingController();
   final _bio = TextEditingController();
+  final _district = TextEditingController();
   final _phone = TextEditingController();
   final _email = TextEditingController();
   final _website = TextEditingController();
@@ -77,6 +78,7 @@ class _ClubEditSheetState extends ConsumerState<_ClubEditSheet> {
       _name,
       _shortName,
       _bio,
+      _district,
       _phone,
       _email,
       _website,
@@ -101,6 +103,7 @@ class _ClubEditSheetState extends ConsumerState<_ClubEditSheet> {
           _name.text = c.name;
           _shortName.text = c.shortName ?? '';
           _bio.text = c.bio ?? '';
+          _district.text = c.district ?? '';
           _phone.text = c.phone ?? '';
           _email.text = c.email ?? '';
           _website.text = c.website ?? '';
@@ -154,6 +157,7 @@ class _ClubEditSheetState extends ConsumerState<_ClubEditSheet> {
         name: _name.text,
         shortName: _shortName.text,
         city: _selectedCity?.name,
+        district: _district.text,
         bio: _bio.text,
         phone: _phone.text,
         email: _email.text,
@@ -306,6 +310,7 @@ class _ClubEditSheetState extends ConsumerState<_ClubEditSheet> {
           selectedCode: _selectedCity?.code,
           onChanged: (city) => setState(() => _selectedCity = city),
         ),
+        _field(c, 'İlçe', _district),
         const SizedBox(height: SwanSpace.md),
         _field(c, 'Telefon', _phone, keyboard: TextInputType.phone),
         _field(c, 'E-posta', _email, keyboard: TextInputType.emailAddress),

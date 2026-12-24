@@ -40,6 +40,48 @@ async function main() {
     await page.goto(`${origin}/#/${target}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(9000);
     await page.screenshot({ path: resolve(`build/phase-1/academy-${target}-route.png`) });
+    if (process.argv.includes('--club-details-inspect')) {
+      await page.mouse.click(175, 228);
+      await page.waitForTimeout(2000);
+      await page.mouse.click(150, 246);
+      await page.waitForTimeout(1200);
+      await page.mouse.click(190, 200);
+      await page.waitForTimeout(1600);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-club-details-editor.png') });
+      if (process.argv.includes('--club-details-scroll')) {
+        await page.mouse.move(190, 680);
+        await page.mouse.wheel(0, 520);
+        await page.waitForTimeout(700);
+        await page.screenshot({ path: resolve('build/phase-1/ss005-club-details-location.png') });
+        if (process.argv.includes('--club-details-city')) {
+          await page.mouse.click(165, 344);
+          await page.waitForTimeout(650);
+          await page.screenshot({ path: resolve('build/phase-1/ss005-club-city-picker.png') });
+          if (process.argv.includes('--club-details-save')) {
+            await page.mouse.click(67, 355);
+            await page.waitForTimeout(450);
+            for (const [y, value] of [[165, 'SS003 sentetik akademi kabul kulübü'],
+              [389, 'Kadıköy'], [449, '05000000000'], [498, 'ss003@example.test']]) {
+              await page.mouse.click(130, y);
+              await page.keyboard.insertText(value);
+            }
+            await page.screenshot({ path: resolve('build/phase-1/ss005-club-details-filled.png') });
+            await page.mouse.move(180, 330);
+            await page.mouse.wheel(0, -700);
+            await page.waitForTimeout(500);
+            const saved = page.waitForResponse(r => r.url().includes('/rest/v1/clubs') &&
+              r.request().method() === 'PATCH');
+            await page.mouse.click(336, 116);
+            const response = await saved;
+            if (!response.ok()) throw Error(`Club details HTTP ${response.status()}`);
+            await page.waitForTimeout(1500);
+            await page.screenshot({ path: resolve('build/phase-1/ss005-club-details-saved.png') });
+            console.log(JSON.stringify({ detailsWrite: response.status() }));
+          }
+        }
+      }
+      return;
+    }
     if (process.argv.includes('--reopen-rosters')) {
       const rosterResponses = [];
       page.on('response', response => {

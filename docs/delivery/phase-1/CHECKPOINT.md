@@ -30,6 +30,8 @@ SS-P1-005 devam aşaması 4: Console gerçek Chrome oturumlarında ilk 10 sporcu
 
 SS-P1-005 devam aşaması 5: Önceki Chrome oturumu kapatıldı; yeni App Chrome 390×844 oturumunda sentetik kulüp sahibi yeniden giriş yaptı. `/teams` üzerinden her takımın `Kadroyu İncele` akışı açıldı. İki `team_memberships` okuması HTTP 200; App futbol ekranında **10 sporcu**, basketbol ekranında **10 sporcu** gösterdi. [Futbol kadrosu](screenshots/app-ss005-football-reopened-390x844.png) · [basketbol kadrosu](screenshots/app-ss005-basketball-reopened-390x844.png). Bu test sadece aynı sentetik kulüpteki iki takımı doğrular.
 
+SS-P1-005 devam aşaması 6 ara kanıtı: Kurulumun `Kulüp bilgileri` adımı için mevcut kulüp editörüne eksik ilçe alanı bağlandı. Sentetik sahibi gerçek App editöründe İstanbul, Kadıköy, sentetik telefon, e-posta ve açıklama kaydetti; `clubs` PATCH HTTP 204, kurulum özeti ilk adımı `Sunucuda kayıt var` gösterdi. [Kurulum adımı 1](screenshots/app-ss005-setup-details-saved-390x844.png). Dokuz adımın tamamı henüz kabul edilmedi; kimlik, personel, antrenman ve aidat kanıtı halen eksik.
+
 Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
 
 Durumlar yalnız SS-P1-002 kapsamında yapılan işleme göre tutulur. Önceki iki satırlık CSV kabulü yeni 20 sporcu kabulü sayılmaz.
