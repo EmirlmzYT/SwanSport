@@ -1,8 +1,8 @@
-import 'package:swansport_app/app/widgets/swan_scaffold.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:swansport_app/app/widgets/swan_scaffold.dart';
 import 'package:swansport_data/swansport_data.dart';
 import 'package:swansport_design_system/swansport_design_system.dart';
 
@@ -84,11 +84,15 @@ class _GuardianLinkScreenState extends ConsumerState<GuardianLinkScreen> {
                       color: SwanColors.textSecondary,
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      'Kod tek kullanımlık ve süreli — veren kişiden yeni kod iste',
-                      style: SwanType.caption(
-                        SwanColors.textSecondary,
-                        w: FontWeight.w600,
+                    Flexible(
+                      child: Text(
+                        'Kod tek kullanımlık ve süreli — veren kişiden yeni kod iste',
+                        softWrap: true,
+                        textAlign: TextAlign.center,
+                        style: SwanType.caption(
+                          SwanColors.textSecondary,
+                          w: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],

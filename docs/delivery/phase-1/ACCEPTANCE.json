@@ -77,5 +77,32 @@
     },
     "pilot_readiness": "NOT_READY",
     "phase_2c_readiness": "WAIT"
+  },
+  "ss_p1_003_checkpoint": {
+    "status": "IN_PROGRESS",
+    "migration": "20261225090000_club_training_registration.sql",
+    "environment": "isolated ss002qb Supabase, synthetic accounts, Chrome 1366x768 and 390x844",
+    "membership_model": "trial/academy club training registration separated from federation competition license; verified guardian still required for minors",
+    "sql_smoke": "PASS: academy adult admitted; minor without verified guardian, expired trial and cross-club enrollment rejected; no official license inserted; transaction rolled back",
+    "targeted_tests": {"data": "2/2", "console": "2/2"},
+    "affected_package_regression": {"app": 718, "console": 117, "data": 543, "total_passed": 1378, "total_failed": 0, "pro": "NOT_RUN_THIS_TASK"},
+    "builds": {"console_web_release": "PASS", "app_web_release": "PASS"},
+    "scenarios": {
+      "1_club_setup": {"status": "BLOCKED", "evidence": "Nine-step setup and reopen flow not completed"},
+      "2_bulk_athletes": {"status": "BLOCKED", "evidence": "One of the previously imported 20 athletes enrolled and assigned through UI; all 20 and both clubs not completed"},
+      "3_athlete_types": {"status": "BLOCKED", "evidence": "Academy athlete admitted without federation license; trial, licensed and expired-license UI cases pending"},
+      "4_team_changes": {"status": "BLOCKED", "evidence": "Two memberships in one club passed UI; move, archive and reactivate pending"},
+      "5_coach": {"status": "BLOCKED", "evidence": "Coach invitation and Pro account acceptance pending"},
+      "6_guardian": {"status": "BLOCKED", "evidence": "Console invite HTTP 200; parent App redemption HTTP 204; one child linked, two children and revocation pending"},
+      "7_two_clubs": {"status": "BLOCKED", "evidence": "Earlier CSV overlap between clubs passed; membership isolation and role switch acceptance pending"}
+    },
+    "ui_evidence": [
+      "screenshots/console-club-registration-dialog-1366x768.png",
+      "screenshots/console-club-registration-saved-1366x768.png",
+      "screenshots/app-guardian-redeem-form-390x844.png",
+      "screenshots/console-academy-team-reopen-1366x768.png",
+      "screenshots/console-academy-two-teams-1366x768.png"
+    ],
+    "phase_1b_readiness": "WAIT"
   }
 }

@@ -14,6 +14,10 @@ SS-P1-002 kontrol noktası. Faz 2C entegrasyonu için **hazır değil**. Buradak
 
 `supabase/migrations/0100_identity_membership_gate.sql` içindeki `_c1_require_athlete`, hesapsız sporcu için geçerli branş lisansı, küçükler için doğrulanmış veli bağı ister. Gerçek UI denemesinde CSV sporcusu bu koşuldan HTTP 400 / `P0001` aldı. Ekran artık lisans gereksinimini açıklıyor. Lisans/veli kayıt yolu tamamlanmadan takım atama kabulü verilemez.
 
+SS-P1-003 güncellemesi: Bu paragraf SS-P1-002 anlık durumudur. Yeni `club_training_registrations` kulüp içi **deneme** veya **akademi** branş kaydı taşır. `club_athlete_training_status(athlete, team)` resmî lisans durumunu, kulüp kaydını ve veli ön koşulunu ayrı alanlarla döndürür. Console `AthleteTeamsTab` → `ClubTrainingRegistrationService` üzerinden kayıt açar; `GuardianLinkManagementService.createInvite` mevcut App `/veli-bagla` kod kullanımına bağlanır. `teamRosterAddCommandProvider` aynı kalır. Resmî müsabaka kadrosu federasyon lisans tablosunu denetlemeye devam eder.
+
+**Geri dönüş planı:** Üretime uygulama yapılmadı. İleride bu migration geri alınacaksa önce yeni kayıt oluşturma UI'sı kapatılır, `team_memberships` üzerindeki `c1_team_member_guard` eski `_c1_team_guard` işlevine döndürülür. Mevcut kulüp içi kayıtlar ve bunlara bağlı takım üyelikleri dışa aktarılıp gözden geçirilmeden tablo silinmez; üyelik/geçmiş verileri sessizce kaldırılmaz. Federasyon lisans tablosu ve resmî kadro kuralları migration tarafından değiştirilmedi.
+
 ## Açık entegrasyon sınırları
 
 Antrenör takım yetkisi, veli çocuk seçimi ve önbellek temizliği, etkinlik kimliğiyle yoklama, offline kuyruk, finansal ters kayıt, duyuru hedeflemesi ve dashboard veri kaynakları WP-03–WP-10 gerçek kullanıcı kabullerini bekliyor. Bu modüller için sunum katmanına yeni başarı sözleşmesi tanımlanmadı. [Durum listesi](CHECKPOINT.md) ve [kalan işler](REMAINING_ISSUES.md).

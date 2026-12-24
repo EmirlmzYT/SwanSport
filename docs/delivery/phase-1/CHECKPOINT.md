@@ -34,3 +34,15 @@ Kanıt: [20 satır ilk aktarım](screenshots/console-csv20-result-1366x768.png),
 ## Regresyon
 
 Bu görevde güncel branch üzerinde `flutter test --no-pub test` çalıştırıldı: App **718/718**, Pro **215/215**, Console **117/117**, `swansport_data` **541/541**. Toplam **1591/1591**; başarısız test **0**. Bu sayılar servis/widget testleridir, WP-01–WP-12 gerçek kullanıcı kabulünü tamamlanmış göstermez.
+
+## SS-P1-003 · kulüp içi üyelik kontrol noktası
+
+Durum: **IN_PROGRESS**. `athlete_sport_registrations` federasyon lisans numarası ve bitiş tarihi taşır; `federation_register_license` yalnız yetkili federasyon görevlisine açıktır. `20261225090000_club_training_registration.sql` ileri yönlü migration'ı `club_training_registrations` ekler: deneme ve akademi kaydı kulüp içi antrenman üyeliğidir, resmî lisans oluşturmaz. Takım üyeliği kuralı geçerli resmî lisansı **veya** aktif kulüp içi branş kaydını kabul eder; küçük/yaşı bilinmeyen sporcu için doğrulanmış veli bağı yine zorunludur. Federasyonun resmî kadro sorgularındaki `athlete_sport_registrations` denetimi değiştirilmedi.
+
+İzole `ss002qb` veritabanında migration uygulandı. `tools/club_training_registration_smoke.sql` rollback içinde lisanssız yetişkin akademi sporcusunun takıma alınabildiğini, veli bağı olmayan çocuğun ve bitmiş deneme kaydının reddedildiğini, kulüp dışı kayıt denemesinin reddedildiğini ve resmî lisans satırı oluşturulmadığını doğruladı. Yerel Console release build geçti. Hedefli veri testleri **2/2**, takım widget testleri **2/2**, ilgili analiz temiz.
+
+Gerçek UI: Swan Akademi yöneticisi Console'da CSV ile eklenen sentetik sporcuya futbol akademi kaydı oluşturdu (HTTP 201). Sentetik veliye Console UI'dan davet üretildi (HTTP 200); veli App'teki Veli Bağla ekranında kabul etti (HTTP 204). Yönetici sporcuyu futbol takımına ekledi (HTTP 201); detay yeniden açılınca üyelik korundu. Aynı sporcu basketbol akademi kaydı ve ikinci takım üyeliği aldı (iki HTTP 201). [Branş kaydı](screenshots/console-club-registration-dialog-1366x768.png) · [veli adımı](screenshots/console-club-registration-saved-1366x768.png) · [yeniden açılış](screenshots/console-academy-team-reopen-1366x768.png) · [iki takım](screenshots/console-academy-two-teams-1366x768.png).
+
+Bu kabul tek sentetik sporcu ve Swan Akademi içindir. 20 sporcunun üyeliği, Nova Spor, kurulum sihirbazı, antrenör ve iki çocuklu veli akışları henüz tamamlanmadı. Pilot ve Faz 1B kararı: **bekle**.
+
+SS-P1-003 etkilenen paket regresyonu: `flutter test --no-pub test` App **718/718**, Console **117/117**, `swansport_data` **543/543**; toplam **1378/1378**. Pro bu görev diliminde yeniden koşulmadı. Bu sayı SQL smoke ve gerçek UI kabulünden ayrıdır.

@@ -24,6 +24,16 @@ void main() {
             const ClubRef(id: 'club-1', name: 'Kulüp', role: 'club_admin')),
         teamsProvider.overrideWith(
             (_) async => const [TeamRow(id: 'team-1', name: 'A Takım')]),
+        clubTrainingStatusProvider(('athlete-1', 'team-1')).overrideWith(
+          (_) async => const ClubTrainingStatus(
+            sportCode: 'futbol',
+            licenseStatus: 'none',
+            guardianRequired: false,
+            guardianLinked: true,
+            clubRegistrationActive: true,
+            membershipKind: 'academy',
+          ),
+        ),
         teamRosterProvider('team-1').overrideWith((_) async => member
             ? const [
                 (
@@ -52,14 +62,14 @@ void main() {
       ),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Üye değil'), findsOneWidget);
+    expect(find.textContaining('Üye değil'), findsOneWidget);
     await tester.tap(find.text('Takıma ekle'));
     await tester.pumpAndSettle();
     expect(addCalls, 1);
-    expect(find.text('Takım üyesi'), findsOneWidget);
+    expect(find.textContaining('Takım üyesi'), findsOneWidget);
     await tester.tap(find.text('Çıkar'));
     await tester.pumpAndSettle();
     expect(removeCalls, 1);
-    expect(find.text('Üye değil'), findsOneWidget);
+    expect(find.textContaining('Üye değil'), findsOneWidget);
   });
 }

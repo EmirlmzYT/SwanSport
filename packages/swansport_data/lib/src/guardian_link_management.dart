@@ -119,6 +119,12 @@ class GuardianLinkManagementService {
 
   final SupabaseClient _client;
 
+  /// Creates a short-lived code for the guardian to redeem in App.
+  Future<String> createInvite(String athleteId) => _client.rpc<String>(
+        'create_guardian_invite',
+        params: {'p_athlete': athleteId},
+      );
+
   Future<ClubGuardianLinkOverview> overview(String clubId) async {
     final result = await _client.rpc<dynamic>(
       'club_guardian_link_overview',
@@ -138,6 +144,11 @@ class GuardianLinkManagementService {
 final guardianLinkManagementServiceProvider =
     Provider<GuardianLinkManagementService>((ref) {
   return GuardianLinkManagementService(ref.watch(supabaseClientProvider));
+});
+
+final guardianInviteCreateCommandProvider =
+    Provider<Future<String> Function(String athleteId)>((ref) {
+  return ref.watch(guardianLinkManagementServiceProvider).createInvite;
 });
 
 final clubGuardianLinkOverviewProvider =

@@ -17,3 +17,16 @@ Bu maddeler test edilmeden pilot kullanımı ve Faz 2 geçişi onaylanmamalı.
 - **WP-01:** Rol rehberi ilerlemesi kaydediliyor; dokuz adımlı boş kulüp kurulumu ve gerçek kullanıcı kabulü açık.
 - **WP-11:** Pages SPA fallback ve üç web release derlemesi geçti; Pro Android release geçti. App Android release yerel `google-services.json` eksikliğinde durdu. Gerekli Android yapılandırması güvenli yerel/CI kaynağından sağlanıp yeniden derlenmeli.
 - **WP-03–WP-10 ve WP-12:** Gerçek antrenör/veli/finans hesaplarıyla yetki ve uçtan uca akışlar henüz doğrulanmadı. Önceki servis testleri bu kabullerin yerine geçmez.
+
+## SS-P1-003 güncellemesi
+
+Branş lisansı engeli, resmî müsabaka lisansından ayrı kulüp içi deneme/akademi kaydıyla çözüldü. Swan Akademi'de bir CSV sporcusunun veli bağlantısı ve iki takım üyeliği UI üzerinden doğrulandı. Aşağıdakiler hâlâ açık:
+
+1. Boş kulüp için dokuz adımın tamamı ve kapat/aç devam kabulü.
+2. 20 CSV sporcusuna gerekli üyelik/veli bilgilerini tamamlama, Nova Spor takım kadroları, deneme/lisanslı/süresi bitmiş örnekleri.
+3. Takım taşıma, toplu atama, arşivleme/geri alma ve geçmiş koruma.
+4. Gerçek antrenör daveti, Pro hesabıyla takım sınırı ve atama kaldırma.
+5. Sentetik velinin iki çocuğu, çocuk değiştirme ve bağlantı iptali sonrası önbellek temizliği.
+6. İki kulüpte aynı isim ve rol/kulüp geçişi izolasyon kabulü.
+
+`tools/club_training_registration_smoke.sql` yalnızca sentetik izole veritabanına yöneliktir. Migration üretim ortamına uygulanmadı.
