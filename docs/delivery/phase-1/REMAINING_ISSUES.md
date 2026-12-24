@@ -42,3 +42,5 @@ Bir sporcunun mevcut pasif/aktif geçişinde takım, yoklama ve fatura geçmişi
 Yeni akademi kulübünde iki branş ve iki takım gerçek App UI üzerinden oluşturuldu ve yeniden girişte görüldü. Bunlar henüz tek bir dokuz adımlı kurulum sihirbazına bağlanmadı; ilerleme duraklatma/sürdürme, antrenör, sporcu, antrenman, aidat ve özet adımları açık.
 
 Yeni kulübe 20 sentetik sporcu gerçek Console CSV akışından aktarıldı ve aynı dosya tekrarında 20 kayıt atlandı. Toplu takım ataması 20/20 için doğrulanmış veli bağlantısı bekledi ve güvenli biçimde 0 yeni üyelik oluşturdu. Gerçek davet/kabul akışıyla veli bağları ve branş kayıtları tamamlanıp 20 sporcunun iki takıma dağıtılması açık.
+
+Yeni akademide bir sporcu gerçek veli daveti/kabulü, iki kulüp içi branş kaydı ve iki takım üyeliğiyle tamamlandı. Güncel toplu atamada 1 mevcut üye, 19 veli bağlantısı bekleyen var. Kalan 19 kişinin doğrulanmış veli bağlantısı ve branş kayıtları gerçek akıştan tamamlanmalı; sahte yaş veya otomatik kabul kullanılmamalı.

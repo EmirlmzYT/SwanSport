@@ -48,6 +48,8 @@ Sentetik akademi kulübü gerçek App arayüzünden oluşturuldu; iki branş ve 
 
 Yeni akademiye 20 sentetik sporcu Console UI üzerinden aktarıldı; tekrar aktarımda 20 kayıt mevcut olarak atlandı. 20 kişiyle toplu takım denemesi doğrulanmış veli bağı eksikliği nedeniyle 0 yeni üyelik üretti. [Kanıt ve sonraki işler](CHECKPOINT.md).
 
+Bu 20 kişiden biri gerçek Console branş kaydı ve veli daveti, App veli kabulü ile iki takıma alındı. Güncel toplu sonuç 1 mevcut üye ve 19 veli bağlantısı bekleyen sporcu gösteriyor; başarıyla dağıtılmış 20 kişi olarak raporlanmıyor.
+
 ## SS-P1-003 devamı
 
 Kulüp içi deneme/akademi branş kaydı, federasyon lisansından ayrı bir veri yoluna alındı. [Migration ve geri dönüş notu](UI_INTEGRATION_CONTRACT.md), [gerçek UI kanıtı](gallery/index.html), [senaryo durumları](ACCEPTANCE.json) ve [açık işler](CHECKPOINT.md). Swan Akademi'de bir sentetik akademi sporcusu, doğrulanmış sentetik veli bağlantısından sonra iki takıma gerçek UI üzerinden eklendi; resmî lisans verilmedi. Bu tekil kabul yedi senaryonun tamamlandığı anlamına gelmez. **Faz 1B'ye geçiş beklemede.**

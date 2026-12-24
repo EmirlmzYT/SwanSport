@@ -6,8 +6,10 @@ const user = JSON.parse(readFileSync(resolve('build/phase-1/local-users.json'), 
 const evidence = resolve('docs/delivery/phase-1/screenshots');
 const formOnly = process.argv.includes('--form-only');
 const academy = process.argv.includes('--academy');
-const production = formOnly || academy;
-const code = production ? null : readFileSync(resolve('build/phase-1/guardian-invite-ss003.txt'), 'utf8').trim();
+const productionRedeem = process.argv.includes('--production-redeem');
+const production = formOnly || academy || productionRedeem;
+const code = academy ? null : readFileSync(resolve('build/phase-1/guardian-invite-ss003.txt'), 'utf8').trim();
+const manager = process.argv.includes('--manager');
 const appOrigin = production ? 'http://127.0.0.1:60446' : 'http://127.0.0.1:60430';
 
 /** Redeems a synthetic guardian invitation through the App UI. */
@@ -45,9 +47,9 @@ async function main() {
     await page.waitForTimeout(3500);
     if (production) await page.screenshot({ path: resolve('build/phase-1/app-after-login-open.png') });
     await page.mouse.click(170, production ? 367 : 295);
-    await page.keyboard.insertText(user.parentEmail);
+    await page.keyboard.insertText(manager ? user.managerEmail : user.parentEmail);
     await page.mouse.click(170, production ? 455 : 382);
-    await page.keyboard.insertText(user.parentPassword);
+    await page.keyboard.insertText(manager ? user.managerPassword : user.parentPassword);
     await page.mouse.click(185, production ? 526 : 457);
     await page.waitForTimeout(9000);
     if (!auth.includes(200)) throw Error(`Parent login failed: ${auth}`);
@@ -81,7 +83,7 @@ async function main() {
     }
     await page.goto(`${appOrigin}/#/veli-bagla`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(12000);
-    await page.screenshot({ path: resolve(evidence, 'app-guardian-redeem-form-390x844.png') });
+    await page.screenshot({ path: resolve(evidence, productionRedeem ? 'app-ss003-guardian-redeem-form-390x844.png' : 'app-guardian-redeem-form-390x844.png') });
     if (formOnly) {
       console.log(JSON.stringify({ parentLogin: true, formRoute: page.url() }));
       return;
@@ -95,7 +97,7 @@ async function main() {
     }
     await page.goto(`${appOrigin}/#/akis`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(5000);
-    await page.screenshot({ path: resolve(evidence, 'app-guardian-after-link-390x844.png') });
+    await page.screenshot({ path: resolve(evidence, productionRedeem ? 'app-ss003-guardian-after-link-390x844.png' : 'app-guardian-after-link-390x844.png') });
     console.log(JSON.stringify({ parentLogin: true, redeemStatuses: redeem }));
   } finally {
     await browser.close();

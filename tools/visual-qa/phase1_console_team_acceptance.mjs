@@ -8,6 +8,7 @@ const enroll = process.argv.includes('--enroll');
 const invite = process.argv.includes('--invite');
 const assign = process.argv.includes('--assign');
 const second = process.argv.includes('--second');
+const academyOwner = process.argv.includes('--academy-owner');
 
 /** Opens an imported athlete's team tab in the real Console build. */
 async function main() {
@@ -43,22 +44,23 @@ async function main() {
     await page.locator('flt-glass-pane').waitFor({ state: 'attached', timeout: 120000 });
     await page.waitForTimeout(3000);
     await page.mouse.click(996, 321);
-    await page.keyboard.insertText(user.managerEmail);
+    await page.keyboard.insertText(academyOwner ? user.parentEmail : user.managerEmail);
     await page.mouse.click(998, 377);
-    await page.keyboard.insertText(user.managerPassword);
+    await page.keyboard.insertText(academyOwner ? user.parentPassword : user.managerPassword);
     await page.mouse.click(998, 441);
     await page.waitForTimeout(7000);
     if (!statuses.includes(200)) throw Error('Synthetic manager login failed');
     await page.mouse.click(75, 560);
     await page.waitForTimeout(3000);
     if (!page.url().endsWith('/sporcular')) throw Error('Roster did not open');
-    await page.screenshot({ path: resolve(evidence, 'console-team-roster-1366x768.png') });
+    await page.screenshot({ path: resolve(academyOwner ? 'build/phase-1/ss003-team-roster.png' : 'docs/delivery/phase-1/screenshots/console-team-roster-1366x768.png') });
     await page.mouse.click(330, 285);
     await page.waitForTimeout(1500);
-    await page.screenshot({ path: resolve(evidence, 'console-team-detail-1366x768.png') });
+    await page.screenshot({ path: resolve(academyOwner ? 'build/phase-1/ss003-team-detail.png' : 'docs/delivery/phase-1/screenshots/console-team-detail-1366x768.png') });
     await page.mouse.click(1039, 344);
     await page.waitForTimeout(1600);
-    await page.screenshot({ path: resolve(evidence, 'console-ss003-team-before-1366x768.png') });
+    await page.screenshot({ path: resolve(academyOwner ? 'build/phase-1/ss003-team-tab.png' : 'docs/delivery/phase-1/screenshots/console-ss003-team-before-1366x768.png') });
+    if (process.argv.includes('--inspect')) return;
     if (second) {
       await page.mouse.click(1272, 480);
       await page.waitForTimeout(550);
@@ -72,14 +74,14 @@ async function main() {
       if (!teamWriteStatuses.some(status => status >= 200 && status < 300)) {
         throw Error(`Second team assignment failed: ${JSON.stringify({ teamWriteStatuses, teamFailures })}`);
       }
-      await page.screenshot({ path: resolve(evidence, 'console-academy-two-teams-1366x768.png') });
+      await page.screenshot({ path: resolve(evidence, academyOwner ? 'console-ss003-athlete-two-teams-1366x768.png' : 'console-academy-two-teams-1366x768.png') });
       console.log(JSON.stringify({ login: true, secondSport: registrationStatuses, secondTeam: teamWriteStatuses }));
       return;
     }
     if (assign) {
       await page.mouse.click(1272, 415);
       await page.waitForTimeout(1400);
-      await page.screenshot({ path: resolve(evidence, 'console-academy-team-assigned-1366x768.png') });
+      await page.screenshot({ path: resolve(evidence, academyOwner ? 'console-ss003-team-assigned-1366x768.png' : 'console-academy-team-assigned-1366x768.png') });
       if (!teamWriteStatuses.some(status => status >= 200 && status < 300)) {
         throw Error(`Team assignment failed: ${JSON.stringify({ teamWriteStatuses, teamFailures })}`);
       }
@@ -89,7 +91,7 @@ async function main() {
       await page.waitForTimeout(700);
       await page.mouse.click(1039, 344);
       await page.waitForTimeout(1000);
-      await page.screenshot({ path: resolve(evidence, 'console-academy-team-reopen-1366x768.png') });
+      await page.screenshot({ path: resolve(evidence, academyOwner ? 'console-ss003-team-reopen-1366x768.png' : 'console-academy-team-reopen-1366x768.png') });
       console.log(JSON.stringify({ login: true, teamWriteStatuses, reopened: true }));
       return;
     }
@@ -103,10 +105,10 @@ async function main() {
     await page.mouse.click(1272, 415);
     await page.waitForTimeout(1100);
     if (enroll) {
-      await page.screenshot({ path: resolve(evidence, 'console-club-registration-dialog-1366x768.png') });
+      await page.screenshot({ path: resolve(evidence, academyOwner ? 'console-ss003-registration-dialog-1366x768.png' : 'console-club-registration-dialog-1366x768.png') });
       await page.mouse.click(837, 471);
       await page.waitForTimeout(1800);
-      await page.screenshot({ path: resolve(evidence, 'console-club-registration-saved-1366x768.png') });
+      await page.screenshot({ path: resolve(evidence, academyOwner ? 'console-ss003-registration-saved-1366x768.png' : 'console-club-registration-saved-1366x768.png') });
       if (!registrationStatuses.some(status => status >= 200 && status < 300)) {
         throw Error(`Club training registration failed: ${registrationStatuses}`);
       }
