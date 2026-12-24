@@ -21,12 +21,33 @@ class BulkClubOperationsDialog extends ConsumerStatefulWidget {
 
 class _BulkClubOperationsDialogState
     extends ConsumerState<BulkClubOperationsDialog> {
+  late final Future<Map<String, Map<String, dynamic>>> athleteNames;
   String action = 'invite';
   String? team, source;
   bool busy = false;
   final results = <String, String>{};
   final codes = <String, String>{};
   final failed = <String>{};
+
+  @override
+  void initState() {
+    super.initState();
+    athleteNames = _loadAthleteNames();
+  }
+
+  /// Loads only selected rows from this club for unambiguous result labels.
+  Future<Map<String, Map<String, dynamic>>> _loadAthleteNames() async {
+    final rows = await ref
+        .read(supabaseClientProvider)
+        .from('athletes')
+        .select('id, first_name, last_name, position, import_reference')
+        .eq('club_id', widget.clubId)
+        .inFilter('id', widget.ids.toList());
+    return {
+      for (final row in rows) row['id'] as String: row,
+    };
+  }
+
   bool get sameScope =>
       ref.read(activeClubProvider).valueOrNull?.id == widget.clubId &&
       ref.read(activeClubProvider).valueOrNull?.role == 'club_admin' &&
@@ -43,8 +64,9 @@ class _BulkClubOperationsDialogState
         final guardians = ref.read(guardianLinkManagementServiceProvider);
         if (action == 'invite' || action == 'renew' || action == 'cancel') {
           final overview = await guardians.overview(widget.clubId);
-          if (!overview.athletes.any((a) => a.id == id))
+          if (!overview.athletes.any((a) => a.id == id)) {
             throw StateError('Sporcu kulüpte bulunamadı');
+          }
           final invitations =
               overview.pendingInvites.where((i) => i.athleteId == id).toList();
           if (action == 'invite' && invitations.any((i) => !i.isExpired)) {
@@ -119,6 +141,20 @@ class _BulkClubOperationsDialogState
   @override
   Widget build(BuildContext context) {
     final teams = ref.watch(teamsProvider).valueOrNull ?? const <TeamRow>[];
+    final overview = ref.watch(clubGuardianLinkOverviewProvider).valueOrNull;
+    final athletes = {
+      for (final athlete in overview?.athletes ?? const <ClubGuardianAthlete>[])
+        athlete.id: athlete,
+    };
+    String athleteDetail(String id) {
+      final athlete = athletes[id];
+      if (athlete == null) return 'Kulüp kaydı kontrol ediliyor';
+      final guardian = athlete.guardianCount == 0
+          ? 'Veli bağlantısı yok'
+          : '${athlete.guardianCount} veli bağlantısı';
+      return '${athlete.status} · $guardian';
+    }
+
     return PopScope(
         canPop: !busy,
         child: AlertDialog(
@@ -183,20 +219,42 @@ class _BulkClubOperationsDialogState
                       onChanged:
                           busy ? null : (v) => setState(() => source = v)),
                 Expanded(
-                    child: ListView(children: [
-                  for (final entry in results.entries)
-                    ListTile(
-                        title: Text(entry.key),
-                        subtitle: Text(entry.value),
-                        trailing: codes.containsKey(entry.key)
-                            ? IconButton(
-                                tooltip: 'Davet metnini kopyala',
-                                icon: const Icon(Icons.copy),
-                                onPressed: () => Clipboard.setData(ClipboardData(
-                                    text:
-                                        'SwanSport App > Veli Bağla ekranında kişisel davet kodunu kullan: ${codes[entry.key]}')))
-                            : null)
-                ])),
+                    child: FutureBuilder<Map<String, Map<String, dynamic>>>(
+                        future: athleteNames,
+                        builder: (context, snapshot) {
+                          if (snapshot.hasError) {
+                            return const Center(
+                                child: Text('Sporcu adları yüklenemedi.'));
+                          }
+                          if (!snapshot.hasData) {
+                            return const Center(
+                                child: CircularProgressIndicator());
+                          }
+                          final names = snapshot.data!;
+                          return ListView(children: [
+                            for (final id in widget.ids)
+                              ListTile(
+                                  title: Text(
+                                      '${names[id]?['first_name'] ?? ''} ${names[id]?['last_name'] ?? ''}'
+                                              .trim()
+                                              .isNotEmpty
+                                          ? '${names[id]?['first_name'] ?? ''} ${names[id]?['last_name'] ?? ''}'
+                                              .trim()
+                                          : 'Sporcu adı eksik'),
+                                  subtitle: Text(
+                                      '${names[id]?['import_reference'] ?? 'Referans belirtilmedi'} · ${names[id]?['position'] ?? 'Mevki belirtilmedi'} · ${athleteDetail(id)}\n${results[id] ?? 'İşlem bekliyor'}'),
+                                  isThreeLine: true,
+                                  trailing: codes.containsKey(id)
+                                      ? IconButton(
+                                          tooltip: 'Davet metnini kopyala',
+                                          icon: const Icon(Icons.copy),
+                                          onPressed: () => Clipboard.setData(
+                                              ClipboardData(
+                                                  text:
+                                                      'SwanSport App > Veli Bağla ekranında kişisel davet kodunu kullan: ${codes[id]}')))
+                                      : null)
+                          ]);
+                        })),
               ])),
           actions: [
             TextButton(

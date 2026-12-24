@@ -45,6 +45,13 @@ async function main() {
     if (process.argv.includes('--inspect')) return;
     await page.mouse.click(1180, 101);
     await page.waitForTimeout(900);
+    if (process.argv.includes('--label-check')) {
+      await page.mouse.click(420, 155);
+      await page.waitForTimeout(1800);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-bulk-athlete-labels.png') });
+      console.log(JSON.stringify({ auth, route: page.url(), dialog: 'bulk athlete labels' }));
+      return;
+    }
     if (inviteTest) {
       await page.mouse.click(420, 155);
       await page.waitForTimeout(1000);

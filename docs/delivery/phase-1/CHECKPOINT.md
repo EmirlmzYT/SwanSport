@@ -20,6 +20,8 @@ Başlangıç: `c631bce079bfd4a0e21f6c3230adbacd6174883a`, mevcut `codex/swanspor
 
 SS-P1-005 Chrome kabulü izole SS003 akademisinde çalıştırıldı. App kurulum adımı 1'den 2'ye geçti ve tarayıcı yenilemesinden sonra ayarlardan yeniden açıldığında 2. adım göründü. Console üzerinden 20 sentetik sporcuya toplu davet oluşturuldu ve SQL sayımı 20 farklı sporcu için 20 bekleyen davet gösterdi. Veli kabulü bu turda çalıştırılmadı. App ve Console web release derlemeleri yerel çalışma ağacında geçti. Console toplu atama regresyon testi 1/1 geçti.
 
+SS-P1-005 devam aşaması 1: Console toplu davet penceresi seçili sporcuları gerçek ad soyad, kulüp CSV referansı, mevki ve veli bağlantı sayısıyla gösteriyor. Aynı adı taşıyan iki `Ada Yalın` referanslarıyla ayrılıyor; UUID görünmüyor. İzole SS003 yöneticisiyle gerçek Chrome 1366×768 oturumu açıldı, 20 seçim ve pencere gözle doğrulandı: [ekran kanıtı](screenshots/console-ss005-bulk-athlete-labels-1366x768.png). Hedefli `flutter analyze --no-pub lib/features/athletes/bulk_club_operations_dialog.dart` temiz; Console web release build geçti. Veli kabulü ve kalan kabul aşamaları bu kontrol noktasına dahil değildir.
+
 Başlangıç: `codex/swansport-faz-1` @ `0e032868d1755d7bd3a3249cfe41e32fa01980dd`.
 
 Durumlar yalnız SS-P1-002 kapsamında yapılan işleme göre tutulur. Önceki iki satırlık CSV kabulü yeni 20 sporcu kabulü sayılmaz.
