@@ -43,7 +43,15 @@ async function main() {
     if (!page.url().endsWith('/sporcular')) throw Error(`Roster did not open: ${page.url()}`);
     await page.screenshot({ path: resolve('build/phase-1/bulk-roster-before.png') });
     if (process.argv.includes('--inspect')) return;
-    if (process.argv.includes('--select-first-ten')) {
+    if (process.argv.includes('--select-aras')) {
+      await page.mouse.click(282, 280);
+    } else if (process.argv.includes('--select-last-ten')) {
+      await page.mouse.click(1180, 101);
+      await page.waitForTimeout(400);
+      for (let index = 0; index < 10; index++) {
+        await page.mouse.click(282, 240 + index * 43);
+      }
+    } else if (process.argv.includes('--select-first-ten')) {
       await page.mouse.click(282, 194);
       await page.waitForTimeout(900);
       await page.screenshot({ path: resolve('build/phase-1/ss005-first-selected.png') });
@@ -55,9 +63,30 @@ async function main() {
       await page.mouse.click(1180, 101);
     }
     await page.waitForTimeout(900);
-    if (process.argv.includes('--select-first-ten')) {
+    if (process.argv.includes('--select-first-ten') || process.argv.includes('--select-last-ten')) {
       await page.screenshot({ path: resolve('build/phase-1/ss005-first-ten-selected.png') });
       if (process.argv.includes('--selection-only')) return;
+    }
+    if (process.argv.includes('--team-add') || process.argv.includes('--team-remove')) {
+      const writes = [];
+      page.on('response', response => {
+        if (response.url().endsWith('/rpc/manage_training_team')) writes.push(response.status());
+      });
+      await page.mouse.click(420, 155);
+      await page.waitForTimeout(700);
+      await page.mouse.click(680, 182);
+      await page.waitForTimeout(400);
+      await page.mouse.click(470, process.argv.includes('--team-remove') ? 470 : 423);
+      await page.waitForTimeout(500);
+      await page.mouse.click(680, 223);
+      await page.waitForTimeout(300);
+      await page.mouse.click(470, process.argv.includes('--basketball') ? 270 : 222);
+      await page.mouse.click(942, 654);
+      await page.waitForTimeout(25000);
+      await page.screenshot({ path: resolve('build/phase-1/ss005-team-add-results.png') });
+      console.log(JSON.stringify({ selected: process.argv.includes('--select-last-ten') ? 'last-ten' : 'first-ten',
+        writes: writes.length, statuses: [...new Set(writes)] }));
+      return;
     }
     if (process.argv.includes('--label-check')) {
       await page.mouse.click(420, 155);
