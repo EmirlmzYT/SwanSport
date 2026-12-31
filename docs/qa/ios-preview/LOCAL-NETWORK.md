@@ -9,3 +9,5 @@ The optional `-EnableLan` switch creates a Windows firewall rule for the API on 
 Remove the rules from an administrator PowerShell with `tools/ios-qa/Set-SwanSportQAFirewall.ps1 -Action Disable`. The stop script also accepts `-RemoveLan` to remove the rules and stop only the existing SS002QB containers. Persistent volumes remain intact.
 
 The QA app uses a local networking allowance in its own Info.plist. Production settings remain unchanged. HTTP traffic on a trusted LAN is unencrypted, so use this preview only on a trusted network.
+
+The host-side gateway check succeeded during the build delivery. Windows reported the Wi-Fi profile as Public. Mark the network Private only if it is trusted, then run the start script with `-EnableLan`. This enables the scoped rules and blocks the administration ports on Wi-Fi.
