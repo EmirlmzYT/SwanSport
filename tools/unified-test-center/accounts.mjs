@@ -20,7 +20,7 @@ export function importExisting() {
   const old = read(resolve(root,'build/phase-1/local-users.json'));
   const selected = [
     ['ADMIN-01',qa.admin],
-    ['CLUB-01',{email:old.managerEmail,password:old.managerPassword}],
+    ['CLUB-01',{email:old.parentEmail,password:old.parentPassword}],
     ['CLUB-02',{email:old.novaManagerEmail,password:old.novaManagerPassword}],
     ['COACH-02',qa.coachBasketball],['PARENT-01',qa.parentA],['PARENT-02',qa.parentB],['PARENT-03',qa.parentC],
     ['ACCOUNTANT-01',{email:old.accountantEmail,password:old.accountantPassword}],
@@ -53,7 +53,8 @@ export function roleReady(id, p) {
   if (!p) return false;
   const active = p.memberships.filter(m=>m.status==='active');
   if (id==='ADMIN-01') return p.admin;
-  if (id.startsWith('CLUB-')) return active.some(m=>m.role==='club_admin');
+  if (id==='CLUB-01') return active.some(m=>m.role==='club_admin' && m.club==='SS003 Test Akademisi');
+  if (id==='CLUB-02') return active.some(m=>m.role==='club_admin' && m.club!=='SS003 Test Akademisi');
   const today=new Date(Date.now()+3*60*60*1000).toISOString().slice(0,10);
   const valid=c=>c.status==='approved' && (!c.expires || c.expires>=today);
   if (id.startsWith('COACH-')) return active.some(m=>m.role==='coach' && m.level===Number(id.slice(-2))) &&

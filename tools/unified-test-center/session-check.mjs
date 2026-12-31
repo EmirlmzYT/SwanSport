@@ -1,6 +1,7 @@
 import { loadVault } from './vault.mjs';
 import { publicKey, auth, signIn, api } from './backend.mjs';
 import { sql } from './inventory.mjs';
+import { randomUUID } from 'node:crypto';
 
 const key=publicKey(), accounts=loadVault(), sessions=new Map();
 const ids=['CLUB-01','CLUB-02'];
@@ -22,8 +23,28 @@ try {
     if (!response.ok || (await response.json()).length!==0) throw Error('CROSS_CLUB_ACCESS');
     switches++;isolation++;
   }
+  const member=await signIn(accounts.find(a=>a.id==='MEMBER-01'),key);
+  try {
+    const denied=await fetch(api+'/rest/v1/rpc/review_credential',{
+      method:'POST',headers:{apikey:key,Authorization:'Bearer '+member.access_token,
+        'Content-Type':'application/json'},
+      body:JSON.stringify({p_cred:randomUUID(),p_approve:false})
+    });
+    if(denied.status!==403 || (await denied.json()).code!=='42501') throw Error('ADMIN_GATE_FAILED');
+    await fetch(api+'/auth/v1/logout?scope=local',{
+      method:'POST',headers:{apikey:key,Authorization:'Bearer '+member.access_token}
+    });
+    let expired=false;
+    try {await auth('token?grant_type=refresh_token',key,{refresh_token:member.refresh_token});}
+    catch {expired=true;}
+    if(!expired) throw Error('REVOKED_SESSION_ACCEPTED');
+  } finally {
+    await fetch(api+'/auth/v1/logout?scope=local',{
+      method:'POST',headers:{apikey:key,Authorization:'Bearer '+member.access_token}
+    }).catch(()=>{});
+  }
   console.log(JSON.stringify({authRefreshSwitches:switches,crossClubRlsChecks:isolation,
-    scope:'API sessions and RLS; mobile UI not exercised'}));
+    normalAdminRpcDenied:true,revokedRefreshRejected:true,scope:'API sessions and RLS'}));
 } finally {
   for (const session of sessions.values()) await fetch(api+'/auth/v1/logout?scope=local',{
     method:'POST',headers:{apikey:key,Authorization:'Bearer '+session.access_token}

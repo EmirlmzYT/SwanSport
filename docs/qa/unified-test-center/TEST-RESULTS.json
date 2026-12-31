@@ -1,0 +1,165 @@
+{
+  "task": "SS-QA-002",
+  "tests": [
+    {
+      "id": 1,
+      "name": "Tek tıkla açılış",
+      "status": "PASS"
+    },
+    {
+      "id": 2,
+      "name": "ss002qb bağlantısı",
+      "status": "PASS"
+    },
+    {
+      "id": 3,
+      "name": "SS003 erişimi",
+      "status": "PASS"
+    },
+    {
+      "id": 4,
+      "name": "20 sporcu",
+      "status": "PASS"
+    },
+    {
+      "id": 5,
+      "name": "Basketbol kadrosu",
+      "status": "PASS"
+    },
+    {
+      "id": 6,
+      "name": "Futbol kadrosu",
+      "status": "PASS"
+    },
+    {
+      "id": 7,
+      "name": "Veli bağlantıları",
+      "status": "PASS"
+    },
+    {
+      "id": 8,
+      "name": "Başvuru korunması",
+      "status": "PASS"
+    },
+    {
+      "id": 9,
+      "name": "Rol envanteri",
+      "status": "PASS"
+    },
+    {
+      "id": 10,
+      "name": "Gerçek Auth",
+      "status": "PASS"
+    },
+    {
+      "id": 11,
+      "name": "İki oturum",
+      "status": "PASS"
+    },
+    {
+      "id": 12,
+      "name": "Altı oturum",
+      "status": "PASS"
+    },
+    {
+      "id": 13,
+      "name": "Bağımsız çıkış",
+      "status": "PASS"
+    },
+    {
+      "id": 14,
+      "name": "Yönetici onay paneli",
+      "status": "PASS"
+    },
+    {
+      "id": 15,
+      "name": "Normal hesap engeli",
+      "status": "PASS"
+    },
+    {
+      "id": 16,
+      "name": "Mobil seçici",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 17,
+      "name": "Mobil geçiş",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 18,
+      "name": "Eski veri izolasyonu",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 19,
+      "name": "Yeniden açılış",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 20,
+      "name": "Süresi dolan oturum",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 21,
+      "name": "Hesap kaldırma",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 22,
+      "name": "Origin ayrımı",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 23,
+      "name": "QR",
+      "status": "BLOCKED"
+    },
+    {
+      "id": 24,
+      "name": "Senaryo başlatma",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 25,
+      "name": "Mükerrer kayıt",
+      "status": "PARTIAL"
+    },
+    {
+      "id": 26,
+      "name": "App build",
+      "status": "PASS"
+    },
+    {
+      "id": 27,
+      "name": "Pro ve Console",
+      "status": "PASS"
+    },
+    {
+      "id": 28,
+      "name": "iOS IPA",
+      "status": "PASS"
+    },
+    {
+      "id": 29,
+      "name": "Production ayrımı",
+      "status": "PASS"
+    },
+    {
+      "id": 30,
+      "name": "Final bütünlük",
+      "status": "PASS"
+    }
+  ],
+  "regression": {
+    "app": 726,
+    "pro": 215,
+    "console": 119
+  },
+  "authRefreshChecks": 20,
+  "crossClubRlsChecks": 20,
+  "independentDesktopSessions": 6,
+  "physicalIphone": "NOT_RUN",
+  "note": "Mobil kontroller tarayıcı, depolama veya API düzeyinde. Senaryo 08 açılışı doğrulandı. iOS için doğrulanan ilk artifact 52886166041."
+}

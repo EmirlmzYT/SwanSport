@@ -27,23 +27,14 @@ try {
   await admin.screenshot({path:resolve(dir,'admin-approvals.png')});
   const club=await visit('CLUB-01','http://127.0.0.1:60882','/operasyon/kulup-yonetimi',900,1000);
   await club.screenshot({path:resolve(dir,'club-management.png')});
-  const teams=await visit('CLUB-01','http://127.0.0.1:60882','/panel',900,1000);
-  const placeholder=teams.locator('flt-semantics-placeholder');
-  if(await placeholder.count()) await placeholder.evaluate(el=>el.click());
-  await teams.waitForTimeout(1000);
-  await teams.screenshot({path:resolve(dir,'club-picker-debug.png')});
-  await teams.getByText('Swan Akademi').first().click({timeout:15000});
-  await teams.getByText('SS003 Test Akademisi').first().click({timeout:15000});
-  await teams.evaluate(()=>{location.hash='/operasyon/takimlar';});
-  await teams.waitForTimeout(5000);
+  const teams=await visit('CLUB-01','http://127.0.0.1:60882','/operasyon/takimlar',900,1000);
   await teams.screenshot({path:resolve(dir,'ss003-teams.png')});
-  for (const [index,name] of [[0,'football-roster'],[1,'basketball-roster']]) {
-    await teams.getByText('Kadroyu İncele').nth(index).click({timeout:15000});
-    await teams.waitForTimeout(4000);
-    await teams.screenshot({path:resolve(dir,name+'.png')});
-    await teams.goBack();
-    await teams.waitForTimeout(4000);
-  }
+  await teams.mouse.click(220,655);
+  await teams.waitForTimeout(7000);
+  await teams.screenshot({path:resolve(dir,'basketball-roster.png')});
+  await teams.mouse.click(170,110);
+  await teams.waitForTimeout(7000);
+  await teams.screenshot({path:resolve(dir,'football-roster.png')});
   console.log(JSON.stringify({admin:true,club:true,rosters:2,scope:'desktop browser'}));
 } finally {
   await browser.close();

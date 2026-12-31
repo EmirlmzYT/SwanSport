@@ -23,7 +23,7 @@ try {
   const state=await (await fetch(origin+'/api/state')).json();
   token=state.token;
   if (state.sessions.length) throw Error('EXISTING_SESSIONS');
-  const redact={style:'#cards strong, #cards .avatar { filter: blur(8px) !important; }'};
+  const redact={style:'#cards strong, #cards .avatar { visibility:hidden !important; }'};
   await page.screenshot({path:resolve(dir,'center.png'),...redact});
   await page.selectOption('#filter',{label:'Antrenör'});
   await page.locator('#cards').scrollIntoViewIfNeeded();
