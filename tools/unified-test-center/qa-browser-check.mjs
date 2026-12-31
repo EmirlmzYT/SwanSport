@@ -108,18 +108,19 @@ try {
   await page.waitForTimeout(3000);await semantics();
   stage='repeated_switches';
   await page.waitForTimeout(3000);await semantics();
-  let switches=2;
+  let switches=1;
   const count=Number(process.env.QA_MOBILE_SWITCH_COUNT||2);
   for (;switches<count;switches++) {
-    const next=switches%2===0?'03':'01';
+    const next=switches%2===1?'03':'01';
     const y=next==='03'?325:253;
     await page.mouse.move(55,120);await page.mouse.down();
     await page.waitForTimeout(850);await page.mouse.up();
     await page.getByText('QA Test Merkezi').waitFor({timeout:15000});
-    await page.mouse.click(150,y);
+    await page.waitForTimeout(800);
+    await page.touchscreen.tap(150,y);
     await authenticated(next);
-    await page.evaluate(()=>{location.hash='/profil';});
-    await page.waitForTimeout(1800);
+    await go('profil');
+    await page.waitForTimeout(1800); await semantics();
     await authenticated(next);
   }
   console.log(JSON.stringify({login:true,switcher:true,secondLogin:true,storedSwitch:true,

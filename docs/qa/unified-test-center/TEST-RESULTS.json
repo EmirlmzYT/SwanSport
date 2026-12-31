@@ -164,9 +164,11 @@
   "note": "Mobil kontroller tarayıcı, depolama veya API düzeyinde. Senaryo 08 açılışı doğrulandı. iOS için doğrulanan ilk artifact 52886166041.",
   "mobileBrowser": {
     "secondLogin": "PASS",
-    "lastObservation": "Three HTTP 200 Auth responses, then browser selector automation stopped",
+    "lastObservation": "20 consecutive saved-account switches verified against real Auth responses in Chromium mobile viewport",
     "savedAccountReturn": "PASS",
     "initialLogin": "PASS",
-    "twentyConsecutiveSwitches": "INCOMPLETE"
+    "twentyConsecutiveSwitches": "PASS",
+    "switches": 20,
+    "sourceCommit": "c70c1227957412d01fb1f3161c86aeb93b5f5c6b"
   }
 }
