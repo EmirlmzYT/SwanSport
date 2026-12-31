@@ -52,15 +52,18 @@ class _QaAccountSheetState extends State<QaAccountSheet> {
               as Map<String, dynamic>? ??
           {};
       final meta = user['user_metadata'] as Map<String, dynamic>? ?? {};
-      final memberships = info['memberships'] as List? ?? [];
-      final roles = memberships.map((m) => m['role']).toList();
+      final memberships = (info['memberships'] as List? ?? [])
+          .whereType<Map<String, dynamic>>();
+      final roles =
+          memberships.map((m) => m['role']).whereType<String>().toSet();
+      final guardians = info['guardians'] as int? ?? 0;
       final group = info['admin'] == true
           ? 'Platform yöneticileri'
           : roles.contains('club_admin')
               ? 'Kulüp yöneticileri'
               : roles.contains('coach')
                   ? 'Antrenörler'
-                  : (info['guardians'] ?? 0) > 0
+                  : guardians > 0
                       ? 'Veliler'
                       : 'Diğer hesaplar';
       final description = memberships
