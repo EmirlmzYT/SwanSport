@@ -161,7 +161,7 @@
   "crossClubRlsChecks": 20,
   "independentDesktopSessions": 6,
   "physicalIphone": "NOT_RUN",
-  "note": "Mobil kontroller tarayıcı, depolama veya API düzeyinde. Senaryo 08 açılışı doğrulandı. iOS için doğrulanan ilk artifact 52886166041.",
+  "note": "Mobil kontroller tarayıcı, depolama veya API düzeyinde. Senaryo 08 açılışı doğrulandı. iOS IPA 52890751742 koşusundan indirildi ve yerelde doğrulandı.",
   "mobileBrowser": {
     "secondLogin": "PASS",
     "lastObservation": "20 consecutive saved-account switches verified against real Auth responses in Chromium mobile viewport",
@@ -170,5 +170,12 @@
     "twentyConsecutiveSwitches": "PASS",
     "switches": 20,
     "sourceCommit": "c70c1227957412d01fb1f3161c86aeb93b5f5c6b"
+  },
+  "iosArtifact": {
+    "verified": true,
+    "artifactId": 18299983309,
+    "runId": 52890751742,
+    "sourceCommit": "c70c1227957412d01fb1f3161c86aeb93b5f5c6b",
+    "sha256": "4ecf8ed325ca71409c22a96f6da166b2228ee67e751bfaf51eed589ebb6ef280"
   }
 }
