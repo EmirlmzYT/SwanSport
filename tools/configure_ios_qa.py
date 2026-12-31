@@ -12,6 +12,7 @@ info['CFBundleURLTypes'] = [{
 }]
 info['NSAppTransportSecurity'] = {'NSAllowsLocalNetworking': True}
 info['NSLocalNetworkUsageDescription'] = 'SwanSport QA yerel test sunucusuna bağlanmak için ağ erişimi kullanır.'
+info['NSFaceIDUsageDescription'] = 'Platform yöneticisi QA oturumunu doğrulamak için Face ID kullanılır.'
 for key in ('UIBackgroundModes', 'NFCReaderUsageDescription',
             'com.apple.developer.nfc.readersession.iso7816.select-identifiers'):
     info.pop(key, None)

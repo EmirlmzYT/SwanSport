@@ -1,0 +1,15 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>SwanSport QA Control Center</title><link rel="stylesheet" href="/style.css">
+<aside><h2>SwanSport QA</h2><nav><a href="#status">Genel durum</a><a href="#accounts">Test hesapları</a><a href="#scenarios">Senaryolar</a></nav></aside>
+<main><header><h1>QA Control Center</h1><p>Yerel test ortamı · ss002qb</p></header>
+<section id="status"><h2>Genel durum</h2><div id="stats" class="grid"></div></section>
+<section id="accounts"><h2>Test hesapları</h2><div class="tools"><input id="search" placeholder="Hesap ara">
+<select id="filter"><option>Tümü</option><option>Yönetici</option><option>Antrenör</option><option>Sporcu</option><option>Veli</option><option>Finans</option><option>Üye</option><option>Eksik</option><option>Yerel</option></select>
+<button id="add">Hesap ekle</button></div><div id="cards" class="grid"></div></section>
+<section id="scenarios"><h2>Senaryolar</h2><div id="scards" class="grid"></div></section>
+<p id="message" role="status"></p></main>
+<dialog id="accountDialog"><form method="dialog"><h2>Yerel hesap ekle</h2>
+<label>E-posta <input id="email" type="email" autocomplete="off" required></label>
+<label>Şifre <input id="password" type="password" autocomplete="off" required></label>
+<button value="cancel" formnovalidate>İptal</button><button value="add">Ekle</button></form></dialog>
+<script src="/app.js"></script></html>

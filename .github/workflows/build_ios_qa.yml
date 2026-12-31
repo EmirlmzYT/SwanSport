@@ -50,16 +50,16 @@ jobs:
           rm -f "$RUNNER_TEMP/qa/Payload/Runner.app/GoogleService-Info.plist"
           find "$RUNNER_TEMP/qa/Payload/Runner.app" -name '*.xcent' -delete
           cd "$RUNNER_TEMP/qa"
-          zip -qry "$RUNNER_TEMP/output/SwanSport-QA-Phase1-unsigned.ipa" Payload
+          zip -qry "$RUNNER_TEMP/output/SwanSport-QA-MultiAccount-unsigned.ipa" Payload
           cd "$GITHUB_WORKSPACE"
           python tools/verify_ios_qa_ipa.py "$RUNNER_TEMP/output/SwanSport-QA-Phase1-unsigned.ipa"
           cd "$RUNNER_TEMP/output"
-          shasum -a 256 SwanSport-QA-Phase1-unsigned.ipa > SHA256.txt
+          shasum -a 256 SwanSport-QA-MultiAccount-unsigned.ipa > SHA256.txt
           cat SHA256.txt
-          ls -lh SwanSport-QA-Phase1-unsigned.ipa
+          ls -lh SwanSport-QA-MultiAccount-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: SwanSport-QA-Phase1-iOS
+          name: SwanSport-QA-MultiAccount-iOS
           path: ${{ runner.temp }}/output/*
           if-no-files-found: error
           retention-days: 14

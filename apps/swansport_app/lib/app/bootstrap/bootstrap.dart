@@ -34,6 +34,7 @@ Future<void> bootstrap(
   SupabaseConfig supabaseConfig = SupabaseConfig.empty,
   bool localTestCenter = false,
   FlutterAuthClientOptions? authOptions,
+  Widget Function(Widget child)? appWrapper,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
   if (localTestCenter &&
@@ -92,7 +93,8 @@ Future<void> bootstrap(
           onRetry: () => bootstrap(environment,
               supabaseConfig: supabaseConfig,
               localTestCenter: localTestCenter,
-              authOptions: authOptions),
+              authOptions: authOptions,
+              appWrapper: appWrapper),
         ));
         return;
       }
@@ -121,17 +123,16 @@ Future<void> bootstrap(
         LocalTestCenterRoot(environment: environment, config: effectiveConfig));
     return;
   }
-  runApp(
-    ProviderScope(
-      observers: [DiagnosticProviderObserver()],
-      overrides: <Override>[
-        appEnvironmentProvider.overrideWithValue(environment),
-        supabaseConfigProvider.overrideWithValue(effectiveConfig),
-        localTestCenterRequestedProvider.overrideWithValue(localTestCenter),
-      ],
-      child: const SwanDeepLinkObserver(
-        child: PushLifecycleObserver(child: SwanSportApp()),
-      ),
+  final app = ProviderScope(
+    observers: [DiagnosticProviderObserver()],
+    overrides: <Override>[
+      appEnvironmentProvider.overrideWithValue(environment),
+      supabaseConfigProvider.overrideWithValue(effectiveConfig),
+      localTestCenterRequestedProvider.overrideWithValue(localTestCenter),
+    ],
+    child: const SwanDeepLinkObserver(
+      child: PushLifecycleObserver(child: SwanSportApp()),
     ),
   );
+  runApp(appWrapper?.call(app) ?? app);
 }

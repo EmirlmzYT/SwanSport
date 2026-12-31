@@ -7,6 +7,7 @@ import 'package:swansport_data/swansport_data.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/design/swan_chrome.dart';
+import '../../../app/test_center_actions.dart';
 import '../../../app/design/swan_palette.dart';
 import '../../../app/design/swan_shape.dart';
 import '../../../app/design/swan_type.dart';
@@ -319,6 +320,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                         ? 'Profil fotoğrafını değiştir'
                                         : 'Profil fotoğrafı',
                                     child: GestureDetector(
+                                      onLongPress: p.isMe &&
+                                              TestCenterActions.maybeOf(
+                                                      context) !=
+                                                  null
+                                          ? () =>
+                                              TestCenterActions.maybeOf(context)
+                                                  ?.open(context)
+                                          : null,
                                       onTap: p.isMe &&
                                               !p.isClub &&
                                               !_changingAvatar

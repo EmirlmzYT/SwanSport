@@ -1,4 +1,5 @@
 import 'package:swansport_app/app/widgets/swan_scaffold.dart';
+import '../../../../app/test_center_actions.dart';
 import '../../../../app/widgets/swan_surface.dart';
 import 'club_training_sports_sheet.dart';
 import '../../../onboarding/presentation/club_setup_screen.dart';
@@ -51,6 +52,12 @@ class _ClubSettingsScreenState extends ConsumerState<ClubSettingsScreen> {
               SwanSpace.xl * 5,
             ),
             children: [
+              if (TestCenterActions.maybeOf(context) case final actions?)
+                ListTile(
+                  leading: const Icon(Icons.switch_account_outlined),
+                  title: const Text('Test Merkezi'),
+                  onTap: () => actions.open(context),
+                ),
               // Kulüp Personeli için Kulüp Yönetimi ve Ayarları EN TEPEDE
               if (club != null && access.hasActiveClubStaffMembership) ...[
                 _group('Kulüp Yönetimi & Ayarları', [
@@ -59,8 +66,10 @@ class _ClubSettingsScreenState extends ConsumerState<ClubSettingsScreen> {
                     SwanActionCard(
                       title: 'Kulüp kurulumuna devam et',
                       icon: Icons.checklist_rounded,
-                      onTap: () => Navigator.push<void>(context,
-                        MaterialPageRoute(builder: (_) => const ClubSetupScreen())),
+                      onTap: () => Navigator.push<void>(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => const ClubSetupScreen())),
                     ),
                   SwanActionCard(
                     title: 'Kulüp profilini düzenle',

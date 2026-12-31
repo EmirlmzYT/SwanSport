@@ -8,6 +8,10 @@ import 'package:swansport_core/swansport_core.dart';
 
 import '../../app/bootstrap/bootstrap.dart';
 import '../../app/config/app_environment.dart';
+import 'qa_session_store.dart';
+import 'qa_switch_root.dart';
+
+export 'qa_session_store.dart';
 
 const _vault = FlutterSecureStorage();
 const _configKey = 'qa.connection.v1';
@@ -44,24 +48,6 @@ bool isQaClientKey(String key) {
   } catch (_) {
     return false;
   }
-}
-
-/// Stores sessions in Keychain under the exact gateway origin.
-class QaSessionStorage extends LocalStorage {
-  QaSessionStorage(String origin)
-      : key = 'qa.session.${base64Url.encode(utf8.encode(origin))}';
-  final String key;
-  @override
-  Future<void> initialize() async {}
-  @override
-  Future<bool> hasAccessToken() => _vault.containsKey(key: key);
-  @override
-  Future<String?> accessToken() => _vault.read(key: key);
-  @override
-  Future<void> removePersistedSession() => _vault.delete(key: key);
-  @override
-  Future<void> persistSession(String value) =>
-      _vault.write(key: key, value: value);
 }
 
 class QaConnectionApp extends StatelessWidget {
@@ -137,6 +123,7 @@ class _ConnectionScreenState extends State<_ConnectionScreen> {
           key: _configKey,
           value: jsonEncode({'url': uri.toString(), 'key': key}));
       if (!mounted) return;
+      final storage = QaSessionStorage(uri.toString());
       await bootstrap(
         const AppEnvironment(
             type: AppEnvironmentType.production,
@@ -145,8 +132,14 @@ class _ConnectionScreenState extends State<_ConnectionScreen> {
             enableDebugTools: false),
         supabaseConfig: SupabaseConfig(url: uri.toString(), anonKey: key),
         authOptions: FlutterAuthClientOptions(
-            localStorage: QaSessionStorage(uri.toString()),
-            detectSessionInUri: false),
+            localStorage: storage, detectSessionInUri: false),
+        appWrapper: (child) => QaSwitchRoot(
+            storage: storage,
+            child: child,
+            onConfigure: () async {
+              await Supabase.instance.dispose();
+              runApp(const QaConnectionApp());
+            }),
       );
     } catch (_) {
       if (mounted)
