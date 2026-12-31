@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../app/test_center_actions.dart';
 import 'qa_session_store.dart';
+import 'qa_account_sheet.dart';
 
 /// Recreates the entire app scope after every authenticated account switch.
 class QaSwitchRoot extends StatefulWidget {
@@ -209,7 +210,7 @@ class _QaSwitchRootState extends State<QaSwitchRoot> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => _AccountSheet(
+      builder: (_) => QaAccountSheet(
           storage: widget.storage,
           active: client.auth.currentUser?.id,
           change: _change,
@@ -252,181 +253,4 @@ class _QaSwitchRootState extends State<QaSwitchRoot> {
         open: _open,
         child: KeyedSubtree(key: ValueKey(_revision), child: widget.child));
   }
-}
-
-class _AccountSheet extends StatefulWidget {
-  const _AccountSheet(
-      {required this.storage,
-      required this.active,
-      required this.change,
-      required this.remove,
-      required this.clear,
-      required this.configure});
-  final QaSessionStorage storage;
-  final String? active;
-  final Future<void> Function({String? id, String? email, String? password})
-      change;
-  final Future<void> Function(String) remove;
-  final Future<void> Function() clear;
-  final Future<void> Function() configure;
-  @override
-  State<_AccountSheet> createState() => _AccountSheetState();
-}
-
-class _AccountSheetState extends State<_AccountSheet> {
-  late Future<List<String>> _ids = widget.storage.users();
-  Future<void> _add() async {
-    final email = TextEditingController(), password = TextEditingController();
-    final accepted = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: const Text('Test hesabı ekle'),
-              content: Column(mainAxisSize: MainAxisSize.min, children: [
-                TextField(
-                    controller: email,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(labelText: 'E-posta')),
-                TextField(
-                    controller: password,
-                    obscureText: true,
-                    decoration: const InputDecoration(labelText: 'Şifre')),
-              ]),
-              actions: [
-                TextButton(
-                    onPressed: () => Navigator.pop(context, false),
-                    child: const Text('İptal')),
-                FilledButton(
-                    onPressed: () => Navigator.pop(context, true),
-                    child: const Text('Giriş'))
-              ],
-            ));
-    final e = email.text.trim(), p = password.text;
-    email.dispose();
-    password.dispose();
-    if (accepted == true && mounted) {
-      Navigator.pop(context);
-      await widget.change(email: e, password: p);
-    }
-  }
-
-  Future<void> _test() async {
-    bool ok = false;
-    try {
-      await Supabase.instance.client.from('profiles').select('id').limit(1);
-      ok = true;
-    } catch (_) {}
-    if (mounted)
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(ok ? 'Bağlantı başarılı' : 'Bağlantı doğrulanamadı')));
-  }
-
-  @override
-  Widget build(BuildContext context) => SafeArea(
-          child: FractionallySizedBox(
-        heightFactor: .85,
-        child: Column(children: [
-          const Padding(
-              padding: EdgeInsets.all(18),
-              child: Text('QA Test Merkezi',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700))),
-          Expanded(
-              child: FutureBuilder<List<String>>(
-                  future: _ids,
-                  builder: (context, snap) {
-                    if (!snap.hasData)
-                      return const Center(child: CircularProgressIndicator());
-                    return ListView(children: [
-                      for (final id in snap.data!)
-                        FutureBuilder<String?>(
-                            future: widget.storage.sessionFor(id),
-                            builder: (context, value) {
-                              Map<String, dynamic> data = {};
-                              try {
-                                data = jsonDecode(value.data ?? '{}')
-                                    as Map<String, dynamic>;
-                              } catch (_) {}
-                              final user =
-                                  data['user'] as Map<String, dynamic>? ?? {};
-                              final meta = user['user_metadata']
-                                      as Map<String, dynamic>? ??
-                                  {};
-                              final active = id == widget.active;
-                              return FutureBuilder<String?>(
-                                  future: widget.storage.details(id),
-                                  builder: (context, details) {
-                                    Map<String, dynamic> info = {};
-                                    try {
-                                      info = jsonDecode(details.data ?? '{}')
-                                          as Map<String, dynamic>;
-                                    } catch (_) {}
-                                    final memberships =
-                                        info['memberships'] as List? ?? [];
-                                    final labels = memberships
-                                        .map((m) => [
-                                              m['role'],
-                                              m['clubs']?['name'],
-                                              m['teams']?['name']
-                                            ].whereType<String>().join(' · '))
-                                        .join(' / ');
-                                    final role = info['admin'] == true
-                                        ? 'Platform yöneticisi'
-                                        : labels.isNotEmpty
-                                            ? labels
-                                            : (info['guardians'] ?? 0) > 0
-                                                ? 'Veli'
-                                                : 'Üye';
-                                    return ListTile(
-                                      leading: CircleAvatar(
-                                          child: Icon(active
-                                              ? Icons.check
-                                              : Icons.person_outline)),
-                                      title: Text(
-                                          '${info['name'] ?? meta['full_name'] ?? user['email'] ?? 'Hesap'}'),
-                                      subtitle: Text(
-                                          '$role · ${active ? 'Aktif oturum' : 'Kayıtlı oturum'}'),
-                                      onTap: active
-                                          ? null
-                                          : () {
-                                              Navigator.pop(context);
-                                              widget.change(id: id);
-                                            },
-                                      trailing: IconButton(
-                                          icon:
-                                              const Icon(Icons.delete_outline),
-                                          onPressed: () async {
-                                            await widget.remove(id);
-                                            if (mounted)
-                                              setState(() {
-                                                _ids = widget.storage.users();
-                                              });
-                                          }),
-                                    );
-                                  });
-                            }),
-                      ListTile(
-                          leading: const Icon(Icons.person_add_alt),
-                          title: const Text('Hesap ekle'),
-                          onTap: _add),
-                      ListTile(
-                          leading: const Icon(Icons.network_check),
-                          title: const Text('Bağlantıyı test et'),
-                          onTap: _test),
-                      ListTile(
-                          leading: const Icon(Icons.settings),
-                          title: const Text('Test sunucusu bağlantısı'),
-                          onTap: () {
-                            Navigator.pop(context);
-                            widget.configure();
-                          }),
-                      ListTile(
-                          leading: const Icon(Icons.logout),
-                          title: const Text('Tüm test oturumlarını kapat'),
-                          onTap: () {
-                            Navigator.pop(context);
-                            widget.clear();
-                          }),
-                    ]);
-                  })),
-        ]),
-      ));
 }

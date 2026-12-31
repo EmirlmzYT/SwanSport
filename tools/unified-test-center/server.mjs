@@ -7,8 +7,9 @@ import { root, verify } from './inventory.mjs';
 import { loadVault, saveVault } from './vault.mjs';
 import { targets, describe, roleReady } from './accounts.mjs';
 import { publicKey, signIn } from './backend.mjs';
-import { openAccount, openSessions, closeAccount, closeAll, origins } from './browser.mjs';
+import { openAccount, openSessions, checkSessions, captureWindows, closeAccount, closeAll, origins } from './browser.mjs';
 import { scenarios } from './scenarios.mjs';
+import { shortcuts, scenarioDestination } from './navigation.mjs';
 
 const token = randomBytes(32).toString('hex');
 const center = 'http://127.0.0.1:60880';
@@ -48,9 +49,9 @@ function allowed(p, app) {
   if (app==='app') return true;
   if (app==='console') return p.admin;
   return app==='pro' && (p.memberships.some(m=>m.status==='active'&&
-    ['club_admin','coach'].includes(m.role)) || app==='pro' && p.accountant;
+    ['club_admin','coach'].includes(m.role)) || p.accountant);
 }
-async function open(id, app='app', route='/', slot=0, requireReady=false) {
+async function open(id, app='app', route='/', slot=openSessions().length, requireReady=false) {
   const account=loadVault().find(a=>a.id===id);
   if (!account) throw Error('ACCOUNT_MISSING');
   const p=describe(account);
@@ -72,7 +73,8 @@ createServer(async(req,res)=>{
         return {id:a.id,label:target?.[1]||'Yerel hesap',group:target?.[2]||'Yerel',
           name:p?.name||'Profil bekleniyor',profile:p?{admin:p.admin,memberships:p.memberships,
             credentials:p.credentials,guardians:p.guardians,athlete:p.athlete}:null,
-          ready:roleReady(a.id,p),apps:['app','pro','console'].filter(app=>allowed(p,app))};
+          ready:roleReady(a.id,p),shortcuts:shortcuts(p).filter(x=>allowed(p,x.app)),
+          apps:['app','pro','console'].filter(app=>allowed(p,app))};
       });
       return json(res,200,{token,accounts,targets,scenarios,sessions:openSessions(),integrity:verify(),
         backend:'ss002qb',apps:Object.keys(origins)});
@@ -82,6 +84,8 @@ createServer(async(req,res)=>{
         return json(res,403,{error:'REQUEST_ORIGIN'});
       const data=await body(req);
       if(url.pathname==='/api/open') await open(data.id,data.app,data.route);
+      else if(url.pathname==='/api/check') return json(res,200,{sessions:await checkSessions(sessions)});
+      else if(url.pathname==='/api/capture') await captureWindows();
       else if(url.pathname==='/api/close') {
         const session=sessions.get(data.id);
         if(session) await fetch('http://127.0.0.1:59421/auth/v1/logout?scope=local',{
@@ -94,7 +98,8 @@ createServer(async(req,res)=>{
         if(!s) throw Error('SCENARIO_UNKNOWN');
         const opened=[],skipped=[];
         for (const [i,id] of s.accounts.entries()) {
-          try {await open(id,id==='ADMIN-01'?'console':'app',id==='ADMIN-01'?'/':s.route,i,true);opened.push(id);}
+          try {const dest=scenarioDestination(s,id);
+            await open(id,dest.app,dest.route,i,true);opened.push(id);}
           catch {skipped.push(id);}
         }
         return json(res,200,{opened,skipped});

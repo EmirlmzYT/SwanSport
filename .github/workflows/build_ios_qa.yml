@@ -52,7 +52,7 @@ jobs:
           cd "$RUNNER_TEMP/qa"
           zip -qry "$RUNNER_TEMP/output/SwanSport-QA-MultiAccount-unsigned.ipa" Payload
           cd "$GITHUB_WORKSPACE"
-          python tools/verify_ios_qa_ipa.py "$RUNNER_TEMP/output/SwanSport-QA-Phase1-unsigned.ipa"
+          python tools/verify_ios_qa_ipa.py "$RUNNER_TEMP/output/SwanSport-QA-MultiAccount-unsigned.ipa"
           cd "$RUNNER_TEMP/output"
           shasum -a 256 SwanSport-QA-MultiAccount-unsigned.ipa > SHA256.txt
           cat SHA256.txt

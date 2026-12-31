@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import { resolve } from 'node:path';
+import { mkdirSync } from 'node:fs';
 import { privateDir } from './inventory.mjs';
 
 export const origins = {
@@ -7,6 +8,33 @@ export const origins = {
 };
 const contexts = new Map();
 export function openSessions() { return [...contexts.keys()]; }
+export async function checkSessions(expected) {
+  const results=[];
+  for (const [id,context] of contexts) {
+    const users=[];
+    for (const page of context.pages()) {
+      if (!Object.values(origins).some(origin=>page.url().startsWith(origin+'/'))) continue;
+      try {
+        const user=await page.evaluate(()=>{
+          const raw=localStorage.getItem('sb-127-auth-token');
+          return raw ? JSON.parse(raw).user?.id : null;
+        });
+        if (user) users.push(user);
+      } catch {}
+    }
+    results.push({id,authenticated:users.length>0,
+      consistent:users.length>0 && users.every(user=>user===expected.get(id)?.user.id)});
+  }
+  return results;
+}
+export async function captureWindows() {
+  const dir=resolve(privateDir,'evidence');
+  mkdirSync(dir,{recursive:true});
+  for (const [id,context] of contexts) {
+    const page=context.pages().findLast(p=>Object.values(origins).some(o=>p.url().startsWith(o+'/#')));
+    if (page) await page.screenshot({path:resolve(dir,id+'.png')});
+  }
+}
 export async function openAccount(account, session, app, route='/', slot=0) {
   let context = contexts.get(account.id);
   if (!context) {
@@ -24,7 +52,7 @@ export async function openAccount(account, session, app, route='/', slot=0) {
   const page = await context.newPage();
   await page.goto(origin+'/__qa_seed');
   await page.evaluate(({session})=>{
-    localStorage.setItem('flutter.sb-127-auth-token',JSON.stringify(JSON.stringify(session)));
+    localStorage.setItem('sb-127-auth-token',JSON.stringify(session));
   },{session});
   const path = route.startsWith('/') ? route : '/';
   await page.goto(origin+'/#'+path);
@@ -36,7 +64,7 @@ export async function closeAccount(id) {
     for (const origin of Object.values(origins)) {
       const page=await context.newPage();
       await page.goto(origin+'/__qa_seed');
-      await page.evaluate(()=>localStorage.removeItem('flutter.sb-127-auth-token'));
+      await page.evaluate(()=>localStorage.removeItem('sb-127-auth-token'));
       await page.close();
     }
     await context.close();

@@ -24,6 +24,9 @@ function render(){
  const m=a.profile?.memberships||[];c.append(node('p',m.map(x=>[x.role,x.club,x.team].filter(Boolean).join(' · ')).join(' / ')||'Kulüp üyeliği yok'));
  c.append(node('p','Belgeler · '+(a.profile?.credentials||[]).map(x=>x.kind+': '+x.status).join(', ')+' · Veli bağlantısı '+(a.profile?.guardians||0)));
  for(const app of ['app','pro','console'])c.append(button(app.toUpperCase()+"'ta aç",()=>action('open',{id:a.id,app}),!a.apps.includes(app)));
+ const links=node('details');links.append(node('summary','Hızlı erişim'));
+ for(const link of a.shortcuts)links.append(button(link.label,()=>action('open',{id:a.id,...link})));
+ if(a.shortcuts.length)c.append(links);
  c.append(button('Yeni pencere',()=>action('open',{id:a.id,app:'app'})),
  button(state.sessions.includes(a.id)?'Oturumu kapat':'Oturum kapalı',()=>action('close',{id:a.id}),!state.sessions.includes(a.id)));
  cards.append(c);

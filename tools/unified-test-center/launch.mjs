@@ -42,7 +42,8 @@ async function main() {
       console.log('Building '+app+' web preview...');
       localCommand(process.platform==='win32'?'flutter.bat':'flutter',
         ['build','web','--release','--no-pub','--no-wasm-dry-run','-t','lib/main_development.dart',
-          '--dart-define=APP_ENV=development','--dart-define-from-file='+defines],
+          '--dart-define=APP_ENV=development','--dart-define=ENABLE_DEBUG_TOOLS=false',
+          '--dart-define-from-file='+defines],
         {cwd:resolve(root,'apps/swansport_'+app),stage:'BUILD_'+app});
     }
     writeFileSync(stamp,revision);
