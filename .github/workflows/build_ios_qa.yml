@@ -1,0 +1,65 @@
+name: Build SwanSport iOS QA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/swansport-faz-1]
+    paths:
+      - '.github/workflows/build_ios_qa.yml'
+      - 'tools/configure_ios_qa.py'
+      - 'tools/verify_ios_qa_ipa.py'
+      - 'apps/swansport_app/lib/main_qa.dart'
+      - 'apps/swansport_app/lib/features/qa/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa-ipa:
+    if: github.ref == 'refs/heads/codex/swansport-faz-1'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+      - name: Bootstrap workspace
+        run: |
+          dart pub global activate melos
+          melos bootstrap
+      - name: Configure QA bundle without Firebase
+        run: |
+          python tools/configure_ios_firebase.py
+          python tools/configure_ios_qa.py
+      - name: Build unsigned physical device app
+        working-directory: apps/swansport_app
+        run: |
+          flutter build ios --release --no-codesign -t lib/main_qa.dart \
+            --dart-define=APP_ENV=qa --dart-define=IOS_FIREBASE_ENABLED=false
+      - name: Package and verify
+        run: |
+          mkdir -p "$RUNNER_TEMP/qa/Payload" "$RUNNER_TEMP/output"
+          cp -R apps/swansport_app/build/ios/iphoneos/Runner.app "$RUNNER_TEMP/qa/Payload/"
+          rm -f "$RUNNER_TEMP/qa/Payload/Runner.app/GoogleService-Info.plist"
+          find "$RUNNER_TEMP/qa/Payload/Runner.app" -name '*.xcent' -delete
+          cd "$RUNNER_TEMP/qa"
+          zip -qry "$RUNNER_TEMP/output/SwanSport-QA-Phase1-unsigned.ipa" Payload
+          cd "$GITHUB_WORKSPACE"
+          python tools/verify_ios_qa_ipa.py "$RUNNER_TEMP/output/SwanSport-QA-Phase1-unsigned.ipa"
+          cd "$RUNNER_TEMP/output"
+          shasum -a 256 SwanSport-QA-Phase1-unsigned.ipa > SHA256.txt
+          cat SHA256.txt
+          ls -lh SwanSport-QA-Phase1-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SwanSport-QA-Phase1-iOS
+          path: ${{ runner.temp }}/output/*
+          if-no-files-found: error
+          retention-days: 14

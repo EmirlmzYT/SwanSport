@@ -33,6 +33,7 @@ Future<void> bootstrap(
   AppEnvironment environment, {
   SupabaseConfig supabaseConfig = SupabaseConfig.empty,
   bool localTestCenter = false,
+  FlutterAuthClientOptions? authOptions,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
   if (localTestCenter &&
@@ -57,6 +58,7 @@ Future<void> bootstrap(
       if (key.startsWith('sb_publishable_')) {
         await Supabase.initialize(
           url: supabaseConfig.url,
+          authOptions: authOptions ?? const FlutterAuthClientOptions(),
           httpClient: DiagnosticHttpClient(
               http.Client(), DiagnosticsRecorder.instance,
               backendHost: Uri.parse(supabaseConfig.url).host),
@@ -65,6 +67,7 @@ Future<void> bootstrap(
       } else {
         await Supabase.initialize(
           url: supabaseConfig.url,
+          authOptions: authOptions ?? const FlutterAuthClientOptions(),
           httpClient: DiagnosticHttpClient(
               http.Client(), DiagnosticsRecorder.instance,
               backendHost: Uri.parse(supabaseConfig.url).host),
@@ -87,7 +90,9 @@ Future<void> bootstrap(
           environment: environment,
           error: error,
           onRetry: () => bootstrap(environment,
-              supabaseConfig: supabaseConfig, localTestCenter: localTestCenter),
+              supabaseConfig: supabaseConfig,
+              localTestCenter: localTestCenter,
+              authOptions: authOptions),
         ));
         return;
       }
