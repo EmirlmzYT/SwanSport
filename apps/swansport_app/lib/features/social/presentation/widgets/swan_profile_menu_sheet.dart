@@ -5,12 +5,14 @@ import 'package:swansport_data/swansport_data.dart';
 import '../../../../app/design/swan_palette.dart';
 import '../../../../app/design/swan_shape.dart';
 import '../../../../app/design/swan_type.dart';
+import '../../../../app/test_center_actions.dart';
 import '../../../network/presentation/swan_card_sheet.dart';
 
 Future<void> showSwanProfileMenu(
   BuildContext context,
   SocialProfile profile,
 ) async {
+  final testCenter = TestCenterActions.maybeOf(context);
   final route = await showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
@@ -23,7 +25,9 @@ Future<void> showSwanProfileMenu(
     builder: (context) => _ProfileMenu(profile: profile),
   );
   if (!context.mounted || route == null) return;
-  if (route == 'swan-card') {
+  if (route == 'qa-test-center') {
+    testCenter?.open(context);
+  } else if (route == 'swan-card') {
     await showSwanCard(
       context,
       id: profile.id,
@@ -167,6 +171,8 @@ class _ProfileMenu extends ConsumerWidget {
 
             // 3. HESAP VE DESTEK
             sectionHeader('HESAP VE DESTEK'),
+            if (profile.isMe && TestCenterActions.maybeOf(context) != null)
+              entry(Icons.science_outlined, 'Test Merkezi', 'qa-test-center'),
             entry(Icons.settings_outlined, 'Ayarlar', '/settings'),
             entry(Icons.auto_stories_rounded, 'Kurulum Rehberi', '/rehber'),
             entry(Icons.volunteer_activism_rounded, 'Bağış & Destek', '/bagis'),

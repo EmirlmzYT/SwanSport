@@ -10,6 +10,7 @@ on:
       - 'tools/verify_ios_qa_ipa.py'
       - 'apps/swansport_app/lib/main_qa.dart'
       - 'apps/swansport_app/lib/features/qa/**'
+      - 'apps/swansport_app/lib/features/social/presentation/widgets/swan_profile_menu_sheet.dart'
 
 permissions:
   contents: read

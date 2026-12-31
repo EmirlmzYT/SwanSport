@@ -48,8 +48,11 @@ function allowed(p, app) {
   if (!p) return false;
   if (app==='app') return true;
   if (app==='console') return p.admin;
-  return app==='pro' && (p.memberships.some(m=>m.status==='active'&&
-    ['club_admin','coach'].includes(m.role)) || p.accountant);
+  const today=new Date(Date.now()+3*60*60*1000).toISOString().slice(0,10);
+  return app==='pro' && (p.memberships.some(m=>m.status==='active' &&
+    (m.role==='club_admin' || m.role==='coach' && p.credentials.some(c=>
+      c.kind==='coach' && c.status==='approved' && c.level===m.level &&
+      (!c.expires || c.expires>=today)))) || p.accountant);
 }
 async function open(id, app='app', route='/', slot=openSessions().length, requireReady=false) {
   const account=loadVault().find(a=>a.id===id);

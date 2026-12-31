@@ -6,6 +6,7 @@ import 'package:local_auth/local_auth.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../app/test_center_actions.dart';
+import '../../app/widgets/swan_scaffold.dart';
 import 'qa_session_store.dart';
 import 'qa_account_sheet.dart';
 
@@ -236,7 +237,7 @@ class _QaSwitchRootState extends State<QaSwitchRoot> {
   Widget build(BuildContext context) {
     if (_busy || _locked) {
       return MaterialApp(
-          home: Scaffold(
+          home: SwanScaffold(
               body: SafeArea(
                   child: Center(
                       child: _busy

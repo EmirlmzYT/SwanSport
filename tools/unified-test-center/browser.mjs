@@ -31,7 +31,8 @@ export async function captureWindows() {
   const dir=resolve(privateDir,'evidence');
   mkdirSync(dir,{recursive:true});
   for (const [id,context] of contexts) {
-    const page=context.pages().findLast(p=>Object.values(origins).some(o=>p.url().startsWith(o+'/#')));
+    const page=context.pages().findLast(p=>Object.values(origins).some(o=>
+      p.url().startsWith(o+'/') && !p.url().includes('/__qa_seed')));
     if (page) await page.screenshot({path:resolve(dir,id+'.png')});
   }
 }
@@ -41,7 +42,8 @@ export async function openAccount(account, session, app, route='/', slot=0) {
     context = await chromium.launchPersistentContext(resolve(privateDir,'browser-profiles',account.id),{
       channel:'chrome', headless:process.env.QA_BROWSER_HEADLESS==='1', viewport:null,
       args:['--no-first-run','--no-default-browser-check',
-        '--window-size=700,850','--window-position='+((slot%3)*450)+','+(Math.floor(slot/3)*80)]
+        '--window-size='+(app==='console'?'1200,900':'900,900'),
+        '--window-position='+((slot%3)*450)+','+(Math.floor(slot/3)*80)]
     });
     contexts.set(account.id,context);
     context.on('close',()=>contexts.delete(account.id));
@@ -50,6 +52,7 @@ export async function openAccount(account, session, app, route='/', slot=0) {
   if (!origin) throw Error('UNKNOWN_APP');
   // Seed only this isolated browser profile and origin with a real Auth session.
   const page = await context.newPage();
+  if (app==='console') await page.setViewportSize({width:1100,height:850});
   await page.goto(origin+'/__qa_seed');
   await page.evaluate(({session})=>{
     localStorage.setItem('sb-127-auth-token',JSON.stringify(session));

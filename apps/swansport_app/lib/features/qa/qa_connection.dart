@@ -8,6 +8,7 @@ import 'package:swansport_core/swansport_core.dart';
 
 import '../../app/bootstrap/bootstrap.dart';
 import '../../app/config/app_environment.dart';
+import '../../app/widgets/swan_scaffold.dart';
 import 'qa_session_store.dart';
 import 'qa_switch_root.dart';
 
@@ -159,7 +160,7 @@ class _ConnectionScreenState extends State<_ConnectionScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => SwanScaffold(
         appBar: AppBar(title: const Text('SwanSport QA')),
         body: SafeArea(
             child: ListView(padding: const EdgeInsets.all(24), children: [

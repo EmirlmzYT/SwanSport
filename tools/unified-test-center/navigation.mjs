@@ -3,7 +3,10 @@ export function shortcuts(profile) {
   if (!profile) return [];
   const active=profile.memberships.filter(m=>m.status==='active');
   const club=active.some(m=>m.role==='club_admin');
-  const coach=active.some(m=>m.role==='coach');
+  const today=new Date(Date.now()+3*60*60*1000).toISOString().slice(0,10);
+  const coach=active.some(m=>m.role==='coach' && profile.credentials.some(c=>
+    c.kind==='coach' && c.status==='approved' && c.level===m.level &&
+    (!c.expires || c.expires>=today)));
   const links=[['Mesajlar','app','/mesajlar'],['Takvim','app','/calendar']];
   if (profile.admin) links.push(['Onay paneli','console','/onaylar']);
   if (club) links.push(

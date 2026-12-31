@@ -15,7 +15,7 @@ const read = path => existsSync(path) ? JSON.parse(readFileSync(path,'utf8').rep
 
 // Import only the explicitly selected local QA identities. Existing passwords are never changed.
 export function importExisting() {
-  const list = loadVault().filter(a=>targets.some(([id])=>id===a.id));
+  const list = loadVault().filter(a=>a.id && a.email);
   const qa = read(resolve(root,'build/qa-environment/accounts.json'));
   const old = read(resolve(root,'build/phase-1/local-users.json'));
   const selected = [
@@ -27,7 +27,7 @@ export function importExisting() {
   ];
   for (const [id, account] of selected) {
     if (account?.email && account?.password && !list.some(a=>a.id===id || a.email===account.email)) {
-      list.push({id, ...account});
+      list.push({...account, id});
     }
   }
   saveVault(list);
@@ -40,7 +40,8 @@ export function describe(account) {
     'memberships',coalesce((select jsonb_agg(jsonb_build_object('role',m.role,'level',m.coach_level,
       'status',m.status,'club',c.name,'team',t.name) order by m.id) from public.club_memberships m
       join public.clubs c on c.id=m.club_id left join public.teams t on t.id=m.team_id where m.profile_id=p.id),'[]'),
-    'credentials',coalesce((select jsonb_agg(jsonb_build_object('kind',v.kind,'status',v.status,'level',v.coach_level))
+    'credentials',coalesce((select jsonb_agg(jsonb_build_object('kind',v.kind,'status',v.status,
+      'level',v.coach_level,'expires',v.expires_on,'sport',v.sport_code))
       from public.profile_credentials v where v.profile_id=p.id),'[]'),
     'guardians', (select count(*) from public.guardians g where g.profile_id=p.id),
     'accountant',exists(select 1 from public.club_accountants ca where ca.profile_id=p.id and ca.status='active'),
@@ -53,9 +54,12 @@ export function roleReady(id, p) {
   const active = p.memberships.filter(m=>m.status==='active');
   if (id==='ADMIN-01') return p.admin;
   if (id.startsWith('CLUB-')) return active.some(m=>m.role==='club_admin');
+  const today=new Date(Date.now()+3*60*60*1000).toISOString().slice(0,10);
+  const valid=c=>c.status==='approved' && (!c.expires || c.expires>=today);
   if (id.startsWith('COACH-')) return active.some(m=>m.role==='coach' && m.level===Number(id.slice(-2))) &&
-    p.credentials.some(c=>c.kind==='coach' && c.status==='approved' && c.level===Number(id.slice(-2)));
-  if (id.startsWith('ATHLETE-')) return p.athlete;
+    p.credentials.some(c=>c.kind==='coach' && valid(c) && c.level===Number(id.slice(-2)));
+  if (id.startsWith('ATHLETE-')) return p.athlete && p.credentials.some(c=>valid(c) &&
+    c.kind===(id==='ATHLETE-01'?'athlete_licensed':'athlete_individual'));
   if (id.startsWith('PARENT-')) return p.guardians >= (id==='PARENT-02'?2:1);
   if (id.startsWith('ACCOUNTANT-')) return p.accountant;
   return true;

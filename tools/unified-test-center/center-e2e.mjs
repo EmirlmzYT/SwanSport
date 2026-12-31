@@ -23,19 +23,23 @@ try {
   const state=await (await fetch(origin+'/api/state')).json();
   token=state.token;
   if (state.sessions.length) throw Error('EXISTING_SESSIONS');
-  await page.screenshot({path:resolve(dir,'center.png')});
+  const redact={style:'#cards strong, #cards .avatar { filter: blur(8px) !important; }'};
+  await page.screenshot({path:resolve(dir,'center.png'),...redact});
   await page.selectOption('#filter',{label:'Antrenör'});
   await page.locator('#cards').scrollIntoViewIfNeeded();
-  await page.screenshot({path:resolve(dir,'filter.png')});
+  await page.screenshot({path:resolve(dir,'filter.png'),...redact});
   await page.locator('#scenarios').scrollIntoViewIfNeeded();
   await page.screenshot({path:resolve(dir,'scenarios.png')});
   const choices=[['ADMIN-01','console'],['CLUB-01','pro'],['CLUB-02','pro'],
-    ['COACH-02','pro'],['MEMBER-01','app'],['PARENT-01','app']];
+    ['COACH-02','app'],['MEMBER-01','app'],['PARENT-01','app']];
   for (const [id,app] of choices) {await action('open',{id,app});opened.push(id);}
   await new Promise(r=>setTimeout(r,15000));
   const first=await action('check',{});
   if (first.sessions.length!==6 || first.sessions.some(s=>!s.consistent)) throw Error('SESSION_MISMATCH');
   await action('capture',{});
+  await page.reload();
+  await page.locator('#cards article').first().waitFor({timeout:120000});
+  await page.screenshot({path:resolve(dir,'six-sessions.png'),...redact});
   await action('close',{id:opened.shift()});
   const remaining=await action('check',{});
   if (remaining.sessions.length!==5 || remaining.sessions.some(s=>!s.consistent)) throw Error('LOGOUT_LEAK');
