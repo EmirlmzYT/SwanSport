@@ -161,5 +161,12 @@
   "crossClubRlsChecks": 20,
   "independentDesktopSessions": 6,
   "physicalIphone": "NOT_RUN",
-  "note": "Mobil kontroller tarayıcı, depolama veya API düzeyinde. Senaryo 08 açılışı doğrulandı. iOS için doğrulanan ilk artifact 52886166041."
+  "note": "Mobil kontroller tarayıcı, depolama veya API düzeyinde. Senaryo 08 açılışı doğrulandı. iOS için doğrulanan ilk artifact 52886166041.",
+  "mobileBrowser": {
+    "secondLogin": "PASS",
+    "lastObservation": "Three HTTP 200 Auth responses, then browser selector automation stopped",
+    "savedAccountReturn": "PASS",
+    "initialLogin": "PASS",
+    "twentyConsecutiveSwitches": "INCOMPLETE"
+  }
 }

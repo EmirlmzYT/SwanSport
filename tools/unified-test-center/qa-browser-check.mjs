@@ -106,7 +106,7 @@ try {
   await authenticated('01');
   await go('profil');
   await page.waitForTimeout(3000);await semantics();
-  await page.reload({waitUntil:'domcontentloaded',timeout:30000});
+  stage='repeated_switches';
   await page.waitForTimeout(3000);await semantics();
   let switches=2;
   const count=Number(process.env.QA_MOBILE_SWITCH_COUNT||2);

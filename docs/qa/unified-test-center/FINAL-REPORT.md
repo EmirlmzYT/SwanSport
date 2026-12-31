@@ -4,7 +4,16 @@ Windows kontrol merkezi, altı eşzamanlı tarayıcı oturumu ve bağımsız ç�
 
 App 726, Pro 215 ve Console 119 test geçti. Yirmi Auth yenilemesi ve yirmi kulüpler arası RLS kontrolü geçti. SS003 ve iki takımın 10+10 kadro kimlikleri, 21 veli bağlantısı ve mevcut başvurular korundu.
 
-Mobil hesap seçici ve kayıtlı hesaba dönüş tarayıcıda gözlendi. Fiziksel iPhone, Keychain ve Face ID kabulü açık. Güvenli QR yerine ilk kurulumda normal giriş kullanılıyor.
+Mobil hesap seçici ve kayıtlı hesaba dönüş tarayıcıda gözlendi. Fiziksel iPhone, Keychain ve Face ID kabulü açık. İlk kurulumda normal giriş kullanılıyor. QR aktarımı açık.
+
+| Doğrulama | Durum |
+| --- | --- |
+| DESKTOP_TEST_CENTER_READY | TRUE |
+| MULTI_SESSION_READY | TRUE |
+| MOBILE_ACCOUNT_SWITCHER_READY | FALSE — fiziksel cihaz kabulü açık |
+| SECURE_PAIRING_READY | FALSE |
+| IOS_IPA_READY | TRUE — doğrulanan `6bf7055` paketi |
+| ORIGINAL_DATA_PRESERVED | TRUE |
 
 - [Kabul matrisi](TEST-RESULTS.json)
 - [Görsel galeri](gallery/index.html)

@@ -1,6 +1,6 @@
 # Rol envanteri
 
-DemoRole on görünüm rolü tanımlar. SwanAccess gerçek profili, onaylı belgeleri, kulüp üyeliklerini, veli ilişkilerini ve ayrı yetki eksenlerini kullanır.
+DemoRole 11 görünüm rolü tanımlar. Muhasebecilik eklendiğinde hedef envanter 12 rol türü ve 15 hesaptan oluşur. SwanAccess gerçek profili, onaylı belgeleri, kulüp üyeliklerini, veli ilişkilerini ve ayrı yetki eksenlerini kullanır.
 
 | Rol | Yetki kaynağı |
 | --- | --- |
