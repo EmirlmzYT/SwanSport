@@ -22,7 +22,7 @@ concurrency:
 jobs:
   qa-ipa:
     if: github.ref == 'refs/heads/codex/swansport-faz-1'
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
